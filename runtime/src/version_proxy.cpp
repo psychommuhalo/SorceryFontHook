@@ -2,6 +2,8 @@
 #include <Windows.h>
 #include <bit>
 #include <stdlib.h>
+#define SFH_DPI_CONFIG_ONLY
+#include "../include/sfh/config.h"
 
 // Name, jump table byte offset and Win32 stdcall argument bytes.
 #define VERSION_EXPORTS(X) \
@@ -142,7 +144,7 @@ BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID) {
     DisableThreadLibraryCalls(instance);
     static wchar_t hook_path[32768];
     if (!resolve_hook_path(hook_path, _countof(hook_path))) return TRUE;
-    enable_dpi_awareness();
+    if (sfh::detail::is_high_dpi_enabled(hook_path)) enable_dpi_awareness();
     HMODULE pinned{};
     if (GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_PIN,
                            reinterpret_cast<LPCWSTR>(&load_hook), &pinned)) {

@@ -467,6 +467,7 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
         bool saw_combat_zh_punctuation_cleanup = false;
         bool saw_ui_text_localization = false;
         bool saw_ui_text_capture = false;
+        bool saw_high_dpi = false;
         bool saw_font_scale = false;
         bool saw_body_italic_style = false;
         bool saw_map_label_scale = false;
@@ -489,7 +490,8 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
                 content.starts_with("//")) {
                 continue;
             }
-            if (content == "[general]") {
+            if (content.front() == '[' && content.back() == ']' &&
+                equals_ascii_ci(trim(content.substr(1, content.size() - 2)), "general")) {
                 section = Section::general;
                 saw_general = true;
                 continue;
@@ -610,6 +612,10 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
                         return {ConfigLoadStatus::invalid, std::nullopt};
                     config.ui_text_capture_enabled_ = value == "on";
                     saw_ui_text_capture = true;
+                } else if (equals_ascii_ci(key, "high_dpi") && !saw_high_dpi) {
+                    if (equals_ascii_ci(value, "off")) config.high_dpi_ = false;
+                    else if (!equals_ascii_ci(value, "on")) return {ConfigLoadStatus::invalid, std::nullopt};
+                    saw_high_dpi = true;
                 } else if (key == "kinsoku_mode" && !saw_kinsoku_mode) {
                     if (equals_ascii_ci(value, "loose")) config.kinsoku_mode_ = KinsokuMode::loose;
                     saw_kinsoku_mode = true;

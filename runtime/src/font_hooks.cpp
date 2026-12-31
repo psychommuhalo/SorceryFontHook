@@ -21,6 +21,10 @@
 
 namespace sfh {
 
+#ifdef SFH_STATIC
+thread_local ULONGLONG motion_test_time{};
+#endif
+
 namespace {
 struct FontNameHash {
     using is_transparent = void;
@@ -47,6 +51,7 @@ struct Color { float rgba[4]; };
 constexpr char render_encoding[] =
     "v48@0:4{CGAffineTransform=ffffff}8(_GLKVector4={?=ffff}{?=ffff}{?=ffff}[4f])32";
 constexpr char label_render_encoding[] = "v36@0:4{CGAffineTransform=ffffff}8f32";
+constexpr char image_render_encoding[] = "v44@0:4{CGSize=ff}8{CGAffineTransform=ffffff}16f40";
 constexpr char subrun_encoding[] = "@20@0:4@8i12i16";
 
 bool rotated(Transform bounds) noexcept {
@@ -62,7 +67,7 @@ bool pixel_em(float em) noexcept { return em >= .5f && em <= DynamicFontAtlas::m
 
 struct LabelRenderScope {
     float scale{};
-    bool snap_pixels{}, allow_relayout{}, can_update_ui_scale{};
+    bool snap_x{}, snap_y{}, scale_stable{}, allow_relayout{};
     bool had_relayout{}, mismatch{};
 };
 
@@ -87,17 +92,22 @@ struct LineHooks {
     ObjcMethod split{}, subrun_init{}, finish{}, render{}, label_render{};
     OriginalImpSlot split_original, subrun_init_original, finish_original, render_original, label_render_original;
     Selector invalidate_layout{};
+    ObjcClass label_class{}, repeating_class{};
+    ObjcMethod view_render{}, image_view_render{}, image_render{};
+    OriginalImpSlot view_original, image_view_original, image_original;
+    std::ptrdiff_t background{}, superview{}, tile_image{};
+    Selector flight_bounds{};
     struct MotionState {
         ObjcId key{};
-        float tx_px{}, ty_px{}, scale{};
+        float tx_px{}, ty_px{}, last_scale{}, scale_drift{};
+        ULONGLONG x_stable_since{}, y_stable_since{}, scale_stable_since{};
         bool rotated{};
-        uint8_t pos_stable_frames{4}, scale_stable_frames{4};
-        float relayout_scale{};
-        bool relayout_rotated{}, has_relayout{};
+        bool moved_x{}, moved_y{}, zoomed{}, has_relayout{};
     };
     std::array<MotionState, 128> motion{};
     size_t next_motion{};
-    std::optional<std::ptrdiff_t> font_data, positions;
+    std::optional<std::ptrdiff_t> font_data, positions, text_color;
+    struct Property { Selector get{}, set{}; } url, image;
     std::ptrdiff_t data{}, start{}, end{}, origin{}, width{}, cursor{}, line_runs{}, style{}, line_count{};
     Selector count{}, at{}, replace{}, alignment{};
 };
@@ -317,7 +327,8 @@ using PointSizeFn = float (*)(ObjcId, Selector);
 using FactoryFn = ObjcId (*)(ObjcId, Selector, ObjcId, float);
 
 HookStateSlot<FontHookState::State> hook_state;
-LocaleDeallocHook font_data_cleanup, run_cleanup;
+LocaleDeallocHook font_data_cleanup, run_cleanup, label_cleanup;
+HookSlot retired_view, retired_image_view, retired_image;
 HookSlot retired_init, retired_run, retired_split, retired_subrun_init, retired_finish, retired_render, retired_label_render;
 HookSlot retired_shader, retired_font_factory, retired_marker_style, retired_markup_italic;
 std::mutex hook_install_mutex;
@@ -749,26 +760,44 @@ LabelRenderScope observe_motion(LineHooks& lines, ObjcId key, Transform bounds,
     const float x = bounds.tx * vp.width * .5f;
     const float y = bounds.ty * vp.height * .5f;
     std::lock_guard lock(lines.mutex);
+#ifdef SFH_STATIC
+    const auto now = motion_test_time ? motion_test_time : GetTickCount64();
+#else
+    const auto now = GetTickCount64();
+#endif
     auto it = std::ranges::find(lines.motion, key, &LineHooks::MotionState::key);
     if (it == lines.motion.end()) {
         it = lines.motion.begin() + lines.next_motion;
         lines.next_motion = (lines.next_motion + 1) % lines.motion.size();
-        *it = {key, x, y, scale, rotation};
+        *it = {key, x, y, scale, 0.f, now, now, now, rotation};
     } else {
-        if (std::abs(x - it->tx_px) >= .02f || std::abs(y - it->ty_px) >= .02f) {
-            it->pos_stable_frames = 0;
+        if (std::abs(x - it->tx_px) >= .02f) {
+            it->moved_x = true;
+            it->x_stable_since = now;
             it->tx_px = x;
+        }
+        if (std::abs(y - it->ty_px) >= .02f) {
+            it->moved_y = true;
+            it->y_stable_since = now;
             it->ty_px = y;
-        } else if (it->pos_stable_frames < 8) ++it->pos_stable_frames;
-        if (rotation != it->rotated || std::abs(scale - it->scale) >= .002f * (std::max)(scale, 1.f)) {
-            it->scale_stable_frames = 0;
-            it->scale = scale;
+        }
+        // Accumulate slow easing even when every individual frame is below the threshold.
+        it->scale_drift += std::abs(scale - it->last_scale) / (std::max)(scale, .5f);
+        it->last_scale = scale;
+        if (rotation != it->rotated || it->scale_drift >= .0002f) {
+            it->scale_stable_since = now;
+            it->scale_drift = 0.f;
+            it->zoomed = true;
             it->rotated = rotation;
             it->has_relayout = false;
-        } else if (it->scale_stable_frames < 8) ++it->scale_stable_frames;
+        }
     }
-    const bool stable = it->pos_stable_frames >= 3 && it->scale_stable_frames >= 3;
-    return {scale, stable, it->scale_stable_frames >= 4, stable, it->has_relayout};
+    const auto x_ms = now - it->x_stable_since;
+    const auto y_ms = now - it->y_stable_since;
+    const auto scale_ms = now - it->scale_stable_since;
+    const bool snap = !it->zoomed || scale_ms >= 50;
+    return {scale, snap && (!it->moved_x || x_ms >= 50), snap && (!it->moved_y || y_ms >= 50),
+            scale_ms >= 120, x_ms >= 120 && y_ms >= 120 && scale_ms >= 120, it->has_relayout};
 }
 
 void label_render_hook(ObjcId self, Selector command, Transform bounds, float alpha) noexcept {
@@ -803,15 +832,12 @@ void label_render_hook(ObjcId self, Selector command, Transform bounds, float al
         {
             std::lock_guard lock{lines.mutex};
             const auto it = std::ranges::find(lines.motion, self, &LineHooks::MotionState::key);
-            if (it == lines.motion.end() || it->scale_stable_frames < 4) return;
+            if (it == lines.motion.end() || it->last_scale != scope.scale) return;
             if (!scope.mismatch) {
                 it->has_relayout = false;
                 return;
             }
-            if (!invalidate || (it->has_relayout && it->relayout_scale == it->scale &&
-                it->relayout_rotated == it->rotated)) return;
-            it->relayout_scale = it->scale;
-            it->relayout_rotated = it->rotated;
+            if (!invalidate || it->has_relayout) return;
             it->has_relayout = true;
         }
         invalidate(self, lines.invalidate_layout);
@@ -851,7 +877,7 @@ void render_hook(ObjcId self, Selector command, Transform bounds, Color color) n
                 const float scale = measured_scale(bounds, half_height, rotation);
                 const auto motion = active_label ? *active_label
                     : observe_motion(state->lines, self, bounds, vp, scale, rotation);
-                if (motion.can_update_ui_scale && scale >= .5f && scale <= 6.f &&
+                if (motion.allow_relayout && scale >= .85f * (vp.height / 768.f) && scale >= .5f && scale <= 6.f &&
                     scale != state->ui_px_per_pt.load(std::memory_order_relaxed)) {
                     state->ui_px_per_pt.store(scale, std::memory_order_relaxed);
                 }
@@ -862,7 +888,7 @@ void render_hook(ObjcId self, Selector command, Transform bounds, Color color) n
                         ? rotation || error > .03f * expected
                         : pixel_em(slice.meta->point_size * scale);
                 }
-                if (motion.snap_pixels && vp.width > 0 && scale > 0 && expected > 0 && error <= .03f * expected) {
+                if ((motion.snap_x || motion.snap_y) && vp.width > 0 && scale > 0 && expected > 0 && error <= .03f * expected) {
                     const float half_width = vp.width * .5f;
                     const auto origin = field<Point>(self, state->lines.origin);
                     const auto start = field<uint32_t>(self, state->lines.start);
@@ -875,13 +901,25 @@ void render_hook(ObjcId self, Selector command, Transform bounds, Color color) n
                     }
                     const float x = (bounds.tx + bounds.a * (origin.x - start_x) + 1.f) * half_width;
                     const float y = (bounds.ty + bounds.d * origin.y + 1.f) * half_height;
-                    bounds.tx += (std::round(x) - x) / half_width;
-                    bounds.ty += (std::round(y) - y) / half_height;
+                    if (motion.snap_x) bounds.tx += (std::round(x) - x) / half_width;
+                    if (motion.snap_y) bounds.ty += (std::round(y) - y) / half_height;
                 }
             }
         } catch (...) {}
     }
     render(self, command, bounds, color);
+}
+
+void label_dealloc_hook(ObjcId self, Selector command) noexcept {
+    const auto state = hook_state.acquire();
+    auto call = state ? std::optional{state->gate->enter()} : std::nullopt;
+    if (state) {
+        auto& lines = state->lines;
+        std::lock_guard lock(lines.mutex);
+        const auto it = std::ranges::find(lines.motion, self, &LineHooks::MotionState::key);
+        if (it != lines.motion.end()) *it = {};
+    }
+    label_cleanup.forward(self, command);
 }
 
 void run_dealloc_hook(ObjcId self, Selector command) noexcept {
@@ -981,6 +1019,19 @@ ObjcId rebake(FontHookState::State& state, ObjcId source, const RunSlice& slice,
     const auto result = construct_run(state, line->proxy, *line, failure);
     if (!result) return source;
     set_point(result, state.lines.origin, field<Point>(source, state.lines.origin));
+    if (const auto offset = state.lines.text_color) {
+        std::memcpy(reinterpret_cast<std::byte*>(result) + *offset,
+                    reinterpret_cast<const std::byte*>(source) + *offset, sizeof(Color));
+    }
+    for (const auto property : {state.lines.url, state.lines.image}) {
+        if (!property.get) continue;
+        const auto get = typed_imp<TextureFn>(state.api.objc_msg_lookup(source, property.get));
+        const auto value = get ? get(source, property.get) : nullptr;
+        if (!value) continue;
+        using Setter = void (*)(ObjcId, Selector, ObjcId);
+        if (auto set = typed_imp<Setter>(state.api.objc_msg_lookup(result, property.set)))
+            set(result, property.set, value);
+    }
     track_run(state.lines, result, {line, 0, delta.size(), wrapped});
     return result;
 }
@@ -1194,6 +1245,53 @@ void finish_hook(ObjcId self, Selector command) noexcept {
     typed_imp<DeallocFn>(original)(self, command);
 }
 
+struct ViewBounds { Point origin, size; };
+struct TileScope { ObjcId image; Point extent; bool repeating; };
+thread_local TileScope tile_scope{};
+
+template<bool image_view>
+void background_hook(ObjcId self, Selector command, Transform transform, float alpha) noexcept {
+    const auto state = hook_state.acquire();
+    auto call = state ? std::optional{state->gate->enter()} : std::nullopt;
+    using Draw = void (*)(ObjcId, Selector, Transform, float);
+    const auto draw = typed_imp<Draw>(state ? (image_view ? state->lines.image_view_original.wait()
+                                                        : state->lines.view_original.wait())
+                                          : (image_view ? retired_image_view.load() : retired_view.load()));
+    if (!draw) return;
+    TileScope tile{};
+    if (call && call->extension_enabled()) {
+        const auto& lines = state->lines;
+        if constexpr (image_view) {
+            const auto parent = field<ObjcId>(self, lines.superview);
+            if (parent && state->api.object_getClass(parent) == lines.repeating_class)
+                tile = {field<ObjcId>(parent, lines.tile_image), {}, true};
+        } else if (const auto image = field<ObjcId>(self, lines.background)) {
+            using Bounds = ViewBounds (*)(ObjcId, Selector);
+            if (auto bounds = typed_imp<Bounds>(state->api.objc_msg_lookup(self, lines.flight_bounds)))
+                tile = {image, bounds(self, lines.flight_bounds).size, false};
+        }
+    }
+    const auto previous = std::exchange(tile_scope, tile);
+    draw(self, command, transform, alpha);
+    tile_scope = previous;
+}
+
+void tile_hook(ObjcId self, Selector command, Point size, Transform transform, float alpha) noexcept {
+    const auto state = hook_state.acquire();
+    auto call = state ? std::optional{state->gate->enter()} : std::nullopt;
+    using Draw = void (*)(ObjcId, Selector, Point, Transform, float);
+    const auto draw = typed_imp<Draw>(state ? state->lines.image_original.wait() : retired_image.load());
+    if (!draw) return;
+    if (call && call->extension_enabled() && self == tile_scope.image &&
+        (tile_scope.repeating || tile_scope.extent.x > size.x || tile_scope.extent.y > size.y)) {
+        size.x += 1.f;
+        size.y += 1.f;
+        transform.tx -= .5f * (transform.a + transform.c);
+        transform.ty -= .5f * (transform.b + transform.d);
+    }
+    draw(self, command, size, transform, alpha);
+}
+
 void prepare_lines(FontHookState::State& state, RuntimeBridge& bridge) {
     const auto& api = state.api;
     auto& lines = state.lines;
@@ -1215,6 +1313,23 @@ void prepare_lines(FontHookState::State& state, RuntimeBridge& bridge) {
     if (state.locale_state) lines.render = render;
     if (!state.page_proxy_init || !api.ivar_getTypeEncoding || !api.ivar_getOffset ||
         !api.class_getInstanceSize) return;
+    const auto view = api.objc_getClass("AP_View");
+    const auto draw = bridge.selector("renderWithBoundsToGL:alpha:");
+    const auto image_render = method(api.objc_getClass("AP_Image"),
+        bridge.selector("renderGLWithSize:transform:alpha:"), image_render_encoding);
+    if (view && image_render && api.method_getImplementation(image_render)) {
+        lines.flight_bounds = bridge.selector("inFlightBounds");
+        if (bind(view, "_backgroundImage", "@", lines.background) &&
+            method(view, lines.flight_bounds, "{CGRect={CGPoint=ff}{CGSize=ff}}8@0:4"))
+            lines.view_render = method(view, draw, label_render_encoding);
+        lines.repeating_class = api.objc_getClass("RepeatingBackgroundView");
+        if (lines.repeating_class && bind(view, "_superview", "@", lines.superview) &&
+            bind(lines.repeating_class, "_image", "@", lines.tile_image)) {
+            const auto image_view = method(api.objc_getClass("AP_ImageView"), draw, label_render_encoding);
+            if (image_view != method(view, draw, label_render_encoding)) lines.image_view_render = image_view;
+        }
+        if (lines.view_render || lines.image_view_render) lines.image_render = image_render;
+    }
     if (!render && state.config.typography_mode() == TypographyMode::off) return;
     const auto split = method(cls, bridge.selector("splitAtWidth:leaving:"), "@16@0:4f8^@12");
     if (!split) return;
@@ -1226,6 +1341,21 @@ void prepare_lines(FontHookState::State& state, RuntimeBridge& bridge) {
         lines.font_data = font_data;
     std::ptrdiff_t positions{};
     if (bind(cls, "_positions", "^", positions)) lines.positions = positions;
+    if (const auto color = bridge.validated_ivar(cls, "_textColor")) {
+        const auto offset = api.ivar_getOffset(color);
+        const auto type = api.ivar_getTypeEncoding(color);
+        if (type && std::string_view(type).starts_with("(_GLKVector4=") &&
+            static_cast<size_t>(offset) + sizeof(Color) <= api.class_getInstanceSize(cls))
+            lines.text_color = offset;
+    }
+    const auto property = [&](const char* getter, const char* setter) {
+        const auto get = bridge.selector(getter);
+        const auto set = bridge.selector(setter);
+        return method(cls, get, "@8@0:4") && method(cls, set, "v12@0:4@8")
+            ? LineHooks::Property{get, set} : LineHooks::Property{};
+    };
+    lines.url = property("url", "setUrl:");
+    lines.image = property("image", "setImage:");
     const auto subrun = method(cls, bridge.selector("initWithRun:start:end:"), subrun_encoding);
     if (subrun && api.method_getImplementation(subrun)) lines.subrun_init = subrun;
     lines.split = split;
@@ -1233,7 +1363,11 @@ void prepare_lines(FontHookState::State& state, RuntimeBridge& bridge) {
     const auto label = api.objc_getClass("AP_Label");
     if (render) {
         const auto label_render = method(label, bridge.selector("renderWithBoundsToGL:alpha:"), label_render_encoding);
-        if (label_render && api.method_getImplementation(label_render)) lines.label_render = label_render;
+        if (label_render && label_render != method(view, draw, label_render_encoding) &&
+            api.method_getImplementation(label_render)) {
+            lines.label_render = label_render;
+            if (method(label, state.dealloc_selector, "v8@0:4")) lines.label_class = label;
+        }
         const auto invalidate = bridge.selector("setNeedsTextLayout");
         if (method(label, invalidate, "v8@0:4")) lines.invalidate_layout = invalidate;
     }
@@ -1585,6 +1719,14 @@ bool FontHookState::stage(HookTransaction& transaction) noexcept {
                                    lines.finish_original, retired_finish)) return fail("finish");
         if (lines.render && !stage(lines.render, render_encoding, callback_imp(&render_hook),
                                    lines.render_original, retired_render)) return fail("render");
+        if (lines.label_class && !label_cleanup.stage(state_->api, transaction, lines.label_class,
+                callback_imp(&label_dealloc_hook))) return fail("label_dealloc");
+        if (lines.view_render && !stage(lines.view_render, label_render_encoding, callback_imp(&background_hook<false>),
+                lines.view_original, retired_view)) return fail("view_render");
+        if (lines.image_view_render && !stage(lines.image_view_render, label_render_encoding, callback_imp(&background_hook<true>),
+                lines.image_view_original, retired_image_view)) return fail("image_view_render");
+        if (lines.image_render && !stage(lines.image_render, image_render_encoding, callback_imp(&tile_hook),
+                lines.image_original, retired_image)) return fail("image_render");
         if (lines.label_render && !stage(lines.label_render, label_render_encoding, callback_imp(&label_render_hook),
                 lines.label_render_original, retired_label_render)) return fail("label_render");
         if (state_->shader_method && !stage(state_->shader_method, "@20@0:4r*8r*12i16",
@@ -1775,15 +1917,15 @@ ObjcId font_run_hook(ObjcId self, Selector command, const uint16_t* characters,
         const auto revision = state->identity_revision.load(std::memory_order_acquire);
         float observed_scale{};
         if (state->lines.render && state->lines.split) {
-            if (active_label) {
-                observed_scale = active_label->scale;
-            } else {
-                observed_scale = state->ui_px_per_pt.load(std::memory_order_relaxed);
-                if (!(observed_scale > 0)) {
+            if (active_label) observed_scale = active_label->scale;
+            if (!active_label || (!active_label->scale_stable && observed_scale > 0)) {
+                float baseline = state->ui_px_per_pt.load(std::memory_order_relaxed);
+                if (!(baseline > 0)) {
                     const auto vp = DynamicFontAtlas::viewport_info();
-                    observed_scale = vp.main_framebuffer && vp.height > 0 ? vp.height / 768.f
-                                                                        : DynamicFontAtlas::display_scale();
+                    baseline = vp.main_framebuffer && vp.height > 0 ? vp.height / 768.f
+                                                                  : DynamicFontAtlas::display_scale();
                 }
+                if (observed_scale < .75f * baseline) observed_scale = baseline;
             }
         }
         for (auto entry = recent_runs.begin(); entry != recent_runs.end(); ++entry) {

@@ -13,6 +13,9 @@ HMODULE module() noexcept { return g_module.load(std::memory_order_acquire); }
 }
 
 #ifndef SFH_STATIC
+#define SFH_DPI_CONFIG_ONLY
+#include "sfh/config.h"
+
 namespace {
 void enable_dpi_awareness() noexcept {
     const auto user32 = GetModuleHandleW(L"user32.dll");
@@ -50,7 +53,11 @@ BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID) {
                                     GET_MODULE_HANDLE_EX_FLAG_PIN,
                                 reinterpret_cast<LPCWSTR>(&sfh::start_bootstrap),
                                 &pinned)) return FALSE;
-        enable_dpi_awareness();
+        static wchar_t hook_path[32768];
+        const auto length = GetModuleFileNameW(instance, hook_path, _countof(hook_path));
+        if (!length || length >= _countof(hook_path) || sfh::detail::is_high_dpi_enabled(hook_path)) {
+            enable_dpi_awareness();
+        }
         sfh::start_bootstrap();
     }
     return TRUE;

@@ -404,6 +404,27 @@ SFH_TEST(config_body_italic_style_defaults_to_bold_and_accepts_mixed_case) {
     }
 }
 
+SFH_TEST(config_high_dpi_defaults_on_and_rejects_invalid_or_duplicate_values) {
+    TempDirectory temp;
+    const auto root = prepare_root(temp);
+    const auto load = [&](std::string_view settings) {
+        write_config(root, std::string(settings) + std::string(valid_ini));
+        return sfh::load_config(root);
+    };
+    for (const auto* settings : {"", "[general]\nhigh_dpi=on\n", "[update]\nhigh_dpi=off\n"}) {
+        const auto loaded = load(settings);
+        SFH_REQUIRE(loaded.config && loaded.config->high_dpi());
+    }
+    for (const auto* settings : {"[general]\nhigh_dpi=off\n", "[ General ]\r\n HIGH_DPI = Off \r\n"}) {
+        const auto loaded = load(settings);
+        SFH_REQUIRE(loaded.config && !loaded.config->high_dpi());
+    }
+    for (const auto* entry : {"", "0", "true", "offsite", "on\nhigh_dpi=off", "off\nHIGH_DPI=off"}) {
+        const auto loaded = load(std::string("[general]\nhigh_dpi=") + entry + "\n");
+        SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::invalid && !loaded.config);
+    }
+}
+
 SFH_TEST(config_combat_zh_punctuation_cleanup_is_strict_and_default_off) {
     TempDirectory temp;
     const auto root = prepare_root(temp);
@@ -825,6 +846,7 @@ SFH_TEST(config_accepts_update_section_and_shipped_ini_templates) {
     SFH_REQUIRE(loaded.config.has_value());
     const auto* baskerville = loaded.config->mapping_for("Baskerville");
     SFH_REQUIRE(baskerville != nullptr);
+    SFH_REQUIRE(loaded.config->high_dpi());
     SFH_REQUIRE(loaded.config->kinsoku_mode() == sfh::KinsokuMode::strict);
     SFH_REQUIRE(loaded.config->typography_mode() == sfh::TypographyMode::standard);
     SFH_REQUIRE(loaded.config->cjk_latin_spacing());

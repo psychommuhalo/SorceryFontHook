@@ -157,8 +157,10 @@ HMODULE verify_attach_dpi(const std::filesystem::path& path, bool with_hook) {
     }
     const auto before = current();
     const auto was_aware = aware();
+    const bool expect_off = std::filesystem::exists(path.parent_path() / L"expect-dpi-off");
     const auto proxy = load_proxy(path);
-    if (!with_hook || system_aware) {
+    if (!with_hook || system_aware || expect_off) {
+        if (expect_off) SFH_REQUIRE(!was_aware);
         SFH_REQUIRE(aware() == was_aware);
         if (before && equal) SFH_REQUIRE(equal(current(), before));
         return proxy;
@@ -178,7 +180,16 @@ HMODULE verify_attach_dpi(const std::filesystem::path& path, bool with_hook) {
     return proxy;
 }
 
-void run_proxy_child(bool with_hook, bool missing_private_api = false, bool system_aware = false) {
+struct ProxyChildOptions {
+    bool with_hook{};
+    bool missing_private_api{};
+    bool system_aware{};
+    std::string_view user_ini{};
+    std::string_view default_ini{};
+    bool expect_dpi_off{};
+};
+
+void run_proxy_child(ProxyChildOptions options) {
     ProxyTempDirectory temp;
     const auto root = temp.path();
     const auto child = root / L"sfh-version-proxy-child.exe";
@@ -187,8 +198,9 @@ void run_proxy_child(bool with_hook, bool missing_private_api = false, bool syst
     // Keep the proxy out of the child loader's search path until the DPI snapshot.
     const auto staged = root / L"version.staged";
     std::filesystem::copy_file(proxy_source, staged);
-    if (system_aware) write_file(root / L"system-aware", "1");
-    if (missing_private_api) {
+    if (options.system_aware) write_file(root / L"system-aware", "1");
+    if (options.expect_dpi_off) write_file(root / L"expect-dpi-off", "1");
+    if (options.missing_private_api) {
         std::ifstream input(staged, std::ios::binary);
         SFH_REQUIRE(input);
         std::string image{std::istreambuf_iterator<char>(input), std::istreambuf_iterator<char>()};
@@ -205,10 +217,15 @@ void run_proxy_child(bool with_hook, bool missing_private_api = false, bool syst
     const auto decoy = cwd / L"SorceryFontHook";
     std::filesystem::create_directories(decoy);
     std::filesystem::copy_file(proxy_source, decoy / L"SorceryFontHook.dll");
-    if (with_hook) {
-        std::filesystem::create_directories(root / L"SorceryFontHook");
+    if (options.with_hook) {
+        const auto directory = root / L"SorceryFontHook";
+        std::filesystem::create_directories(directory);
+        if (!options.user_ini.empty()) write_file(directory / L"mods/SorceryFontHook.ini", options.user_ini);
+        if (!options.default_ini.empty()) {
+            write_file(directory / L"defaults/mods/SorceryFontHook.ini", options.default_ini);
+        }
         // The stand-in must never set DPI on behalf of the proxy.
-        std::filesystem::copy_file(system_version_path(), root / L"SorceryFontHook/SorceryFontHook.dll");
+        std::filesystem::copy_file(system_version_path(), directory / L"SorceryFontHook.dll");
     }
     const auto quote = std::wstring(1, L'"');
     auto command = quote + child.native() + quote + L" --filter version_proxy_child_probe";
@@ -257,15 +274,33 @@ profile=)";
 }
 
 SFH_TEST(version_proxy_missing_hook_delegates) {
-    run_proxy_child(false);
+    run_proxy_child({});
 }
 
 SFH_TEST(version_proxy_loads_fixed_game_directory_hook) {
-    run_proxy_child(true);
+    run_proxy_child({.with_hook = true});
 }
 
 SFH_TEST(version_proxy_respects_existing_system_dpi_awareness) {
-    run_proxy_child(true, false, true);
+    run_proxy_child({.with_hook = true, .system_aware = true});
+}
+
+SFH_TEST(version_proxy_high_dpi_off_still_loads_hook_and_user_ini_takes_priority) {
+    constexpr auto off = "\xEF\xBB\xBF[ GeNeRaL ]\r\n\tHIGH_DPI = oFf ";
+    constexpr auto on = "[general]\nhigh_dpi=on\n";
+    run_proxy_child({.with_hook = true, .user_ini = off, .default_ini = on, .expect_dpi_off = true});
+    run_proxy_child({.with_hook = true, .default_ini = off, .expect_dpi_off = true});
+    run_proxy_child({.with_hook = true, .user_ini = on, .default_ini = off});
+    run_proxy_child({.with_hook = true, .user_ini = "[general]\n; high_dpi=off\n[update]\nhigh_dpi=off\n",
+                     .default_ini = off});
+}
+
+SFH_TEST(version_proxy_high_dpi_requires_a_complete_off_value_in_first_8_kib) {
+    run_proxy_child({.with_hook = true, .user_ini = "[general]\nhigh_dpi=offsite\n"});
+    const std::string tail = "\n[general]\nhigh_dpi=off";
+    const std::string prefix = ";" + std::string(8192 - tail.size() - 1, ' ') + tail;
+    run_proxy_child({.with_hook = true, .user_ini = prefix + "site\n"});
+    run_proxy_child({.with_hook = true, .user_ini = std::string(8192, ' ') + tail});
 }
 
 SFH_TEST(version_proxy_child_probe) {
@@ -337,7 +372,7 @@ locale_initial=zh
 }
 
 SFH_TEST(version_proxy_missing_private_export_keeps_dll_loadable) {
-    run_proxy_child(false, true);
+    run_proxy_child({.missing_private_api = true});
 }
 
 SFH_TEST(version_proxy_wine_follows_symlinked_localization_without_cycles) {
