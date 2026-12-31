@@ -22,9 +22,9 @@ def _parser() -> argparse.ArgumentParser:
         extract = commands.add_parser(name)
         extract.add_argument("--source-root", type=Path, default=_SOURCE_ROOT)
         extract.add_argument("--output-dir", type=Path, required=True)
+        extract.add_argument("--obb-dir", type=Path, help="read original resources from the game archives")
         if name == "extract-extras":
             extract.add_argument("--volumes", type=int, nargs="+", choices=(1, 2, 3, 4))
-            extract.add_argument("--obb-dir", type=Path, help="read selected stub archives directly")
     for name in ("extract-story-templates", "extract-fight-templates"):
         extract = commands.add_parser(name)
         extract.add_argument("--source-root", type=Path, default=_SOURCE_ROOT)
@@ -97,7 +97,7 @@ def main(argv: list[str] | None = None) -> int:
             from .extras_extract import extract_extras, extract_fight_names
 
             if args.command == "extract-fight-names":
-                counts = extract_fight_names(args.source_root, args.output_dir)
+                counts = extract_fight_names(args.source_root, args.output_dir, obb_dir=args.obb_dir)
             else:
                 volumes = {"volumes": tuple(dict.fromkeys(args.volumes))} if args.volumes else {}
                 counts = extract_extras(args.source_root, args.output_dir, obb_dir=args.obb_dir, **volumes)

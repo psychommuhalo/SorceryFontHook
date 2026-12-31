@@ -126,25 +126,45 @@ def _inventory_fields(source: dict[str, Any]):
                 yield f"{name}_resultText", button.get("resultText"), (*item_path, "usebutton", "resultText")
 
 
+def _missing_inventory_fields(inventory, known):
+    from compiler.packager.locale_compiler import _catalog
+
+    # Legacy names resolve to the first item. Later copies need their own pointer.
+    catalog = _catalog(inventory) if isinstance(inventory["categories"], dict) else {}
+    for key, value, tokens in _inventory_fields(inventory):
+        address = canonical_pointer(tokens)
+        if catalog.get(key) != list(tokens):
+            key = address
+        if (key, value) not in known and (address, value) not in known:
+            yield key, value, address
+
+
 def _write_rows(path: Path, rows: list[dict[str, Any]]) -> int:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return len(rows)
 
 
-def extract_fight_names(source_root: Path, output_dir: Path) -> dict[str, int]:
+def extract_fight_names(source_root: Path, output_dir: Path, *, obb_dir: Path | None = None) -> dict[str, int]:
     """Write per-scene append rows and their per-volume summaries."""
     counts: dict[str, int] = {}
     for part in (1, 2):
         volume = f"Sorcery{part}"
         all_rows: list[dict[str, Any]] = []
-        for path in sorted((source_root / f"s{part}" / "FightScenes").iterdir()):
-            if path.suffix != ".json" or not path.is_file():
+        if obb_dir is None:
+            directory = source_root / f"s{part}" / "FightScenes"
+            files = {f"FightScenes/{p.name}": p.read_bytes() for p in directory.iterdir()
+                     if p.is_file() and p.suffix == ".json"}
+        else:
+            _, files = _obb_members(obb_dir / f"s{part}.obb", (".json",))
+        for name in sorted(files):
+            path = Path(name)
+            if path.parent != Path("FightScenes"):
                 continue
-            source = json.loads(path.read_bytes())
+            source = json.loads(files[name])
             if not isinstance(source, dict) or not isinstance(source.get("name"), str):
                 continue
-            source_name = path.relative_to(source_root).as_posix()
+            source_name = f"s{part}/{name}"
             gender = json.dumps(source.get("gender"), ensure_ascii=False)
             proper = json.dumps(source.get("proper"), ensure_ascii=False)
             rows = []
@@ -195,15 +215,19 @@ def extract_extras(
     def pointers(fields):
         return ((address, value, address) for tokens, value in fields for address in (canonical_pointer(tokens),))
 
+    common_names = ("diceHelpText.json", "monk.json", "spellBook.json")
+    if obb_dir and (obb_dir / "common.obb").is_file():
+        _, common = _obb_members(obb_dir / "common.obb", common_names)
+    else:
+        common = {name: path.read_bytes() for name in common_names
+                  if (path := source_root / "common" / name).is_file()}
     for filename, route in (("diceHelpText.json", "dice_help"), ("monk.json", "dice_monk")):
-        path = source_root / "common" / filename
-        if path.is_file():
+        if filename in common:
             write(f"common/{route}.csv.json", f"common/{filename}",
-                  pointers(_pointer_fields(filename, json.loads(path.read_bytes()))))
+                  pointers(_pointer_fields(filename, json.loads(common[filename]))))
 
-    spellbook_path = source_root / "common/spellBook.json"
-    if spellbook_path.is_file():
-        spellbook = json.loads(spellbook_path.read_bytes())
+    if "spellBook.json" in common:
+        spellbook = json.loads(common["spellBook.json"])
         write("common/spellbook_summaries_append.csv.json", "common/spellBook.json", (
             (f"{page['name']}_summary", page["summary"], f"/pages/{index}/summary")
             for index, page in enumerate(spellbook["pages"])
@@ -246,8 +270,7 @@ def extract_extras(
 
                 root = Path(__file__).resolve().parents[2] / "utf8" / "模版句"
                 known = {(row["key"], row["original"]) for row in _rows(root, f"{volume}/{filename}.csv.json")}
-                fields = ((key, value, canonical_pointer(tokens)) for key, value, tokens in _inventory_fields(inventory)
-                          if tokens[-1] == "label" or (key, value) not in known)
+                fields = _missing_inventory_fields(inventory, known)
                 filename += "_extras_append"
             else:
                 fields = pointers((tokens, value) for _, value, tokens in _inventory_fields(inventory))
