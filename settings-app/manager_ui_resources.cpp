@@ -842,6 +842,8 @@ bool SettingsEqual(const ManagerSettings& a, const ManagerSettings& b) noexcept 
            a.language == b.language &&
            a.show_selector.value_or(false) == b.show_selector.value_or(false) &&
            a.punctuation_cleanup.value_or(true) == b.punctuation_cleanup.value_or(true) &&
+           a.high_dpi.value_or(true) == b.high_dpi.value_or(true) &&
+           a.font_subpixel == b.font_subpixel &&
            a.show_reviewed_progress.value_or(false) == b.show_reviewed_progress.value_or(false) &&
            a.vector_font_bindings == b.vector_font_bindings;
 }

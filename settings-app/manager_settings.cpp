@@ -278,6 +278,25 @@ std::optional<bool> parse_bool_opt(std::string_view value) noexcept {
     return std::nullopt;
 }
 
+std::optional<bool> parse_on_off(std::string_view value) noexcept {
+    if (equals_ascii_ci(value, "on")) return true;
+    if (equals_ascii_ci(value, "off")) return false;
+    return std::nullopt;
+}
+
+std::wstring_view parse_font_subpixel(std::string_view value) noexcept {
+    if (equals_ascii_ci(value, "off")) return L"off";
+    if (equals_ascii_ci(value, "rgb")) return L"rgb";
+    if (equals_ascii_ci(value, "bgr")) return L"bgr";
+    return {};
+}
+
+std::string_view format_font_subpixel(std::wstring_view value) noexcept {
+    if (value == L"rgb") return "rgb";
+    if (value == L"bgr") return "bgr";
+    return "off";
+}
+
 void set_bool_preserving(std::string& text, std::string_view header, std::string_view key, bool value) {
     const auto old = get(text, section(text, header), key);
     if (const auto parsed = parse_bool_opt(old); parsed && *parsed == value) {
@@ -307,6 +326,9 @@ void populate_settings(std::string_view general_text, ManagerSettings& result) {
         .value_or(result.typography_mode != L"off");
     const auto body_style = parse_body_italic_style(get(general_text, general, "body_italic_style"));
     result.body_italic_style = body_style.empty() ? L"bold" : body_style;
+    if (const auto value = parse_on_off(get(general_text, general, "high_dpi"))) result.high_dpi = *value;
+    if (const auto value = parse_font_subpixel(get(general_text, general, "font_subpixel")); !value.empty())
+        result.font_subpixel = value;
     const auto vector_fonts = section(general_text, vector_font_section);
     for (size_t index = 0; index < vector_font_profiles.size(); ++index) {
         result.vector_font_bindings[index] = Utf8ToWide(
@@ -403,6 +425,8 @@ bool save_manager_settings(const std::wstring& game_root, const ManagerSettings&
     if (settings.typography_mode != L"off" && settings.typography_mode != L"standard" &&
         settings.typography_mode != L"strict")
         return fail(error, L"typography_mode 仅支持 off、standard 或 strict。");
+    if (settings.font_subpixel != L"off" && settings.font_subpixel != L"rgb" && settings.font_subpixel != L"bgr")
+        return fail(error, L"font_subpixel 仅支持 off、rgb 或 bgr。");
     if (!valid_scale(settings.font_scale, 2.0f) || !valid_scale(settings.map_label_scale, 3.0f) ||
         (settings.language != L"zh-CN" && settings.language != L"original"))
         return fail(error, L"请检查字号倍率和语言的取值。");
@@ -451,6 +475,23 @@ bool save_manager_settings(const std::wstring& game_root, const ManagerSettings&
             set_bool_preserving(text, "[punctuation]", "enabled", *settings.punctuation_cleanup);
         }
     }
+    if (settings.high_dpi.has_value()) {
+        const auto general = section(text, "[general]");
+        const auto old_entries = entries(text, general, "high_dpi");
+        const auto old_value = get(text, general, "high_dpi");
+        const auto old = parse_on_off(old_value);
+        if (old_entries.size() != 1 || !old || *old != *settings.high_dpi)
+            set(text, "[general]", "high_dpi", *settings.high_dpi ? "on" : "off");
+    }
+    {
+        const auto general = section(text, "[general]");
+        const auto old_entries = entries(text, general, "font_subpixel");
+        const auto old_value = get(text, general, "font_subpixel");
+        const auto subpixel = format_font_subpixel(settings.font_subpixel);
+        if (old_entries.size() > 1 ||
+            ((!old_value.empty() || subpixel != "off") && !equals_ascii_ci(old_value, subpixel)))
+            set(text, "[general]", "font_subpixel", subpixel);
+    }
     const auto& mirror = settings.update_mirror_url;
     if (mirror.size() > main_limit || mirror.find_first_of(L"\r\n\0", 0, 3) != mirror.npos)
         return fail(error, L"镜像地址格式无效。");
@@ -484,6 +525,8 @@ bool load_default_manager_settings(const std::wstring& game_root, ManagerSetting
     result.language = L"zh-CN";
     result.show_selector = false;
     result.punctuation_cleanup = true;
+    result.high_dpi = true;
+    result.font_subpixel = L"off";
     result.show_reviewed_progress = false;
 
     if (root.is_absolute() && root.lexically_normal() == root) {
@@ -494,6 +537,7 @@ bool load_default_manager_settings(const std::wstring& game_root, ManagerSetting
             populate_settings(packaged.text, result);
             if (!result.show_selector.has_value()) result.show_selector = false;
             if (!result.punctuation_cleanup.has_value()) result.punctuation_cleanup = true;
+            if (!result.high_dpi.has_value()) result.high_dpi = true;
             if (!result.show_reviewed_progress.has_value()) result.show_reviewed_progress = false;
         }
     }
@@ -515,6 +559,8 @@ std::string format_manager_settings_snippet(const ManagerSettings& settings) {
     std::string out;
     out.reserve(240);
     out += "[general]\r\n";
+    out += "high_dpi="; out += settings.high_dpi.value_or(true) ? "on" : "off"; out += "\r\n";
+    out += "font_subpixel="; out += format_font_subpixel(settings.font_subpixel); out += "\r\n";
     out += "kinsoku_mode="; out += settings.kinsoku_mode == L"loose" ? "loose" : "strict"; out += "\r\n";
     out += "typography_mode="; out += format_typography_mode(settings.typography_mode); out += "\r\n";
     out += "cjk_latin_spacing="; out += settings.cjk_latin_spacing ? "on" : "off"; out += "\r\n";
@@ -572,8 +618,10 @@ bool parse_manager_settings_snippet(std::string_view snippet_utf8, ManagerSettin
         const bool language = equals_ascii_ci(key, "profile") || equals_ascii_ci(key, "show_selector") ||
                               equals_ascii_ci(key, "toggle_key") || equals_ascii_ci(key, "toggle_enabled");
         const bool update = equals_ascii_ci(key, "mirror_url") || equals_ascii_ci(key, "show_reviewed_progress");
+        const bool general_only = equals_ascii_ci(key, "high_dpi") || equals_ascii_ci(key, "font_subpixel");
         if (language && !equals_ascii_ci(current_section, "[language]")) return fail(error, L"请检查 [language] 设置。");
         if (update && !equals_ascii_ci(current_section, "[update]")) return fail(error, L"请检查 [update] 设置。");
+        if (general_only && !equals_ascii_ci(current_section, "[general]")) return fail(error, L"请检查 [general] 设置。");
         if (equals_ascii_ci(current_section, vector_font_section)) {
             const auto index = vector_font_profile_index(key);
             if (index == vector_font_profiles.size() || seen_vector_fonts[index] ||
@@ -591,6 +639,14 @@ bool parse_manager_settings_snippet(std::string_view snippet_utf8, ManagerSettin
         } else if (equals_ascii_ci(key, "toggle_enabled")) {
             if (val != "on" && val != "off") return fail(error, L"toggle_enabled 仅支持 on 或 off。");
             parsed.toggle_enabled = val == "on";
+        } else if (equals_ascii_ci(key, "high_dpi")) {
+            const auto value = parse_on_off(val);
+            if (!value) return fail(error, L"high_dpi 仅支持 on 或 off。");
+            parsed.high_dpi = *value;
+        } else if (equals_ascii_ci(key, "font_subpixel")) {
+            const auto value = parse_font_subpixel(val);
+            if (value.empty()) return fail(error, L"font_subpixel 仅支持 off、rgb 或 bgr。");
+            parsed.font_subpixel = value;
         } else if (!language && !update && !equals_ascii_ci(current_section, "[general]") &&
                    !(equals_ascii_ci(current_section, "[punctuation]") && equals_ascii_ci(key, "enabled"))) {
             return fail(error, L"请检查配置行与设置。");

@@ -1,4 +1,5 @@
 #define WIN32_LEAN_AND_MEAN
+#include "sfh/config.h"
 #include "sfh/manager_settings.h"
 #include "test_framework.h"
 
@@ -50,7 +51,8 @@ SFH_TEST(manager_settings_package_then_player) {
     put(game.packaged, defaults);
     SFH_REQUIRE(game.load() && game.error.empty());
     SFH_REQUIRE(game.settings.font_scale == 1.15f && game.settings.map_label_scale == 1.5f &&
-                game.settings.language == L"zh-CN" && game.settings.show_reviewed_progress == false);
+                game.settings.language == L"zh-CN" && game.settings.show_reviewed_progress == false &&
+                game.settings.high_dpi == true && game.settings.font_subpixel == L"off");
     SFH_REQUIRE(game.settings.kinsoku_mode == L"strict" && game.settings.typography_mode == L"standard" &&
                 game.settings.cjk_latin_spacing);
     put(game.legacy, original);
@@ -90,6 +92,8 @@ SFH_TEST(manager_settings_save_creates_missing_player_ini) {
         .language = L"zh-CN",
         .show_selector = false,
         .punctuation_cleanup = false,
+        .high_dpi = false,
+        .font_subpixel = L"bgr",
         .update_mirror_url = L"https://mirror.example/译文/locale-update.json",
         .body_italic_style = L"bold_italic",
     };
@@ -105,12 +109,14 @@ SFH_TEST(manager_settings_save_creates_missing_player_ini) {
     SFH_REQUIRE(game.settings.language == requested.language);
     SFH_REQUIRE(game.settings.show_selector == requested.show_selector);
     SFH_REQUIRE(game.settings.punctuation_cleanup == requested.punctuation_cleanup);
+    SFH_REQUIRE(game.settings.high_dpi == requested.high_dpi && game.settings.font_subpixel == requested.font_subpixel);
     SFH_REQUIRE(game.settings.update_mirror_url == requested.update_mirror_url);
     SFH_REQUIRE(game.settings.body_italic_style == requested.body_italic_style);
     const auto saved = contents(game.player);
     SFH_REQUIRE(saved.find("typography_mode=off\r\ncjk_latin_spacing=on\r\n") != saved.npos);
     SFH_REQUIRE(saved.find("selector_default=zh-CN") != saved.npos);
     SFH_REQUIRE(saved.find("[punctuation]\r\nenabled=off") != saved.npos);
+    SFH_REQUIRE(saved.find("high_dpi=off") != saved.npos && saved.find("font_subpixel=bgr") != saved.npos);
     SFH_REQUIRE(contents(game.packaged) == defaults && contents(game.legacy) == original);
     SFH_REQUIRE(save_manager_settings(game.root.wstring(), requested, game.error));
     SFH_REQUIRE(contents(game.player) == saved);
@@ -214,6 +220,7 @@ SFH_TEST(manager_settings_reviewed_progress_round_trip_and_snippet) {
     SFH_REQUIRE(game.load() && game.settings.show_reviewed_progress == true);
     SFH_REQUIRE(game.save() && contents(game.player) == prefix + "ON  \r\n");
     const auto snippet = format_manager_settings_snippet(game.settings);
+    SFH_REQUIRE(snippet.find("[general]\r\nhigh_dpi=on\r\nfont_subpixel=off\r\nkinsoku_mode=") != snippet.npos);
     SFH_REQUIRE(snippet.find("[update]\r\nmirror_url=\r\nshow_reviewed_progress=on\r\n[vector_fonts]") != snippet.npos);
     ManagerSettings parsed;
     SFH_REQUIRE(parse_manager_settings_snippet(snippet, parsed, game.error) && parsed.show_reviewed_progress == true);
@@ -222,6 +229,104 @@ SFH_TEST(manager_settings_reviewed_progress_round_trip_and_snippet) {
     game.settings.show_reviewed_progress = false;
     SFH_REQUIRE(game.save() && game.load() && game.settings.show_reviewed_progress == false);
     SFH_REQUIRE(contents(game.player) == prefix + "off  \r\n");
+}
+
+SFH_TEST(manager_settings_high_dpi_and_subpixel_validation_and_duplicates) {
+    SettingsGame game;
+    const std::string ini = "[general]\r\nhigh_dpi=ON\r\nhigh_dpi=off\r\nfont_subpixel=OFF\r\nfont_subpixel=rgb\r\n";
+    put(game.player, ini);
+    SFH_REQUIRE(game.load() && game.settings.high_dpi == true && game.settings.font_subpixel == L"off");
+    game.settings.high_dpi = true;
+    game.settings.font_subpixel = L"off";
+    SFH_REQUIRE(game.save() && game.load());
+    const auto saved = contents(game.player);
+    SFH_REQUIRE(saved.find("high_dpi=on\r\n") != saved.npos);
+    SFH_REQUIRE(saved.find("high_dpi=off") == saved.npos);
+    SFH_REQUIRE(saved.find("font_subpixel=off\r\n") != saved.npos);
+    SFH_REQUIRE(saved.find("font_subpixel=rgb") == saved.npos);
+
+    ManagerSettings parsed;
+    SFH_REQUIRE(parse_manager_settings_snippet("[general]\nhigh_dpi=OFF\nfont_subpixel=RGB\n", parsed, game.error));
+    SFH_REQUIRE(parsed.high_dpi == false && parsed.font_subpixel == L"rgb");
+    SFH_REQUIRE(!parse_manager_settings_snippet("[general]\nhigh_dpi=true\n", parsed, game.error));
+    SFH_REQUIRE(game.error == L"high_dpi 仅支持 on 或 off。");
+    SFH_REQUIRE(!parse_manager_settings_snippet("[general]\nfont_subpixel=gray\n", parsed, game.error));
+    SFH_REQUIRE(game.error == L"font_subpixel 仅支持 off、rgb 或 bgr。");
+    SFH_REQUIRE(!parse_manager_settings_snippet("[language]\nhigh_dpi=on\n", parsed, game.error));
+    SFH_REQUIRE(!parse_manager_settings_snippet("[update]\nfont_subpixel=rgb\n", parsed, game.error));
+    for (const auto value : {"false", "1", "0"})
+        SFH_REQUIRE(!parse_manager_settings_snippet(std::string("[general]\nhigh_dpi=") + value, parsed, game.error));
+}
+
+SFH_TEST(manager_settings_display_options_repair_and_load_in_runtime) {
+    SettingsGame game;
+    const auto release = fs::path(__FILEW__).parent_path().parent_path() / L"config/SorceryFontHook.release.ini";
+    auto ini = contents(release);
+    ini.replace(ini.find("high_dpi=on"), 11, "high_dpi=true");
+    ini.replace(ini.find("font_subpixel=off"), 17, "font_subpixel=gray");
+    put(game.player, ini);
+    SFH_REQUIRE(game.load() && !game.settings.high_dpi && game.settings.font_subpixel == L"off");
+    game.settings.font_subpixel = L"gray";
+    SFH_REQUIRE(!game.save() && contents(game.player) == ini);
+    game.settings.font_subpixel = L"off";
+    game.settings.high_dpi = true;
+    SFH_REQUIRE(game.save());
+    const auto repaired = sfh::load_config(game.hook);
+    SFH_REQUIRE(repaired.config && repaired.config->high_dpi() && repaired.config->font_subpixel() == FontSubpixel::off);
+    game.settings.high_dpi = false;
+    game.settings.font_subpixel = L"bgr";
+    SFH_REQUIRE(game.save());
+    const auto changed = sfh::load_config(game.hook);
+    SFH_REQUIRE(changed.config && !changed.config->high_dpi() && changed.config->font_subpixel() == FontSubpixel::bgr);
+}
+
+SFH_TEST(manager_settings_snippet_contains_all_controls_and_vector_bindings) {
+    ManagerSettings settings;
+    settings.font_scale = 1.25f;
+    settings.map_label_scale = 1.75f;
+    settings.kinsoku_mode = L"loose";
+    settings.typography_mode = L"strict";
+    settings.cjk_latin_spacing = false;
+    settings.language = L"original";
+    settings.show_selector = true;
+    settings.punctuation_cleanup = false;
+    settings.high_dpi = false;
+    settings.font_subpixel = L"bgr";
+    settings.update_mirror_url = L"https://mirror.example/";
+    settings.body_italic_style = L"bold_italic";
+    settings.show_reviewed_progress = true;
+    settings.toggle_key = "F8";
+    settings.toggle_enabled = false;
+    settings.vector_font_bindings.fill(L"system:测试字体");
+
+    const auto snippet = format_manager_settings_snippet(settings);
+    for (const auto key : {
+             "font_scale=1.25", "map_label_scale=1.75", "kinsoku_mode=loose",
+             "typography_mode=strict", "cjk_latin_spacing=off", "high_dpi=off",
+             "font_subpixel=bgr", "combat_zh_punctuation_cleanup=off",
+             "body_italic_style=bold_italic", "profile=original", "show_selector=on",
+             "toggle_key=F8", "toggle_enabled=off", "mirror_url=https://mirror.example/",
+             "show_reviewed_progress=on"})
+        SFH_REQUIRE(snippet.find(key) != snippet.npos);
+    for (const auto profile : vector_font_profiles) {
+        const auto key = std::string(profile) + "=system:测试字体";
+        SFH_REQUIRE(snippet.find(key) != snippet.npos);
+    }
+
+    ManagerSettings parsed;
+    std::wstring error;
+    SFH_REQUIRE(parse_manager_settings_snippet(snippet, parsed, error));
+    SFH_REQUIRE(parsed.font_scale == settings.font_scale && parsed.map_label_scale == settings.map_label_scale);
+    SFH_REQUIRE(parsed.kinsoku_mode == settings.kinsoku_mode && parsed.typography_mode == settings.typography_mode);
+    SFH_REQUIRE(parsed.cjk_latin_spacing == settings.cjk_latin_spacing && parsed.language == settings.language);
+    SFH_REQUIRE(parsed.show_selector == settings.show_selector &&
+                parsed.punctuation_cleanup == settings.punctuation_cleanup);
+    SFH_REQUIRE(parsed.high_dpi == settings.high_dpi && parsed.font_subpixel == settings.font_subpixel);
+    SFH_REQUIRE(parsed.update_mirror_url == settings.update_mirror_url &&
+                parsed.body_italic_style == settings.body_italic_style);
+    SFH_REQUIRE(parsed.show_reviewed_progress == settings.show_reviewed_progress &&
+                parsed.toggle_key == settings.toggle_key && !parsed.toggle_enabled);
+    SFH_REQUIRE(parsed.vector_font_bindings == settings.vector_font_bindings);
 }
 
 SFH_TEST(manager_settings_language_hotkey_and_mirror_require_their_sections) {

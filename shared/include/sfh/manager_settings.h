@@ -17,6 +17,8 @@ struct ManagerSettings {
     std::wstring language = L"zh-CN";
     std::optional<bool> show_selector;
     std::optional<bool> punctuation_cleanup;
+    std::optional<bool> high_dpi;
+    std::wstring font_subpixel = L"off";
     std::wstring update_mirror_url;
     std::wstring body_italic_style = L"bold";
     std::array<std::wstring, vector_font_profiles.size()> vector_font_bindings{};

@@ -230,8 +230,14 @@ SFH_TEST(manager_glyphs_checks_bundled_vector_and_custom_faces) {
     const auto hook = dir.path / L"SorceryFontHook";
     const auto vector = hook / L"mods/fonts/vector";
     fs::create_directories(vector);
-    SFH_REQUIRE(fs::copy_file(config / L"font-profiles/Journal/LikeJianJianTi-Regular-ntgt.ttf",
-                              vector / L"bundled.ttf"));
+    auto journal = config / L"font-profiles/Journal/LikeJianJianTi-Regular-ntgt.ttf";
+    if (!fs::is_regular_file(journal)) {
+        wchar_t fonts[MAX_PATH]{};
+        const auto length = GetEnvironmentVariableW(L"SFH_H4_FONT_DIR", fonts, std::size(fonts));
+        SFH_REQUIRE(length && length < std::size(fonts));
+        journal = fs::path(fonts) / journal.filename();
+    }
+    SFH_REQUIRE(fs::is_regular_file(journal) && fs::copy_file(journal, vector / L"bundled.ttf"));
     SFH_REQUIRE(fs::copy_file(config / L"font-shared/FrexSansGB-Bold.ttf", vector / L"fallback.ttf"));
     SFH_REQUIRE(fs::copy_file(config / L"font-shared/SorceryFallbackSymbols.ttf", dir.path / L"custom.ttf"));
 
@@ -288,6 +294,7 @@ SFH_TEST(manager_settings_extended_toggles_and_snippet_sync) {
     SFH_REQUIRE(load_manager_settings(dir.path.wstring(), s, err));
     SFH_REQUIRE(s.show_selector.has_value() && !*s.show_selector);
     SFH_REQUIRE(s.punctuation_cleanup.has_value() && *s.punctuation_cleanup);
+    SFH_REQUIRE(s.high_dpi == true && s.font_subpixel == L"off");
     SFH_REQUIRE(s.kinsoku_mode == L"strict" && s.typography_mode == L"standard" && s.cjk_latin_spacing);
 
     // Toggle switches & verify both [general] and [punctuation] update cleanly while preserving other sections
@@ -299,6 +306,8 @@ SFH_TEST(manager_settings_extended_toggles_and_snippet_sync) {
     s.typography_mode = L"strict";
     s.cjk_latin_spacing = false;
     s.body_italic_style = L"bold_italic";
+    s.high_dpi = false;
+    s.font_subpixel = L"rgb";
     s.language = L"original";
     SFH_REQUIRE(save_manager_settings(dir.path.wstring(), s, err));
 
@@ -307,6 +316,8 @@ SFH_TEST(manager_settings_extended_toggles_and_snippet_sync) {
     SFH_REQUIRE(saved_ini.find("combat_zh_punctuation_cleanup=off") != std::string::npos);
     SFH_REQUIRE(saved_ini.find("[punctuation]\r\nenabled=off") != std::string::npos);
     SFH_REQUIRE(saved_ini.find("[spirit_names]") != std::string::npos);
+    SFH_REQUIRE(saved_ini.find("high_dpi=off") != std::string::npos &&
+                saved_ini.find("font_subpixel=rgb") != std::string::npos);
     ManagerSettings reloaded;
     SFH_REQUIRE(load_manager_settings(dir.path.wstring(), reloaded, err));
     SFH_REQUIRE(reloaded.kinsoku_mode == L"loose" && reloaded.typography_mode == L"strict");
@@ -315,6 +326,13 @@ SFH_TEST(manager_settings_extended_toggles_and_snippet_sync) {
 
     // 2-way INI snippet round-trip
     const std::string snippet = format_manager_settings_snippet(s);
+    for (const auto key : {"high_dpi=off", "font_subpixel=rgb", "kinsoku_mode=loose",
+                          "typography_mode=strict", "cjk_latin_spacing=off", "font_scale=1.25",
+                          "map_label_scale=1.75", "combat_zh_punctuation_cleanup=off",
+                          "body_italic_style=bold_italic", "profile=original", "show_selector=on",
+                          "toggle_key=Q", "toggle_enabled=on", "mirror_url=",
+                          "show_reviewed_progress=off", "[vector_fonts]"})
+        SFH_REQUIRE(snippet.find(key) != snippet.npos);
     ManagerSettings parsed;
     SFH_REQUIRE(parse_manager_settings_snippet(snippet, parsed, err));
     SFH_REQUIRE(std::fabs(parsed.font_scale - 1.25f) < 0.001f);
@@ -324,6 +342,7 @@ SFH_TEST(manager_settings_extended_toggles_and_snippet_sync) {
     SFH_REQUIRE(parsed.kinsoku_mode == L"loose" && parsed.typography_mode == L"strict");
     SFH_REQUIRE(!parsed.cjk_latin_spacing);
     SFH_REQUIRE(parsed.body_italic_style == L"bold_italic" && parsed.language == L"original");
+    SFH_REQUIRE(parsed.high_dpi == false && parsed.font_subpixel == L"rgb");
     SFH_REQUIRE(parse_manager_settings_snippet("[general]\ntypography_mode=off\n", parsed, err));
     SFH_REQUIRE(parsed.typography_mode == L"off" && !parsed.cjk_latin_spacing);
     SFH_REQUIRE(parse_manager_settings_snippet("[general]\ntypography_mode=off\ncjk_latin_spacing=on\n", parsed, err));
@@ -493,7 +512,8 @@ SFH_TEST(manager_ui_split_layout_preserves_page_hits) {
     SpellbookApp app(L"");
     app.mode = AppMode::installed;
     app.spread = 1;
-    static_assert(std::size(kPage1SettingRows) == 6 && std::size(kSettingsSwitches) == 3);
+    static_assert(std::size(kPage1SettingRows) == 7 && std::size(kSettingsSwitches) == 2);
+    static_assert(kSettingsSwitches[0].id == HitId::p1_sw_high_dpi && kSettingsSwitches[1].id == HitId::p1_sw_reviewed);
     float previous_bottom = kPageH * 0.172f;
     for (const auto& row : kPage1SettingRows) {
         const auto first = row.SegmentBounds(0);
@@ -535,14 +555,13 @@ SFH_TEST(manager_ui_hotkey_and_mirror_segments_sync_ini_and_dirty_pages) {
     SFH_REQUIRE(app.hwnd != nullptr);
     app.mode = AppMode::installed;
     app.spread = 1;
-    const auto& toggle = kPage1SettingRows[4];
-    const auto& mirror = kPage1SettingRows[5];
+    const auto& toggle = kPage1SettingRows[5];
+    const auto& mirror = kPage1SettingRows[6];
     const auto click = [&](RectF box) {
         const auto raster = ClientRaster(app.hwnd);
         const auto p = raster.PageTransform(false).TransformPoint({(box.l + box.r) * 0.5f, (box.t + box.b) * 0.5f});
-        const auto point = app.ClientToBook(static_cast<int>(raster.origin.x + std::lround(p.x)),
-                                            static_cast<int>(raster.origin.y + std::lround(p.y)));
-        app.SelectSettingSegment(app.HitTest(point.x, point.y));
+        app.HandleLButtonDown(static_cast<int>(raster.origin.x + std::lround(p.x)),
+                              static_cast<int>(raster.origin.y + std::lround(p.y)));
     };
     const auto start = [&](std::string_view snippet) {
         std::wstring error;
@@ -553,6 +572,20 @@ SFH_TEST(manager_ui_hotkey_and_mirror_segments_sync_ini_and_dirty_pages) {
         SFH_REQUIRE(!app.HasUnsavedSettings());
     };
     start("[language]\ntoggle_key=F10\ntoggle_enabled=on\n[update]\nmirror_url=https://example.test/github/\n");
+    const auto& subpixel = kPage1SettingRows[1];
+    click(subpixel.SegmentBounds(1));
+    SFH_REQUIRE(app.draft.font_subpixel == L"rgb" &&
+                app.ini_text.find(L"font_subpixel=rgb") != app.ini_text.npos && app.HasUnsavedSettings());
+    click(subpixel.SegmentBounds(2));
+    SFH_REQUIRE(app.draft.font_subpixel == L"bgr" && app.ini_text.find(L"font_subpixel=bgr") != app.ini_text.npos);
+    click(subpixel.SegmentBounds(0));
+    SFH_REQUIRE(app.draft.font_subpixel == L"off" && !app.HasUnsavedSettings());
+    click(ui_layout::kSettingsSwitches[0].row);
+    SFH_REQUIRE(app.draft.high_dpi == false && app.ini_text.find(L"high_dpi=off") != app.ini_text.npos &&
+                app.HasUnsavedSettings());
+    click(subpixel.SegmentBounds(2));
+    click(ui_layout::kSettingsRevert);
+    SFH_REQUIRE(!app.HasUnsavedSettings() && app.ini_text.find(L"high_dpi=on\r\nfont_subpixel=off") != app.ini_text.npos);
     SFH_REQUIRE(toggle.segments.size() == 2 && mirror.segments.size() == 2);
     SFH_REQUIRE(toggle.IsSelected(app.draft, toggle.segments[1]) && !toggle.IsSelected(app.draft, toggle.segments[0]));
     SFH_REQUIRE(ui_layout::ToggleKeySegmentLabel(app.draft.toggle_key, false) == L"F10");
@@ -715,7 +748,7 @@ SFH_TEST(manager_ui_fit_preserves_scaled_hits_and_rejects_letterbox) {
                                                                       (bounds.t + bounds.b) * 0.5f});
             return hit({p.x + raster.origin.x, p.y + raster.origin.y});
         };
-        SFH_REQUIRE(hit_page(false, kSettingsSwitches[0].row) == HitId::p1_sw_selector);
+        SFH_REQUIRE(hit_page(false, kSettingsSwitches[0].row) == HitId::p1_sw_high_dpi);
         SFH_REQUIRE(hit_page(true, kGlyphBox) == HitId::p1_glyph_box);
         SFH_REQUIRE(hit_page(true, kIniBox) == HitId::p1_ini_box);
         SFH_REQUIRE(hit({raster.origin.x + kWindowMinCenter.x * raster.pixels.width / kBookW,

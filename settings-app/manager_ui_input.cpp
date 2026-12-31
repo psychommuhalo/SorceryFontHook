@@ -60,6 +60,7 @@ void SpellbookApp::LoadSettingsFromDisk() {
     if (load_manager_settings(game_root, loaded, err)) {
         if (!loaded.show_selector.has_value()) loaded.show_selector = false;
         if (!loaded.punctuation_cleanup.has_value()) loaded.punctuation_cleanup = true;
+        if (!loaded.high_dpi.has_value()) loaded.high_dpi = true;
         if (!loaded.show_reviewed_progress.has_value()) loaded.show_reviewed_progress = false;
         saved_settings = loaded;
         draft = loaded;

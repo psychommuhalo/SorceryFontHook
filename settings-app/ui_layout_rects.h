@@ -44,6 +44,9 @@ enum class HitId {
     p1_body_bold,
     p1_body_bold_italic,
     p1_body_italic,
+    p1_subpixel_off,
+    p1_subpixel_rgb,
+    p1_subpixel_bgr,
     p1_kinsoku_loose,
     p1_kinsoku_strict,
     p1_typography_off,
@@ -55,8 +58,7 @@ enum class HitId {
     p1_toggle_key,
     p1_mirror_official,
     p1_mirror_preset,
-    p1_sw_selector,
-    p1_sw_punct,
+    p1_sw_high_dpi,
     p1_sw_reviewed,
     p1_font_builder,
     p1_open_log,
@@ -106,12 +108,12 @@ struct RectF {
     [[nodiscard]] D2D1_RECT_F d2d() const noexcept;
 };
 
-inline constexpr float kPage1RowStep = 58.0f;
+inline constexpr float kPage1RowStep = 55.0f;
 inline constexpr float kPage1FirstRowY = 208.0f;
-inline constexpr float kPage1Divider2Y = 542.0f;
-inline constexpr float kPage1SwitchStep = 54.0f;
-inline constexpr float kPage1SelectorY = 576.0f;
-inline constexpr float kPage1Divider3Y = 722.0f;
+inline constexpr float kPage1Divider2Y = 580.0f;
+inline constexpr float kPage1SwitchStep = 56.0f;
+inline constexpr float kPage1SelectorY = 614.0f;
+inline constexpr float kPage1Divider3Y = 720.0f;
 inline constexpr float kPage1LinkStep = 54.0f;
 inline constexpr float kPage1FirstLinkY = 758.0f;
 
@@ -138,6 +140,11 @@ inline constexpr Page1Segment kBodyStyleSegments[] = {
     {L"粗体", L"bold", 66.0f, HitId::p1_body_bold},
     {L"粗斜", L"bold_italic", 66.0f, HitId::p1_body_bold_italic},
     {L"斜体", L"italic", 66.0f, HitId::p1_body_italic},
+};
+inline constexpr Page1Segment kSubpixelSegments[] = {
+    {L"灰度", L"off", 66.0f, HitId::p1_subpixel_off},
+    {L"RGB", L"rgb", 66.0f, HitId::p1_subpixel_rgb},
+    {L"BGR", L"bgr", 66.0f, HitId::p1_subpixel_bgr},
 };
 inline constexpr Page1Segment kKinsokuSegments[] = {
     {L"宽松", L"loose", 86.0f, HitId::p1_kinsoku_loose},
@@ -173,11 +180,12 @@ struct Page1SettingRow {
 
 inline constexpr Page1SettingRow kPage1SettingRows[] = {
     {L"正文强调", kPage1FirstRowY, &ManagerSettings::body_italic_style, kBodyStyleSegments},
-    {L"避头尾", kPage1FirstRowY + kPage1RowStep, &ManagerSettings::kinsoku_mode, kKinsokuSegments},
-    {L"行排版与挤压", kPage1FirstRowY + 2 * kPage1RowStep, &ManagerSettings::typography_mode, kTypographySegments},
-    {L"游戏语言", kPage1FirstRowY + 3 * kPage1RowStep, &ManagerSettings::language, kLanguageSegments},
-    {L"切换语言", kPage1FirstRowY + 4 * kPage1RowStep, nullptr, kToggleSegments},
-    {L"更新镜像", kPage1FirstRowY + 5 * kPage1RowStep, &ManagerSettings::update_mirror_url, kMirrorSegments},
+    {L"字体抗锯齿", kPage1FirstRowY + kPage1RowStep, &ManagerSettings::font_subpixel, kSubpixelSegments},
+    {L"避头尾", kPage1FirstRowY + 2 * kPage1RowStep, &ManagerSettings::kinsoku_mode, kKinsokuSegments},
+    {L"行排版与挤压", kPage1FirstRowY + 3 * kPage1RowStep, &ManagerSettings::typography_mode, kTypographySegments},
+    {L"游戏语言", kPage1FirstRowY + 4 * kPage1RowStep, &ManagerSettings::language, kLanguageSegments},
+    {L"切换语言", kPage1FirstRowY + 5 * kPage1RowStep, nullptr, kToggleSegments},
+    {L"更新镜像", kPage1FirstRowY + 6 * kPage1RowStep, &ManagerSettings::update_mirror_url, kMirrorSegments},
 };
 
 struct Page1Link {
@@ -360,9 +368,8 @@ constexpr SettingSwitch SwitchRow(const wchar_t* label, HitId id, std::optional<
 }
 
 inline constexpr SettingSwitch kSettingsSwitches[]{
-    SwitchRow(L"语言选择器", HitId::p1_sw_selector, &ManagerSettings::show_selector, false, kPage1SelectorY),
-    SwitchRow(L"标点修正", HitId::p1_sw_punct, &ManagerSettings::punctuation_cleanup, true, kPage1SelectorY + kPage1SwitchStep),
-    SwitchRow(L"已审核进度", HitId::p1_sw_reviewed, &ManagerSettings::show_reviewed_progress, false, kPage1SelectorY + 2 * kPage1SwitchStep),
+    SwitchRow(L"高 DPI 感知", HitId::p1_sw_high_dpi, &ManagerSettings::high_dpi, true, kPage1SelectorY),
+    SwitchRow(L"已审核进度", HitId::p1_sw_reviewed, &ManagerSettings::show_reviewed_progress, false, kPage1SelectorY + kPage1SwitchStep),
 };
 inline constexpr RectF kSettingsRevert{kPageW * 0.60f, kHomeRevert.t, kPageW * 0.742f, kHomeRevert.b};
 inline constexpr RectF kSettingsSave{kPageW * 0.750f, kHomeRevert.t, kPageW * 0.848f, kHomeRevert.b};
