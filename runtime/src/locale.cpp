@@ -5,6 +5,19 @@
 #include <bit>
 
 namespace sfh {
+namespace {
+constinit thread_local std::optional<LocaleMode> thread_mode;
+}
+
+LocaleState::ScopedThreadMode::ScopedThreadMode(LocaleMode mode) noexcept
+    : previous_(thread_mode) {
+    thread_mode = mode;
+}
+
+LocaleState::ScopedThreadMode::~ScopedThreadMode() noexcept {
+    thread_mode = previous_;
+}
+
 const char* locale_mode_name(LocaleMode mode) noexcept {
     return mode == LocaleMode::en ? "en" : "zh";
 }
@@ -15,6 +28,7 @@ LocaleState::LocaleState(LocaleConfig config, Logger* logger) noexcept
       logger_(logger) {}
 
 LocaleMode LocaleState::mode() const noexcept {
+    if (thread_mode) return *thread_mode;
     return static_cast<LocaleMode>(mode_.load(std::memory_order_acquire));
 }
 
@@ -53,6 +67,8 @@ void LocaleState::unregister_refresh_listener(void* context) const noexcept {
 }
 
 void LocaleState::poll_refresh_on_main_thread() const noexcept {
+    // Leave pending global changes for the next poll outside a shadow evaluation.
+    if (thread_mode) return;
     if (dispatched_.load(std::memory_order_relaxed) == generation()) return;
     AcquireSRWLockExclusive(&refresh_lock_);
     const auto current = generation_.load(std::memory_order_acquire);

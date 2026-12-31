@@ -449,6 +449,7 @@ struct PakRouteObserver::State {
     };
     struct ContentSlot {
         OwnedObject view;
+        std::string initial_markup;
         std::vector<OwnedObject> appended;
     };
     struct ChunkDisplay {
@@ -472,6 +473,7 @@ struct PakRouteObserver::State {
     ObjcId active_story{}, options_view{}, options_chunk{}, latest_chunk{};
     bool title_options{};
     std::unordered_map<ObjcId, ChunkEntry> chunk_entries;
+    std::unordered_set<ObjcId> non_replayable_chunks;
     std::unordered_map<ObjcId, std::vector<ChunkDisplay>> content_displays;
     std::unordered_map<ObjcId, SimpleDisplay> simple_displays;
     std::vector<ObjcId> markers;
@@ -489,10 +491,13 @@ struct PakRouteObserver::State {
     void bind_display(ChunkDisplay& display, ObjcId chunk, ObjcId previous);
     void prune_content(ObjcId view);
     void prune_entries();
+    bool is_non_replayable_chunk(ObjcId chunk, bool* combat = nullptr) const;
+    void localize_chunk_array(ObjcId chunk, LocaleMode mode) const;
 
-    Imp implementation(ObjcId receiver, Selector sel) const {
+    Imp implementation(ObjcId receiver, Selector sel, std::string_view encoding = {}) const {
         const auto cls = receiver && sel ? api.object_getClass(receiver) : nullptr;
         const auto method = cls && sel ? api.class_getInstanceMethod(cls, sel) : nullptr;
+        if (!encoding.empty() && (!method || !encoding_equals(api.method_getTypeEncoding(method), encoding))) return nullptr;
         return method ? api.method_getImplementation(method) : nullptr;
     }
     template<class Result = ObjcId, class... Args>
@@ -519,6 +524,7 @@ struct PakRouteObserver::State {
     OwnedObject replay_chunk(ObjcId chunk, ObjcId context, ObjcId before);
     void layout_text(ObjcId label) const;
     void layout_chunk(ObjcId view) const;
+    ObjcId localized_markup(const ContentSlot& slot, LocaleMode mode) const;
     bool refresh_content(ObjcId view, const ChunkDisplay& display, ObjcId shadow, LocaleMode mode);
     bool refresh_selected_title(ObjcId view, ChunkDisplay& display, ObjcId shadow_options);
     void refresh_simple(ObjcId view, const SimpleDisplay& display, ObjcId shadow);
@@ -701,6 +707,7 @@ enum ViewHook : std::size_t {
     hook_story, hook_options, hook_content, hook_marker, hook_custom, hook_action, hook_remove_content,
     hook_options_array, hook_options_titles, hook_story_init, hook_story_json, hook_saved_chunk,
     hook_choice_index, hook_choice_event, hook_append, hook_simple, hook_map_name, hook_map_alternative,
+    hook_process_result, hook_clear_chunk, hook_append_string, hook_append_custom, hook_evaluate_block,
     view_hook_count
 };
 std::array<OriginalImpSlot, view_hook_count> view_originals;
@@ -708,6 +715,54 @@ std::array<LocaleDeallocHook, view_hook_count> view_cleanup;
 thread_local bool replaying{};
 thread_local ObjcId replay_chunk_target{};
 thread_local ObjcId replay_source_array{};
+
+struct EvaluationScope {
+    static inline thread_local EvaluationScope* current{};
+    ObjcId chunk;
+    EvaluationScope* previous = current;
+
+    explicit EvaluationScope(ObjcId self) : chunk(self) { current = this; }
+    ~EvaluationScope() { current = previous; }
+
+    static bool contains(ObjcId self) {
+        for (auto frame = current; frame; frame = frame->previous) {
+            if (frame->chunk == self) return true;
+        }
+        return false;
+    }
+};
+
+void process_result(ObjcId self, Selector command) {
+    const EvaluationScope scope{self};
+    typed_imp<ClearStitchesFn>(view_originals[hook_process_result].wait())(self, command);
+}
+
+void mark_external_mutation(ObjcId self, ViewHook kind) {
+    if (replaying || (kind != hook_clear_chunk && EvaluationScope::contains(self))) return;
+    const auto state = hook_state.acquire();
+    if (!state || !state->views_enabled) return;
+    const auto call = state->gate->enter();
+    if (!call.extension_enabled()) return;
+    const std::lock_guard lock{state->knot_mutex};
+    if (kind == hook_evaluate_block) {
+        auto entry = state->ivar(self, state->chunk_entry_name);
+        if (!entry) entry = state->send(self, "entryStitchFullName");
+        if (state->text(entry) != "start") return;
+    }
+    state->non_replayable_chunks.insert(self);
+}
+
+template<ViewHook kind, class... Args>
+void mutate_chunk(ObjcId self, Selector command, Args... args) {
+    using Fn = void (*)(ObjcId, Selector, Args...);
+    const auto original = typed_imp<Fn>(view_originals[kind].wait());
+    try {
+        mark_external_mutation(self, kind);
+    } catch (...) {
+        // A failed observation must still let the game append its original content.
+    }
+    original(self, command, args...);
+}
 
 template<ViewHook kind>
 void view_dealloc(ObjcId self, Selector command) noexcept {
@@ -1282,6 +1337,8 @@ bool PakRouteObserver::State::stage_views(HookTransaction& transaction) noexcept
         {hook_action, "INKActionContentElement", "evaluateInChunk:", "v12@0:4@8", callback_imp(&evaluate_content<hook_action>)},
     };
     const Binding optional[] = {
+        {hook_clear_chunk, "INKStoryChunk", "removeAllContent", "v8@0:4",
+            callback_imp<ClearStitchesFn>(&mutate_chunk<hook_clear_chunk>)},
         {hook_options_array, "StoryOptionsView", "createOptionViews:width:", "v16@0:4@8f12",
             callback_imp(&show_options<hook_options_array>)},
         {hook_options_titles, "StoryOptionsView", "createOptionViewsWithTitles:", "v12@0:4@8", callback_imp(&show_titles)},
@@ -1314,6 +1371,24 @@ bool PakRouteObserver::State::stage_views(HookTransaction& transaction) noexcept
         if (!stage_binding(binding) && !transaction.rollback_to(checkpoint)) return false;
     }
 
+    // These calls also happen during ordinary story evaluation.
+    const auto process_checkpoint = transaction.checkpoint();
+    if (stage_binding({hook_process_result, "INKStoryChunk", "processResult", "v8@0:4", callback_imp(&process_result)})) {
+        using AppendStringFn = void (*)(ObjcId, Selector, ObjcId, int);
+        const Binding mutations[] = {
+            {hook_append_string, "INKStoryChunk", "appendString:asNewContentObject:", "v16@0:4@8i12",
+                callback_imp<AppendStringFn>(&mutate_chunk<hook_append_string>)},
+            {hook_append_custom, "INKStoryChunk", "appendCustomContent:", "v12@0:4@8",
+                callback_imp<KnotInitFn>(&mutate_chunk<hook_append_custom>)},
+            {hook_evaluate_block, "INKStoryChunk", "evaluateBuildingBlock:", "v12@0:4@8",
+                callback_imp<KnotInitFn>(&mutate_chunk<hook_evaluate_block>)}
+        };
+        for (const auto& binding : mutations) {
+            const auto checkpoint = transaction.checkpoint();
+            if (!stage_binding(binding) && !transaction.rollback_to(checkpoint)) return false;
+        }
+    } else if (!transaction.rollback_to(process_checkpoint)) return false;
+
     const auto simple_class = api.objc_getClass("SimpleChunkView");
     simple_option_class = api.objc_getClass("SimpleOptionButton");
     simple_label = object_field(simple_class, "_contentLabel");
@@ -1344,6 +1419,7 @@ void PakRouteObserver::State::forget_story() noexcept {
     for (auto& [view, displays] : content_displays)
         std::erase_if(displays, [](const ChunkDisplay& display) { return display.chunk != nullptr; });
     chunk_entries.clear();
+    non_replayable_chunks.clear();
     simple_displays.clear();
 }
 
@@ -1410,18 +1486,19 @@ void PakRouteObserver::State::track_content(ObjcId view, ObjcId array, ObjcId vi
     if (!display.content_array) return;
     display.reused_view = reused;
     display.selected_title = text(send(reused, "title"));
-    std::uint32_t strings = 0;
-    for (std::uint32_t i = 0, n = count(array); i < n; ++i) {
-        if (is_kind(at(array, i), string_class)) ++strings;
-    }
+    std::uint32_t cursor = 0;
+    const auto length = count(array);
     for (std::uint32_t i = 0, n = count(views); i < n; ++i) {
         const auto child = at(views, i);
         if (!child) continue;
         display.visible_views.push_back(child);
-        if (!strings || !is_kind(child, chunk_view_class)) continue;
-        auto pin = hold(child);
-        if (pin) display.text_views.push_back({std::move(pin), {}});
-        --strings;
+        if (!is_kind(child, chunk_view_class)) continue;
+        while (cursor < length) {
+            const auto markup = at(array, cursor++);
+            if (!is_kind(markup, string_class)) continue;
+            display.text_views.push_back({hold(child), text(markup), {}});
+            break;
+        }
     }
 
     const auto state = send(active_story, "state");
@@ -1435,13 +1512,16 @@ void PakRouteObserver::State::track_content(ObjcId view, ObjcId array, ObjcId vi
     }
 
     auto& displays = content_displays[view];
-    if (!display.chunk && end > 0) {
+    if (!display.chunk && end > 0 && pending_choice.next && reused) {
         const auto latest = send(state, "latestChunk");
-        const auto already_bound = std::any_of(displays.begin(), displays.end(), [latest](const ChunkDisplay& item) {
-            return item.chunk == latest;
-        });
-        if (latest && !already_bound && (latest_chunk == latest || pending_choice.next == latest))
-            bind_display(display, latest, end > 1 ? send(state, "chunkAtIndex:", end - 2) : nullptr);
+        const auto source = send(latest, "evaluatedContentObjects");
+        // A choice transition can pass a shallow copy of the story array.
+        if (latest == pending_choice.next && !is_non_replayable_chunk(latest) &&
+            pending_choice.content_view == view && length && length == count(source)) {
+            std::uint32_t i = 0;
+            while (i < length && at(array, i) == at(source, i)) ++i;
+            if (i == length) bind_display(display, latest, end > 1 ? send(state, "chunkAtIndex:", end - 2) : nullptr);
+        }
     }
     if (pending_choice.previous && (!pending_choice.content_view || pending_choice.content_view == view) &&
         ((pending_choice.next && pending_choice.next == display.chunk) ||
@@ -1494,7 +1574,7 @@ void PakRouteObserver::State::prune_content(ObjcId view) {
 }
 
 void PakRouteObserver::State::prune_entries() {
-    if (chunk_entries.empty()) return;
+    if (chunk_entries.empty() && non_replayable_chunks.empty()) return;
     std::unordered_set<ObjcId> retained;
     retained.insert(latest_chunk);
     if (pending_choice.previous) retained.insert(pending_choice.previous);
@@ -1509,6 +1589,13 @@ void PakRouteObserver::State::prune_entries() {
         }
     }
     std::erase_if(chunk_entries, [&](const auto& entry) { return !retained.contains(entry.first); });
+    if (non_replayable_chunks.empty()) return;
+    const auto state = send(active_story, "state");
+    for (int i = 0, n = send<int>(state, "numberOfChunks"); i < n; ++i) {
+        const auto chunk = send(state, "chunkAtIndex:", i);
+        if (non_replayable_chunks.contains(chunk)) retained.insert(chunk);
+    }
+    std::erase_if(non_replayable_chunks, [&](ObjcId chunk) { return !retained.contains(chunk); });
 }
 
 void PakRouteObserver::State::load_map_titles() {
@@ -1623,14 +1710,63 @@ void PakRouteObserver::State::layout_chunk(ObjcId view) const {
     send<void>(view, "layoutSubviews");
 }
 
+bool PakRouteObserver::State::is_non_replayable_chunk(ObjcId chunk, bool* combat) const {
+    const auto data = send(chunk, "extraData");
+    const auto enabled = [&](const char* key) {
+        if (!data) return false;
+        const auto flag = send(data, "objectForKey:", objects.string_with_utf8(key));
+        return send<int>(flag, "boolValue") != 0;
+    };
+    const bool combat_only = enabled("isCombatOnlyChunk");
+    if (combat) *combat = combat_only;
+    return combat_only || non_replayable_chunks.contains(chunk) || enabled("isDiceScratchChunk");
+}
+
+void PakRouteObserver::State::localize_chunk_array(ObjcId chunk, LocaleMode mode) const {
+    const auto array = send(chunk, "evaluatedContentObjects");
+    const auto selector = api.sel_registerName("replaceObjectAtIndex:withObject:");
+    using Replace = void (*)(ObjcId, Selector, std::uint32_t, ObjcId);
+    const auto replace = typed_imp<Replace>(implementation(array, selector, "v16@0:4I8@12"));
+    if (!replace) return;
+    for (std::uint32_t i = 0, n = count(array); i < n; ++i) {
+        const auto value = at(array, i);
+        if (!is_kind(value, string_class)) continue;
+        const auto next = localized_ui_title(value, mode);
+        if (next && next != value && !text(next).empty()) replace(array, selector, i, next);
+    }
+}
+
+ObjcId PakRouteObserver::State::localized_markup(const ContentSlot& slot, LocaleMode mode) const {
+    const auto initial = objects.string_with_utf8(slot.initial_markup.c_str());
+    if (!initial) return nullptr;
+    const auto other = mode == LocaleMode::en ? LocaleMode::zh : LocaleMode::en;
+    bool matched = false;
+    const auto translate = [&](ObjcId part) {
+        const auto target = localized_ui_title(part, mode);
+        // Switching back to the original language returns the original object even on a match.
+        if (target && (target != part || localized_ui_title(part, other) != part)) matched = true;
+        return target ? target : part;
+    };
+    const auto first = translate(initial);
+    if (slot.appended.empty()) return matched ? first : nullptr;
+    auto combined = text(first);
+    for (const auto& fragment : slot.appended) combined += text(translate(fragment.get()));
+    return matched ? objects.string_with_utf8(combined.c_str()) : nullptr;
+}
+
 bool PakRouteObserver::State::refresh_content(ObjcId view, const ChunkDisplay& display, ObjcId shadow, LocaleMode mode) {
-    const auto after = send(shadow, "evaluatedContentObjects");
-    if (!after || display.text_views.empty()) return false;
+    if (display.text_views.empty()) return false;
 
     std::vector<ObjcId> after_strings;
-    for (std::uint32_t i = 0, n = count(after); i < n; ++i) {
-        const auto item = at(after, i);
-        if (is_kind(item, string_class)) after_strings.push_back(item);
+    if (shadow) {
+        const auto after = send(shadow, "evaluatedContentObjects");
+        for (std::uint32_t i = 0, n = count(after); i < n; ++i) {
+            const auto item = at(after, i);
+            if (!is_kind(item, string_class)) continue;
+            if (text(item).find_first_not_of(" \t\r\n\v\f") == std::string::npos) return false;
+            after_strings.push_back(item);
+        }
+        if (after_strings.size() < display.text_views.size()) return false;
     }
     const auto parser = reinterpret_cast<ObjcId>(api.objc_getClass("INKMarkupParser"));
     const auto font = send(send(view, "skin"), "fontSet");
@@ -1641,9 +1777,12 @@ bool PakRouteObserver::State::refresh_content(ObjcId view, const ChunkDisplay& d
         const auto& slot = display.text_views[i];
         const auto chunk_view = slot.view.get();
         if (!contains(send(view, "contentViews"), chunk_view)) continue;
-        auto next = i < after_strings.size() ? after_strings[i] : objects.string_with_utf8("");
-        if ((i + 1 == display.text_views.size() && i + 1 < after_strings.size()) || !slot.appended.empty()) {
-            auto combined = text(next);
+        ObjcId next{};
+        if (!shadow) {
+            next = localized_markup(slot, mode);
+            if (text(next).empty()) continue;
+        } else if ((i + 1 == display.text_views.size() && i + 1 < after_strings.size()) || !slot.appended.empty()) {
+            auto combined = text(after_strings[i]);
             if (i + 1 == display.text_views.size()) {
                 for (std::size_t j = i + 1; j < after_strings.size(); ++j) {
                     combined += "<br><br>";
@@ -1652,7 +1791,10 @@ bool PakRouteObserver::State::refresh_content(ObjcId view, const ChunkDisplay& d
             }
             for (const auto& fragment : slot.appended) combined += text(localized_ui_title(fragment.get(), mode));
             next = objects.string_with_utf8(combined.c_str());
+        } else {
+            next = after_strings[i];
         }
+        if (!next) continue;
         const auto styled = send(parser, "attributedStringFromMarkedUpString:withFont:customStyles:options:",
                                  next, font, styles, 0u);
         if (!styled) continue;
@@ -1797,7 +1939,7 @@ void PakRouteObserver::State::refresh_views(LocaleMode mode) {
             updated_options = hold(pinned_options.get());
         }
     }
-    if (!roots.empty() && state) {
+    if ((!roots.empty() && state) || !content_displays.empty()) {
         std::vector<OwnedObject> views;
         views.reserve(content_displays.size());
         for (const auto& [view, displays] : content_displays) {
@@ -1831,13 +1973,17 @@ void PakRouteObserver::State::refresh_views(LocaleMode mode) {
 
         struct DisplayRef { std::size_t view; ChunkDisplay* display; };
         std::vector<std::vector<DisplayRef>> displayed(history.size());
+        std::vector<bool> changed(views.size());
         for (std::size_t i = 0; i < views.size(); ++i) {
             const auto found = content_displays.find(views[i].get());
             if (found == content_displays.end()) continue;
             for (auto& display : found->second) {
                 const auto array = by_array.find(display.content_array.get());
                 const auto bound = by_chunk.find(display.chunk);
-                if (array == by_array.end() && bound == by_chunk.end()) continue;
+                if (array == by_array.end() && bound == by_chunk.end()) {
+                    if (refresh_content(views[i].get(), display, nullptr, mode)) changed[i] = true;
+                    continue;
+                }
                 const auto j = array != by_array.end() ? array->second : bound->second;
                 const auto chunk = history[j];
                 const auto previous = j ? history[j - 1] : nullptr;
@@ -1847,7 +1993,6 @@ void PakRouteObserver::State::refresh_views(LocaleMode mode) {
         }
         prune_entries();
 
-        std::vector<bool> changed(views.size());
         struct SimpleRef { OwnedObject view; const SimpleDisplay* display; };
         std::vector<std::vector<SimpleRef>> simple(history.size());
         for (const auto& [view, display] : simple_displays) {
@@ -1860,6 +2005,16 @@ void PakRouteObserver::State::refresh_views(LocaleMode mode) {
         for (std::size_t i = 0; i < history.size(); ++i) {
             const auto chunk = history[i];
             if (!chunk) { previous_shadow.reset(); continue; }
+            bool combat{};
+            if (is_non_replayable_chunk(chunk, &combat)) {
+                previous_shadow.reset();
+                if (combat) localize_chunk_array(chunk, mode);
+                for (const auto& ref : displayed[i]) {
+                    if (refresh_content(views[ref.view].get(), *ref.display, nullptr, mode)) changed[ref.view] = true;
+                }
+                continue;
+            }
+            if (roots.empty()) continue;
             for (const auto& ref : displayed[i]) {
                 if (refresh_selected_title(views[ref.view].get(), *ref.display,
                                            send(previous_shadow.get(), "options"))) changed[ref.view] = true;

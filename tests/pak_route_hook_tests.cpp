@@ -79,6 +79,7 @@ enum FakeMethod : std::size_t {
     scene_remove, scene_show_array, scene_show_titles, scene_story_init, scene_story_json, scene_saved_chunk,
     scene_choice_index, scene_choice_event, scene_append_string, scene_is_kind, scene_option_at, scene_button_at,
     scene_map_name, scene_map_alternative, scene_member, scene_simple_init, scene_simple_alloc, scene_simple_dealloc, scene_alert,
+    scene_clear, scene_write, scene_bool, scene_replace, scene_evaluate_block,
     method_count,
 };
 constexpr auto en_ink_value = 42;
@@ -226,8 +227,19 @@ sfh::ObjcId allocate_knot(sfh::ObjcId, sfh::Selector) {
 
 void clear_knot_stitches(sfh::ObjcId, sfh::Selector) { ++clear_calls; }
 
+namespace scene {
+constexpr uintptr_t note_base = 850;
+constexpr const char* notes[]{"isCombatOnlyChunk", "isDiceScratchChunk", "@[round1]Strike", "@[round1]出击",
+    "@[round2]Parry", "@[round2]格挡", "@[round3]Unpaired", "@[round1]Strike@[round2]Parry",
+    "@[round1]出击@[round2]格挡", "Spell", "Item", " \t\n",
+    "@[round1]Dodge", "@[round2]Block", "@[round3]Riposte",
+    "@[round1]闪避", "@[round2]防御", "@[round3]反击"};
+}
+
 sfh::ObjcId make_story_name(sfh::ObjcId, sfh::Selector, const char* name) {
     const auto text = std::string_view{name};
+    for (std::size_t i = 0; i < std::size(scene::notes); ++i)
+        if (text == scene::notes[i]) return pointer_at<sfh::ObjcId>(scene::note_base + i);
     if (text == "locations") return pointer_at<sfh::ObjcId>(810);
     if (text == "descriptiveName") return pointer_at<sfh::ObjcId>(813);
     if (text == "ancientDescriptiveName") return pointer_at<sfh::ObjcId>(814);
@@ -287,7 +299,8 @@ constexpr const char* selectors[]{"processNewChunkWithStitch:silently:", "create
     "storyOptionIndexWasChosen:", "appendStringContent:", "isKindOfClass:", "optionAtIndex:", "customContentClassName",
     "storyOptionsView", "storyContentView", "optionViewAtIndex:", "titleView", "sizeToFit", "layoutSubviews", "lastChunkView",
     "descriptiveName", "alternativeDescription", "objectForKey:", "allKeys", "attributedText", "text", "setText:",
-    "initWithFrame:forChunk:textColor:useOutOfMetaphorOptions:"};
+    "initWithFrame:forChunk:textColor:useOutOfMetaphorOptions:", "extraData", "boolValue", "removeAllContent",
+    "appendString:asNewContentObject:", "replaceObjectAtIndex:withObject:", "evaluateBuildingBlock:"};
 constexpr uintptr_t class_base = 300, selector_base = 400;
 const Id story = pointer_at<Id>(500), state = pointer_at<Id>(501), logic = pointer_at<Id>(502),
          snapshot = pointer_at<Id>(503), copy = pointer_at<Id>(504), chunk = pointer_at<Id>(505),
@@ -311,11 +324,16 @@ const Id simple_view = pointer_at<Id>(600), simple_shadow = pointer_at<Id>(601),
          simple_title = pointer_at<Id>(606), simple_shadow_title = pointer_at<Id>(607),
          map_location = pointer_at<Id>(824), map_en = pointer_at<Id>(825), map_zh = pointer_at<Id>(826),
          ancient_en = pointer_at<Id>(827), ancient_zh = pointer_at<Id>(828), no_view = pointer_at<Id>(829),
-         trailing_text = pointer_at<Id>(830), empty_text = pointer_at<Id>(831), joined_tail = pointer_at<Id>(832),
+         trailing_text = pointer_at<Id>(830), joined_tail = pointer_at<Id>(832),
          copied_array = pointer_at<Id>(833);
+const Id strike_en = pointer_at<Id>(852), strike_zh = pointer_at<Id>(853),
+         parry_en = pointer_at<Id>(854), parry_zh = pointer_at<Id>(855), unpaired = pointer_at<Id>(856),
+         rounds_en = pointer_at<Id>(857), rounds_zh = pointer_at<Id>(858), spell = pointer_at<Id>(859),
+         item_note = pointer_at<Id>(860), blank = pointer_at<Id>(861);
 struct SceneChunk {
     Id object{}, entry{}, context{}, source{}, view_array{}, second_view_array{}, choices{};
     std::vector<Id> content, views, second_views;
+    bool combat{}, dice{}, start_entry{};
 };
 std::array<SceneChunk, chunk_count> chunks;
 std::array<Id, chunk_count> evaluated_contexts;
@@ -331,6 +349,8 @@ int simple_option_mode{};
 std::vector<std::string_view> layout_order;
 int option_invalidations{};
 float option_title_width{};
+int replacements{};
+const std::vector<Id>* replay_override{};
 
 uintptr_t key(Id object) { return reinterpret_cast<uintptr_t>(object); }
 Id numbered(uintptr_t base, int index) { return pointer_at<Id>(base + index); }
@@ -339,6 +359,7 @@ std::string_view selector_name(Sel selector) { return selectors[key(reinterpret_
 bool on_scene(Id object) {
     const auto value = key(object);
     return (value >= 500 && value < 590) || (value >= 600 && value <= 607) || (value >= 680 && value <= 844) ||
+           (value >= note_base && value < note_base + std::size(notes)) ||
            value == zh_dictionary_value || value == en_dictionary_value;
 }
 void release(Id object, Sel selector) {
@@ -366,7 +387,8 @@ sfh::ObjcBool is_kind(Id self, Sel, sfh::ObjcClass cls) {
     }
     if (type == class_base + 10) return self == custom;
     if (type == class_base + 12) return self == simple_button || self == simple_shadow_button;
-    return cls == string_class() && (self == en || self == zh || (id >= 770 && id < 789) || self == trailing_text);
+    return cls == string_class() && (self == en || self == zh || (id >= 770 && id < 789) || self == trailing_text ||
+                                     (id >= note_base && id < note_base + std::size(notes)));
 }
 Id display(Id self, Sel, Id array, Id) {
     if (!multi) return view;
@@ -434,8 +456,36 @@ Id init(Id self, Sel, Id name, Id context, Id parent) {
     return name == path && parent == story ? self : nullptr;
 }
 void set_silent(Id, Sel, int value) { silent = value == 1; }
+void clear_chunk(Id self, Sel) {
+    for (auto& entry : chunks) if (entry.object == self) entry.content.clear();
+}
+void write_chunk(Id self, Sel, Id value, int) {
+    for (auto& entry : chunks) if (entry.object == self) entry.content.push_back(value);
+}
+void evaluate_block(Id self, Sel, Id value) {
+    for (auto& entry : chunks) if (entry.object == self) entry.content = {value};
+}
+void replace_item(Id array, Sel, unsigned index, Id value) {
+    for (auto& entry : chunks) {
+        if (entry.source != array) continue;
+        entry.content.at(index) = value;
+        ++replacements;
+        return;
+    }
+    SFH_REQUIRE(false);
+}
 void process(Id self, Sel command) {
     if (multi) {
+        if (self != shadow) {
+            if (self == chunks[2].object) {
+                std::bit_cast<decltype(&process)>(method_imps[scene_process])(chunks[3].object, command);
+            } else if (self == chunks[3].object) {
+                std::bit_cast<decltype(&evaluate_block)>(method_imps[scene_evaluate_block])(self, nullptr, numbered(780, 3));
+                std::bit_cast<decltype(&write_chunk)>(method_imps[scene_write])(chunks[2].object, nullptr, custom, 1);
+                std::bit_cast<void (*)(Id, Sel, Id)>(method_imps[scene_append])(self, nullptr, custom);
+            }
+            return;
+        }
         if (silent && self == shadow) {
             ++evaluations;
             evaluated_order.push_back(shadow_index);
@@ -449,12 +499,14 @@ void process(Id self, Sel command) {
             if (!extended || english()) std::bit_cast<void (*)(Id, Sel, Id)>(method_imps[scene_sequence])(sequence, command, self);
         }
         if (extended && shadow_index == 3 && longer_content && english()) shadow_text.push_back(numbered(770, 5));
+        if (replay_override) shadow_text = *replay_override;
         return;
     }
     if (silent && self == shadow && shadow_context == copy) ++evaluations;
     if (special) std::bit_cast<void (*)(Id, Sel, Id)>(method_imps[scene_action])(self, command, self);
 }
 void append_custom(Id self, Sel, Id value) {
+    if (self != shadow) return write_chunk(self, nullptr, value, 1);
     custom_boundary = self == shadow && value == custom && shadow_text.size() == 1;
     shadow_text.push_back(value);
 }
@@ -488,12 +540,19 @@ Id map_name(Id, Sel) { return map_en; }
 Id map_alternative(Id, Sel) { return ancient_zh; }
 Id member(Id self, Sel, Id name) {
     const auto slot = key(name);
+    if (slot == note_base || slot == note_base + 1) {
+        for (const auto& entry : chunks) {
+            if (entry.object != self) continue;
+            return (slot == note_base ? entry.combat : entry.dice) ? en : zh;
+        }
+    }
     if (slot == 810) return numbered(800, self == pointer_at<Id>(zh_dictionary_value) ? 1 : 0);
     if (slot == 812) return numbered(802, self == numbered(800, 1) ? 1 : 0);
     if (slot == 813) return self == numbered(802, 1) ? map_zh : map_en;
     if (slot == 814) return self == numbered(802, 1) ? ancient_zh : ancient_en;
     return nullptr;
 }
+int bool_value(Id self, Sel) { return self == en; }
 struct SimpleFrame { float x, y, width, height; };
 Id allocate_simple(Id, Sel) { return simple_shadow; }
 Id init_simple(Id self, Sel, SimpleFrame, Id, Id color, int mode) {
@@ -576,6 +635,7 @@ Id get(Id self, Sel selector) {
         }
         for (const auto& entry : chunks) {
             if (entry.object != self) continue;
+            if (name == "extraData") return self;
             if (name == "evaluatedContentObjects") return entry.source;
             if (name == "entryStitch") return entry.entry;
             if (name == "logicContext") return entry.context;
@@ -605,6 +665,8 @@ void setup(bool full_history = false, bool all_turns = false) {
     multi = full_history;
     extended = all_turns;
     longer_content = false;
+    replacements = 0;
+    replay_override = nullptr;
     buttons_visible = false;
     option_invalidations = 0;
     option_title_width = 280.0f;
@@ -653,7 +715,8 @@ void setup(bool full_history = false, bool all_turns = false) {
         as_imp(&show), as_imp(&show_titles), as_imp(&init_story), as_imp(&init_story), as_imp(&init_saved),
         as_imp(&transition), as_imp(&choose), as_imp(&append_string), as_imp(&is_kind), as_imp(&option_at), as_imp(&button_at),
         as_imp(&map_name), as_imp(&map_alternative), as_imp(&member), as_imp(&init_simple), as_imp(&allocate_simple),
-        as_imp(&original_dealloc), as_imp(&set_alert)};
+        as_imp(&original_dealloc), as_imp(&set_alert), as_imp(&clear_chunk), as_imp(&write_chunk),
+        as_imp(&bool_value), as_imp(&replace_item), as_imp(&evaluate_block)};
     static_assert(std::size(methods) == method_count - scene_start);
     const char* encodings[]{"@16@0:4@8i12", "v16@0:4@8f12", "@16@0:4@8@12", "v12@0:4@8", "v12@0:4@8",
         "v12@0:4@8", "v12@0:4@8", "v8@0:4", "v8@0:4", "v8@0:4", "v8@0:4", "@8@0:4"};
@@ -666,6 +729,12 @@ void setup(bool full_history = false, bool all_turns = false) {
     method_encodings[scene_simple_init] = "@36@0:4{CGRect={CGPoint=ff}{CGSize=ff}}8@24@28i32";
     method_encodings[scene_simple_dealloc] = "v8@0:4";
     method_encodings[scene_alert] = "v12@0:4@8";
+    method_encodings[scene_process] = method_encodings[scene_clear] = "v8@0:4";
+    method_encodings[scene_write] = "v16@0:4@8i12";
+    method_encodings[scene_append] = "v12@0:4@8";
+    method_encodings[scene_bool] = "i8@0:4";
+    method_encodings[scene_replace] = "v16@0:4I8@12";
+    method_encodings[scene_evaluate_block] = "v12@0:4@8";
     method_encodings[scene_remove] = "v16@0:4{_NSRange=II}8";
     method_imps[9] = as_imp(&release);
 }
@@ -676,6 +745,9 @@ const char* utf8_string(sfh::ObjcId object, sfh::Selector) {
     constexpr const char* zh_lines[]{"第一段", "第二段", "第三段", "第四段", "第五段", "序列", "", "继续"};
     constexpr const char* paths[]{"north", "east", "south", "west", "up"};
     const auto key = scene::key(object);
+    if (key >= 690 && key < 690 + scene::chunk_count) return scene::chunks[key - 690].start_entry ? "start" : "story";
+    if (key >= scene::note_base && key < scene::note_base + std::size(scene::notes))
+        return scene::notes[key - scene::note_base];
     if (key >= 840 && key < 845) return paths[key - 840];
     if (object == scene::trailing_text) return " + tail";
     if (object == scene::map_en) return "Tower";
@@ -794,6 +866,11 @@ sfh::ObjcMethod fake_get_instance_method(sfh::ObjcClass cls, sfh::Selector selec
         if (type == 0 && key == 43) return method_at(scene_story_init);
         if (type == 0 && key == 44) return method_at(scene_story_json);
         if (type == 7 && key == 45) return method_at(scene_saved_chunk);
+        if (type == 7 && key == 14) return method_at(scene_process);
+        if (type == 7 && key == 29) return method_at(scene_append);
+        if (type == 7 && key == 69) return method_at(scene_clear);
+        if (type == 7 && key == 70) return method_at(scene_write);
+        if (type == 7 && key == 72) return method_at(scene_evaluate_block);
         if (type == 9 && key == 46) return method_at(scene_choice_index);
         if (type == 9 && key == 47) return method_at(scene_choice_event);
         if (type == 2 && key == 48) return method_at(scene_append_string);
@@ -826,6 +903,9 @@ sfh::ObjcMethod fake_get_instance_method(sfh::ObjcClass cls, sfh::Selector selec
             if (key == 61) return method_at(scene_member);
             if (key >= 62 && key <= 64) return method_at(scene_get);
             if (key == 65) return method_at(scene_label);
+            if (key == 67) return method_at(scene_get);
+            if (key == 68) return method_at(scene_bool);
+            if (key == 71) return method_at(scene_replace);
         }
     }
     if (cls == pak_meta() && selector == factory_selector()) return method_at(1);
@@ -1732,14 +1812,15 @@ SFH_TEST(pak_route_binds_content_created_before_a_saved_story_is_known) {
     run_history_scene(true, true);
 }
 
-SFH_TEST(pak_route_switches_five_turns_with_saved_and_live_choices_simple_views_and_map) {
+void run_localized_scene(void (*exercise)(sfh::LocaleState&)) {
     reset_fake();
     knots_present = true;
     using namespace scene;
     scene::setup(true, true);
     TempPakDirectory fixture;
     const auto pack = fixture.localization / "locale.sfhpak";
-    const std::string_view dice_titles = "exact\tCross\t渡河\n";
+    const std::string_view dice_titles = "exact\tCross\t渡河\n"
+        "exact\t@[round1]Strike\t@[round1]出击\nexact\t@[round2]Parry\t@[round2]格挡\n";
     write_pak(pack, {
         {"s1_stub/Sorcery1.inkcontent", "zh ink", 6},
         {"s1_stub/Sorcery1.json", "zh JSON", 7},
@@ -1768,6 +1849,16 @@ SFH_TEST(pak_route_switches_five_turns_with_saved_and_live_choices_simple_views_
 
     const auto start = std::bit_cast<decltype(&init_story)>(method_imps[scene_story_json]);
     SFH_REQUIRE(start(story, nullptr, nullptr, nullptr) == story);
+    exercise(locale);
+    gate.disable();
+    SFH_REQUIRE(transaction.rollback() && gate.wait_idle(1000));
+    ui.retire_after_rollback();
+    observer.retire_after_rollback();
+    SFH_REQUIRE(sfh::localized_map_title(map_en, sfh::LocaleMode::zh) == map_en);
+}
+
+void five_turn_scene(sfh::LocaleState& locale) {
+    using namespace scene;
     const auto build = std::bit_cast<decltype(&display)>(method_imps[scene_content]);
     const auto show_by_array = std::bit_cast<decltype(&show)>(method_imps[scene_show_array]);
     const auto run_turn = std::bit_cast<decltype(&advance)>(method_imps[scene_start]);
@@ -1824,10 +1915,11 @@ SFH_TEST(pak_route_switches_five_turns_with_saved_and_live_choices_simple_views_
         const auto target = mode == sfh::LocaleMode::en ? 770u : 780u;
         for (int i = 0; i < chunk_count; ++i) {
             if (i > 0) SFH_REQUIRE(titles[i == 4 ? 6 : i] == numbered(target, i - 1));
-            if (i < 3) SFH_REQUIRE(body[i] == numbered(target, i));
+            if (i == 0 || i == 2) SFH_REQUIRE(body[i] == numbered(target, i));
         }
         SFH_REQUIRE(body[3] == (mode == sfh::LocaleMode::en ? joined_tail : numbered(target, 3)));
-        SFH_REQUIRE(body[4] == nullptr && body[5] == (mode == sfh::LocaleMode::en ? numbered(target, 5) : empty_text));
+        // The shorter Chinese replay leaves both English lines intact.
+        SFH_REQUIRE(body[1] == numbered(770, 1) && body[4] == nullptr && body[5] == numbered(770, 5));
         SFH_REQUIRE(body[6] == joined_tail);
         SFH_REQUIRE(layout_order == expected_layout);
         SFH_REQUIRE(option_title_width == 280.0f);
@@ -1846,11 +1938,226 @@ SFH_TEST(pak_route_switches_five_turns_with_saved_and_live_choices_simple_views_
     destroyed.push_back(simple_view);
     select_mode(sfh::LocaleMode::zh);
     SFH_REQUIRE(dead_messages == 0 && custom_calls == 0 && actions == 0);
-    gate.disable();
-    SFH_REQUIRE(transaction.rollback() && gate.wait_idle(1000));
-    ui.retire_after_rollback();
-    observer.retire_after_rollback();
-    SFH_REQUIRE(sfh::localized_map_title(map_en, sfh::LocaleMode::zh) == map_en);
+}
+
+SFH_TEST(pak_route_switches_five_turns_with_saved_and_live_choices_simple_views_and_map) {
+    run_localized_scene(&five_turn_scene);
+}
+
+SFH_TEST(pak_route_restored_combat_switches_only_paired_notes_and_resumes_story_choices) {
+    run_localized_scene([](sfh::LocaleState& locale) {
+        using namespace scene;
+        const auto restore = std::bit_cast<decltype(&init_saved)>(method_imps[scene_saved_chunk]);
+        const auto build = std::bit_cast<decltype(&display)>(method_imps[scene_content]);
+        history_size = chunk_count;
+        auto& battle = chunks[1];
+        battle.combat = true;
+        battle.content = {strike_zh, custom, unpaired, parry_zh};
+        battle.views.push_back(numbered(display_base, 7));
+        body[1] = strike_zh;
+        body[5] = unpaired;
+        body[7] = parry_zh;
+        titles[2] = live_titles[0];
+        titles[3] = live_titles[2];
+        chunks[4].dice = true;
+        for (const auto& entry : chunks) {
+            SFH_REQUIRE(restore(entry.object, nullptr, nullptr, initial_context, story) == entry.object);
+            build(story_view, nullptr, entry.source, (&entry == &chunks[2] || &entry == &chunks[3]) ? entry.views[0] : nullptr);
+        }
+        for (int pass = 1; pass <= 2; ++pass) {
+            evaluated_order.clear();
+            locale.toggle();
+            locale.poll_refresh_on_main_thread();
+            const auto first = pass == 1 ? strike_en : strike_zh;
+            const auto last = pass == 1 ? parry_en : parry_zh;
+            const auto target = pass == 1 ? 770u : 780u;
+            SFH_REQUIRE((evaluated_order == std::vector<int>{0, 2, 3}));
+            SFH_REQUIRE(evaluated_contexts[2] == numbered(720, 1));
+            SFH_REQUIRE(body[1] == first && body[5] == unpaired && body[7] == last);
+            SFH_REQUIRE((battle.content == std::vector<Id>{first, custom, unpaired, last}));
+            SFH_REQUIRE(replacements == 2 * pass && chunk_setters == 5 * pass);
+            SFH_REQUIRE(titles[2] == numbered(780, 0) && titles[3] == numbered(target, 2));
+            SFH_REQUIRE(body[2] == numbered(target, 2) && body[6] == numbered(780, 4));
+            SFH_REQUIRE(parent_sizes == pass && custom_calls == 0 && actions == 0);
+        }
+    });
+}
+
+SFH_TEST(pak_route_remembered_rounds_sync_combat_before_and_after_binding_the_full_array) {
+    run_localized_scene([](sfh::LocaleState& locale) {
+        using namespace scene;
+        const std::vector<Id> english_rounds{numbered(862, 0), numbered(862, 1), numbered(862, 2)};
+        const std::vector<Id> chinese_rounds{numbered(865, 0), numbered(865, 1), numbered(865, 2)};
+        for (std::size_t i = 0; i < english_rounds.size(); ++i) {
+            sfh::remember_ui_pair(utf8_string(english_rounds[i], nullptr), utf8_string(chinese_rounds[i], nullptr));
+        }
+        const auto build = std::bit_cast<decltype(&display)>(method_imps[scene_content]);
+        auto& battle = chunks[0];
+        battle.combat = true;
+        battle.content = chinese_rounds;
+        battle.views = {numbered(display_base, 0), numbered(display_base, 7), numbered(display_base, 8)};
+        std::bit_cast<decltype(&init_saved)>(method_imps[scene_saved_chunk])(battle.object, nullptr, nullptr, initial_context, story);
+        history_size = 1;
+        // The live rounds have independent one-element arrays outside story history.
+        for (int i = 0; i < 2; ++i) {
+            auto& round = chunks[2 + i];
+            round.content = {chinese_rounds[i]};
+            body[2 + i] = chinese_rounds[i];
+            build(story_view, nullptr, round.source, nullptr);
+        }
+        for (int pass = 0; pass < 4; ++pass) {
+            if (pass == 2) build(story_view, nullptr, battle.source, nullptr);
+            locale.toggle();
+            locale.poll_refresh_on_main_thread();
+            const auto& expected = pass % 2 == 0 ? english_rounds : chinese_rounds;
+            SFH_REQUIRE(battle.content == expected && replacements == 3 * (pass + 1));
+            SFH_REQUIRE(body[2] == expected[0] && body[3] == expected[1]);
+            SFH_REQUIRE(chunks[2].content.front() == chinese_rounds[0] && chunks[3].content.front() == chinese_rounds[1]);
+            if (pass >= 2) SFH_REQUIRE(body[0] == expected[0] && body[7] == expected[1] && body[8] == expected[2]);
+            SFH_REQUIRE(parent_sizes == pass + 1 && evaluations == 0);
+        }
+        SFH_REQUIRE(chunk_setters == 14);
+    });
+}
+
+SFH_TEST(pak_route_live_combat_keeps_initial_and_appended_rounds_when_history_changes) {
+    run_localized_scene([](sfh::LocaleState& locale) {
+        using namespace scene;
+        const auto run_turn = std::bit_cast<decltype(&advance)>(method_imps[scene_start]);
+        const auto build = std::bit_cast<decltype(&display)>(method_imps[scene_content]);
+        const auto append = std::bit_cast<decltype(&append_string)>(method_imps[scene_append_string]);
+        auto& battle = chunks[0];
+        SFH_REQUIRE(run_turn(story, nullptr, battle.entry, 0) == battle.object);
+        battle.combat = true;
+        battle.content = {strike_zh};
+        build(story_view, nullptr, battle.source, nullptr);
+        append(story_view, nullptr, parry_zh);
+        battle.content = {rounds_zh};
+        body[0] = rounds_zh;
+        for (const auto expected : {rounds_en, rounds_zh}) {
+            locale.toggle();
+            locale.poll_refresh_on_main_thread();
+            SFH_REQUIRE(body[0] == expected && evaluations == 0 && replacements == 0);
+            SFH_REQUIRE(battle.content.front() == rounds_zh);
+        }
+        SFH_REQUIRE(chunk_setters == 2 && parent_sizes == 2);
+    });
+}
+
+SFH_TEST(pak_route_preserves_hidden_dice_spells_custom_items_and_nested_evaluations) {
+    run_localized_scene([](sfh::LocaleState& locale) {
+        using namespace scene;
+        const auto run_turn = std::bit_cast<decltype(&advance)>(method_imps[scene_start]);
+        const auto build = std::bit_cast<decltype(&display)>(method_imps[scene_content]);
+        const auto clear = std::bit_cast<decltype(&clear_chunk)>(method_imps[scene_clear]);
+        const auto write = std::bit_cast<decltype(&write_chunk)>(method_imps[scene_write]);
+        const auto custom_append = std::bit_cast<decltype(&append_custom)>(method_imps[scene_append]);
+        const auto process_hook = std::bit_cast<decltype(&process)>(method_imps[scene_process]);
+        const auto hide = std::bit_cast<decltype(&scene::remove)>(method_imps[scene_remove]);
+        SFH_REQUIRE(method_imps[scene_clear] != as_imp(&clear_chunk));
+        SFH_REQUIRE(run_turn(story, nullptr, chunks[0].entry, 0) == chunks[0].object);
+        chunks[0].dice = true;
+        clear(chunks[0].object, nullptr);
+        write(chunks[0].object, nullptr, unpaired, 1);
+        chunks[0].dice = false;
+        body[0] = unpaired;
+        build(story_view, nullptr, chunks[0].source, nullptr);
+        hide(story_view, nullptr, {0, 1});
+        for (int i = 1; i < chunk_count; ++i) {
+            auto& entry = chunks[i];
+            SFH_REQUIRE(run_turn(story, nullptr, entry.entry, 0) == entry.object);
+            if (i == 1) {
+                entry.content.clear();
+                entry.views.resize(1);
+                write(entry.object, nullptr, spell, 0);
+                body[1] = spell;
+                // Advance past the hidden dice chunk before any view retains it as a predecessor.
+                continue;
+            }
+            if (i == 3) {
+                entry.start_entry = true;
+                process_hook(chunks[2].object, nullptr);
+            }
+            if (i == 4) {
+                entry.content = {item_note};
+                body[6] = item_note;
+                custom_append(entry.object, nullptr, custom);
+            }
+            build(story_view, nullptr, entry.source, nullptr);
+        }
+        build(story_view, nullptr, chunks[0].source, nullptr);
+        build(story_view, nullptr, chunks[1].source, nullptr);
+        locale.toggle();
+        locale.poll_refresh_on_main_thread();
+        SFH_REQUIRE((evaluated_order == std::vector<int>{2, 3}));
+        SFH_REQUIRE(evaluated_contexts[2] == numbered(720, 2));
+        SFH_REQUIRE(body[0] == unpaired && body[1] == spell && body[6] == item_note);
+        SFH_REQUIRE(chunk_setters == 2 && body[2] == numbered(770, 2) && body[3] == numbered(770, 3));
+        SFH_REQUIRE(chunks[4].content.back() == custom && replacements == 0);
+    });
+}
+
+SFH_TEST(pak_route_external_start_block_protects_inventory_and_only_combat_writes_back) {
+    run_localized_scene([](sfh::LocaleState& locale) {
+        using namespace scene;
+        const auto evaluate = std::bit_cast<decltype(&evaluate_block)>(method_imps[scene_evaluate_block]);
+        const auto build = std::bit_cast<decltype(&display)>(method_imps[scene_content]);
+        history_size = 3;
+        chunks[0].start_entry = true;
+        evaluate(chunks[0].object, nullptr, strike_zh);
+        chunks[1].dice = true;
+        chunks[1].content = {parry_zh};
+        chunks[1].views.resize(1);
+        evaluate(chunks[2].object, nullptr, item_note);
+        body[0] = strike_zh;
+        body[1] = parry_zh;
+        body[2] = item_note;
+        for (int i = 0; i < history_size; ++i) build(story_view, nullptr, chunks[i].source, nullptr);
+        locale.toggle();
+        locale.poll_refresh_on_main_thread();
+        SFH_REQUIRE((evaluated_order == std::vector<int>{2}));
+        SFH_REQUIRE(body[0] == strike_en && body[1] == parry_en && body[2] == numbered(770, 2));
+        SFH_REQUIRE(chunks[0].content.front() == strike_zh && chunks[1].content.front() == parry_zh);
+        SFH_REQUIRE(chunks[2].content.front() == item_note && replacements == 0);
+    });
+}
+
+SFH_TEST(pak_route_unbound_item_array_does_not_claim_the_latest_story_chunk) {
+    run_localized_scene([](sfh::LocaleState& locale) {
+        using namespace scene;
+        const auto run_turn = std::bit_cast<decltype(&advance)>(method_imps[scene_start]);
+        const auto build = std::bit_cast<decltype(&display)>(method_imps[scene_content]);
+        SFH_REQUIRE(run_turn(story, nullptr, chunks[0].entry, 0) == chunks[0].object);
+        chunks[4].content = {item_note, strike_zh};
+        chunks[4].views.push_back(numbered(display_base, 7));
+        body[6] = item_note;
+        body[7] = strike_zh;
+        build(story_view, nullptr, copied_array, nullptr);
+        for (const auto expected : {strike_en, strike_zh}) {
+            locale.toggle();
+            locale.poll_refresh_on_main_thread();
+            SFH_REQUIRE(body[6] == item_note && body[7] == expected);
+        }
+        SFH_REQUIRE(chunk_setters == 2 && parent_sizes == 2 && replacements == 0);
+    });
+}
+
+SFH_TEST(pak_route_incomplete_or_blank_replay_keeps_the_entire_display) {
+    run_localized_scene([](sfh::LocaleState& locale) {
+        using namespace scene;
+        history_size = 2;
+        std::bit_cast<decltype(&display)>(method_imps[scene_content])(story_view, nullptr, chunks[1].source, nullptr);
+        const auto original = body;
+        const std::vector<Id> results[]{{}, {en}, {en, blank}, {numbered(770, 6), en}};
+        for (const auto& result : results) {
+            replay_override = &result;
+            locale.toggle();
+            locale.poll_refresh_on_main_thread();
+            SFH_REQUIRE(body == original && chunk_setters == 0 && parent_sizes == 0);
+        }
+        replay_override = nullptr;
+        SFH_REQUIRE(evaluations == 4);
+    });
 }
 
 SFH_TEST(pak_route_refreshes_root_knot_before_ui_and_at_story_entry_points) {

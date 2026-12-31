@@ -6,6 +6,7 @@
 #include <atomic>
 #include <charconv>
 #include <cstdint>
+#include <optional>
 #include <string_view>
 
 namespace sfh {
@@ -42,6 +43,16 @@ struct LocaleConfig {
 
 class LocaleState {
 public:
+    class ScopedThreadMode {
+    public:
+        explicit ScopedThreadMode(LocaleMode mode) noexcept;
+        ~ScopedThreadMode() noexcept;
+        ScopedThreadMode(const ScopedThreadMode&) = delete;
+        ScopedThreadMode& operator=(const ScopedThreadMode&) = delete;
+    private:
+        std::optional<LocaleMode> previous_;
+    };
+
     explicit LocaleState(LocaleConfig config, Logger* logger = nullptr) noexcept;
 
     LocaleMode mode() const noexcept;

@@ -2,11 +2,13 @@
 
 #include "sfh/hook_slot.h"
 #include "sfh/objc_objects.h"
+#include "sfh/ui_text_hook.h"
 #include "sfh/utf8.h"
 
 #include <algorithm>
 #include <array>
 #include <atomic>
+#include <charconv>
 #include <cstdint>
 #include <cstring>
 #include <mutex>
@@ -19,6 +21,10 @@
 #include <vector>
 
 namespace sfh {
+#ifdef SFH_STATIC
+// Stand-in for the game's two banks of 624 words plus the current cursor.
+std::array<std::uint32_t, 1249> test_report_random{};
+#endif
 namespace {
 
 bool valid_bmp_rule_string(std::u16string_view value, std::size_t minimum_size) noexcept {
@@ -156,6 +162,7 @@ using OwnedCombatObject = std::unique_ptr<objc_object, ReleaseCombatObject>;
 struct LiveCombatGenerator {
     OwnedCombatObject modifiers;
     LocaleMode mode;
+    OwnedCombatObject shadow{};
 };
 
 struct LiveCombat {
@@ -214,6 +221,16 @@ struct PunctuationHookState::State {
     ObjcMethod generator_init{};
     OriginalImpSlot combat_init_original;
     OriginalImpSlot generator_init_original;
+    ObjcMethod report_method{};
+    ObjcMethod random_method{};
+    OriginalImpSlot report_original;
+    OriginalImpSlot random_original;
+    Selector generator_init_selector{};
+    Selector state_init_selector{};
+    Selector snapshot_selector{};
+    Selector path_selector{};
+    Selector count_selector{};
+    Selector index_selector{};
     ObjcIvar enemy_ref{};
     ObjcIvar text_generator{};
     std::ptrdiff_t enemy_name_offset{};
@@ -315,6 +332,11 @@ namespace {
 constexpr std::string_view combat_encoding{"@12@0:4@8"};
 constexpr std::string_view two_objects_encoding{"@16@0:4@8@12"};
 constexpr std::string_view append_encoding{"v12@0:4@8"};
+constexpr std::string_view report_encoding{"@24@0:4{?=iii}8@20"};
+constexpr std::string_view index_encoding{"@12@0:4i8"};
+
+struct CombatOutcome { int values[3]; };
+using ReportFn = ObjcId (*)(ObjcId, Selector, CombatOutcome, ObjcId);
 
 using CombatFn = ObjcId (*)(ObjcId, Selector, ObjcId);
 using TwoObjectsFn = ObjcId (*)(ObjcId, Selector, ObjcId, ObjcId);
@@ -324,6 +346,7 @@ using CurrentStringFn = ObjcId (*)(ObjcId, Selector);
 HookStateSlot<PunctuationHookState::State> hook_state;
 HookSlot punctuation_fallback, append_fallback, pronoun_fallback;
 HookSlot combat_init_fallback, generator_init_fallback;
+HookSlot report_fallback, random_fallback;
 LocaleDeallocHook combat_cleanup, generator_cleanup;
 std::mutex hook_install_mutex;
 thread_local bool punctuation_hook_active{};
@@ -946,6 +969,225 @@ Imp combat_method(const RuntimeApi& api, ObjcClass cls, Selector selector, std::
         ? api.method_getImplementation(method) : nullptr;
 }
 
+// The Win32 report also draws two branch probabilities directly, before
+// constructOutputFrom: starts picking text. Only use the verified game layout.
+std::uint32_t* report_random_state([[maybe_unused]] ReportFn report) noexcept {
+#ifdef SFH_STATIC
+    return test_report_random.data();
+#else
+    const auto base = reinterpret_cast<const unsigned char*>(GetModuleHandleW(nullptr));
+    if (!base || reinterpret_cast<const unsigned char*>(report) != base + 0x46ee0) return nullptr;
+    const auto dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(base);
+    const auto nt = reinterpret_cast<const IMAGE_NT_HEADERS*>(base + dos->e_lfanew);
+    if (nt->FileHeader.TimeDateStamp != 0x5898f6b2 || nt->OptionalHeader.SizeOfImage != 0x821000 ||
+        std::memcmp(base + 0x476c7, "\xe8\x24\x78\xfe\xff", 5) ||
+        std::memcmp(base + 0x47bb3, "\xe8\x38\x73\xfe\xff", 5)) return nullptr;
+    std::uint32_t* words{};
+    std::memcpy(&words, base + 0x2efc9, sizeof(words));
+    if (reinterpret_cast<const unsigned char*>(words) != base + 0x5c9530 ||
+        !(base[0x5ca8bc] & 1) || *words > 1248) return nullptr;
+    return words;
+#endif
+}
+
+struct ReportRandomSnapshot {
+    std::uint32_t* live;
+    std::array<std::uint32_t, 1 + 2 * 624> words;
+
+    explicit ReportRandomSnapshot(std::uint32_t* source) noexcept : live(source) {
+        std::memcpy(words.data(), live, sizeof(words));
+    }
+    void restore() const noexcept { std::memcpy(live, words.data(), sizeof(words)); }
+};
+
+struct ReportChoices {
+    PunctuationHookState::State& state;
+    std::vector<int> indices{};
+    std::size_t cursor{};
+    bool replay{};
+    bool valid{true};
+
+    void record(ObjcId content) {
+        if (!valid) return;
+        valid = false;
+        if (!content) return;
+        const auto path = typed_imp<CurrentStringFn>(combat_method(
+            state.api, state.api.object_getClass(content), state.path_selector, "@8@0:4"));
+        const auto chars = path ? state.objects.utf8_string(path(content, state.path_selector)) : nullptr;
+        if (!chars) return;
+        const std::string_view text{chars};
+        const auto dot = text.rfind('.');
+        if (dot == text.npos) return;
+        int index{};
+        const auto end = text.data() + text.size();
+        const auto parsed = std::from_chars(text.data() + dot + 1, end, index);
+        if (parsed.ec != std::errc{} || parsed.ptr != end || index < 0) return;
+        indices.push_back(index);
+        valid = true;
+    }
+
+    ObjcId next(ObjcId content) {
+        if (!valid) return nullptr;
+        valid = false;
+        if (!content || cursor == indices.size()) return nullptr;
+        const auto& api = state.api;
+        const auto cls = api.object_getClass(content);
+        const auto array = typed_imp<CurrentStringFn>(combat_method(api, cls, state.array_selector, "@8@0:4"));
+        const auto items = array ? array(content, state.array_selector) : nullptr;
+        if (!items) return nullptr;
+        const auto count = typed_imp<unsigned (*)(ObjcId, Selector)>(combat_method(
+            api, api.object_getClass(items), state.count_selector, "I8@0:4"));
+        const auto size = count ? count(items, state.count_selector) : 0u;
+        const auto at = typed_imp<ObjcId (*)(ObjcId, Selector, int)>(combat_method(
+            api, cls, state.index_selector, index_encoding));
+        if (!size || !at) return nullptr;
+        const auto index = (std::min)(static_cast<unsigned>(indices[cursor++]), size - 1);
+        const auto result = at(content, state.index_selector, static_cast<int>(index));
+        valid = result != nullptr;
+        return result;
+    }
+};
+
+thread_local ReportChoices* current_choices{};
+
+struct ReportScope {
+    explicit ReportScope(ReportChoices& choices) noexcept { current_choices = &choices; }
+    ~ReportScope() { current_choices = nullptr; }
+};
+
+ObjcId random_hook(ObjcId self, Selector command) noexcept {
+    ObjcId result{};
+    auto* choices = current_choices;
+    try {
+        if (choices && choices->replay) return choices->next(self);
+        const auto state = hook_state.acquire();
+        const auto original = state && state->random_method ? state->random_original.wait() : random_fallback.load();
+        if (original) result = typed_imp<CurrentStringFn>(original)(self, command);
+        if (choices) choices->record(result);
+    } catch (...) {
+        if (choices) choices->valid = false;
+    }
+    return result;
+}
+
+template<class Init, class... Args>
+OwnedCombatObject make_combat_object(const ObjcObjects& objects, ObjcClass cls, Selector selector,
+                                     Init init, Args... args) {
+    OwnedCombatObject storage{objects.alloc(cls), ReleaseCombatObject{&objects}};
+    if (!storage) return {};
+    const auto result = init(storage.get(), selector, args...);
+    // An Objective-C initializer consumes the allocation, including on a nil return.
+    storage.release();
+    return OwnedCombatObject{result, ReleaseCombatObject{&objects}};
+}
+
+OwnedCombatObject copy_combat_state(PunctuationHookState::State& state, ObjcId source) {
+    const auto cls = state.api.object_getClass(source);
+    const auto snapshot = typed_imp<CurrentStringFn>(combat_method(
+        state.api, cls, state.snapshot_selector, "@8@0:4"));
+    const auto init = typed_imp<CombatFn>(combat_method(state.api, cls, state.state_init_selector, combat_encoding));
+    if (!snapshot || !init) return {};
+    const auto data = snapshot(source, state.snapshot_selector);
+    if (!data) return {};
+    // dictionaryOfData shares textCycleCounts. initWithDictionary: copies it before the live report advances it.
+    return make_combat_object(state.objects, cls, state.state_init_selector, init, data);
+}
+
+ObjcId load_fight_scene(PunctuationHookState::State& state, const LiveCombat& live) {
+    const auto load = typed_imp<TwoObjectsFn>(combat_method(state.api, state.api.object_getClass(state.resource_receiver),
+                                                            state.resource_selector, two_objects_encoding));
+    const auto path = state.objects.string_with_utf8(live.resource.c_str());
+    return load && path ? load(state.resource_receiver, state.resource_selector, path, nullptr) : nullptr;
+}
+
+ObjcId shadow_generator(PunctuationHookState::State& state, const LiveCombat& live, LiveCombatGenerator& generator) {
+    if (!generator.shadow) {
+        const auto dictionary = load_fight_scene(state, live);
+        const auto init = typed_imp<TwoObjectsFn>(state.generator_init_original.wait());
+        if (!dictionary || !init) return nullptr;
+        generator.shadow = make_combat_object(state.objects, state.generator_class, state.generator_init_selector,
+                                              init, dictionary, generator.modifiers.get());
+        if (!generator.shadow) return nullptr;
+    }
+    if (state.player_is_female_size > 0) {
+        const auto offset = state.player_is_female_offset;
+        std::memcpy(reinterpret_cast<unsigned char*>(generator.shadow.get()) + offset,
+                    reinterpret_cast<const unsigned char*>(live.generator) + offset, state.player_is_female_size);
+    }
+    return generator.shadow.get();
+}
+
+ObjcId report_hook(ObjcId self, Selector command, CombatOutcome outcome, ObjcId source) noexcept {
+    const auto state = hook_state.acquire();
+    const auto original = typed_imp<ReportFn>(state && state->report_method
+        ? state->report_original.wait() : report_fallback.load());
+    if (!original) return nullptr;
+    const auto primary = [&]() noexcept -> ObjcId {
+        try {
+            return original(self, command, outcome, source);
+        } catch (...) {
+            return nullptr;
+        }
+    };
+    if (!state || !self || !source || current_choices) return primary();
+    const auto call = state->gate->enter();
+    if (!call.extension_enabled() || !state->tracking_combat.load(std::memory_order_acquire)) return primary();
+
+    ObjcId result{};
+    try {
+        std::lock_guard lock{state->live_combat_mutex};
+        const auto battle = std::ranges::find_if(state->live_combat, [self](const auto& entry) {
+            return entry.second.generator == self;
+        });
+        const auto entry = state->live_generators.find(self);
+        if (battle == state->live_combat.end() || entry == state->live_generators.end()) return primary();
+        const auto mode = entry->second.mode;
+        const auto other_mode = mode == LocaleMode::en ? LocaleMode::zh : LocaleMode::en;
+        const auto owner = battle->first;
+        OwnedCombatObject copy{};
+        {
+            LocaleState::ScopedThreadMode other(other_mode);
+            copy = copy_combat_state(*state, source);
+        }
+        if (!copy || copy.get() == source) return primary();
+
+        ReportChoices choices{*state};
+        ReportScope scope{choices};
+        const auto random = report_random_state(original);
+        if (!random) return primary();
+        const ReportRandomSnapshot before{random};
+        result = primary();
+        if (!result || !choices.valid) return result;
+        const auto live = state->live_combat.find(owner);
+        const auto generator = state->live_generators.find(self);
+        if (live == state->live_combat.end() || live->second.generator != self ||
+            generator == state->live_generators.end() || generator->second.mode != mode) return result;
+        choices.replay = true;
+        LocaleState::ScopedThreadMode other(other_mode);
+        const auto shadow = shadow_generator(*state, live->second, generator->second);
+        if (!shadow || shadow == self) return result;
+        ObjcId translated{};
+        {
+            struct RestoreRandom : ReportRandomSnapshot {
+                using ReportRandomSnapshot::ReportRandomSnapshot;
+                ~RestoreRandom() { restore(); }
+            } after{random};
+            before.restore();
+            translated = original(shadow, command, outcome, copy.get());
+        }
+        if (!translated || !choices.valid || choices.cursor != choices.indices.size()) return result;
+        const auto left = state->objects.utf8_string(result);
+        const auto right = state->objects.utf8_string(translated);
+        if (left && right) {
+            if (mode == LocaleMode::en) remember_ui_pair(left, right);
+            else remember_ui_pair(right, left);
+        }
+    } catch (...) {
+        if (!result) return primary();
+    }
+    return result;
+}
+
 void swap_combat_object(ObjcId object, std::ptrdiff_t offset, OwnedCombatObject& replacement) noexcept {
     auto* storage = reinterpret_cast<unsigned char*>(object) + offset;
     ObjcId previous{};
@@ -961,18 +1203,15 @@ void reload_combat(PunctuationHookState::State& state, ObjcId combat, const Live
     const auto hold = [&](ObjcId value) {
         return OwnedCombatObject{state.objects.retain(value), ReleaseCombatObject{&state.objects}};
     };
-    const auto load = typed_imp<TwoObjectsFn>(combat_method(
-        api, api.object_getClass(state.resource_receiver), state.resource_selector, two_objects_encoding));
     const auto array = typed_imp<CurrentStringFn>(combat_method(
         api, api.object_getClass(state.array_receiver), state.array_selector, "@8@0:4"));
     const auto rebuild = typed_imp<AppendFn>(combat_method(
         api, api.object_getClass(live.generator), state.rebuild_selector, append_encoding));
-    if (!load || !array || !rebuild) return;
+    if (!array || !rebuild) return;
 
-    const auto path = state.objects.string_with_utf8(live.resource.c_str());
     const auto generation = state.locale_state->generation();
-    if (!path || state.locale_state->mode() != mode) return;
-    auto dictionary = hold(load(state.resource_receiver, state.resource_selector, path, nullptr));
+    if (state.locale_state->mode() != mode) return;
+    auto dictionary = hold(load_fight_scene(state, live));
     if (!dictionary || generation != state.locale_state->generation() || state.locale_state->mode() != mode) return;
     const auto get = typed_imp<CombatFn>(combat_method(
         api, api.object_getClass(dictionary.get()), state.object_for_key, combat_encoding));
@@ -1024,6 +1263,7 @@ void reload_combat(PunctuationHookState::State& state, ObjcId combat, const Live
     swap_combat_object(live.generator, state.player_content_offset, player);
     swap_combat_object(live.generator, state.monster_content_offset, monster);
     generator.mode = mode;
+    generator.shadow.reset();
 }
 
 void refresh_combat(void* context, LocaleMode mode) noexcept {
@@ -1100,8 +1340,12 @@ ObjcId generator_init_hook(ObjcId self, Selector command, ObjcId dictionary, Obj
 
 void combat_dealloc(ObjcId self, Selector command) noexcept {
     if (const auto state = hook_state.acquire()) {
+        OwnedCombatObject shadow{};
         std::lock_guard lock{state->live_combat_mutex};
-        state->live_combat.erase(self);
+        if (const auto removed = state->live_combat.extract(self)) {
+            const auto generator = state->live_generators.find(removed.mapped().generator);
+            if (generator != state->live_generators.end()) shadow = std::move(generator->second.shadow);
+        }
     }
     combat_cleanup.forward(self, command);
 }
@@ -1134,15 +1378,15 @@ void prepare_combat_tracking(PunctuationHookState::State& state, RuntimeBridge& 
     const auto array = bridge.selector("array");
     const auto rebuild = bridge.selector("getAttackDefendModsFromDictionary:");
     const auto bool_value = bridge.selector("boolValue");
-    const auto own_init = [&](ObjcClass cls, const char* name, std::string_view type) -> ObjcMethod {
+    const auto own_method = [&](ObjcClass cls, const char* name, std::string_view type) -> ObjcMethod {
         const auto selector = bridge.selector(name);
         if (!combat_method(api, cls, selector, type)) return nullptr;
         const auto method = api.class_getInstanceMethod(cls, selector);
         const auto parent = api.class_getSuperclass(cls);
         return !parent || method != api.class_getInstanceMethod(parent, selector) ? method : nullptr;
     };
-    const auto combat_init = own_init(combat, "initWithDictionary:", combat_encoding);
-    const auto generator_init = own_init(generator, "initWithEnemyDictionary:modifierSet:", two_objects_encoding);
+    const auto combat_init = own_method(combat, "initWithDictionary:", combat_encoding);
+    const auto generator_init = own_method(generator, "initWithEnemyDictionary:modifierSet:", two_objects_encoding);
     if (!combat_init || !generator_init || !resource_class || !array_class || !bool_value ||
         !combat_method(api, api.object_getClass(reinterpret_cast<ObjcId>(resource_class)), load, two_objects_encoding) ||
         !combat_method(api, api.object_getClass(reinterpret_cast<ObjcId>(array_class)), array, "@8@0:4") ||
@@ -1181,6 +1425,24 @@ void prepare_combat_tracking(PunctuationHookState::State& state, RuntimeBridge& 
     state.array_selector = array;
     state.rebuild_selector = rebuild;
     state.bool_value_selector = bool_value;
+
+    auto content = api.objc_getClass("TextGenContent");
+    if (!content) content = api.objc_getClass("CombatTextContent");
+    const auto random = own_method(content, "getRandom", "@8@0:4");
+    const auto report = own_method(generator, "reportTextFromOutcome:state:", report_encoding);
+    if (!random || !report) return;
+    state.generator_init_selector = bridge.selector("initWithEnemyDictionary:modifierSet:");
+    state.state_init_selector = bridge.selector("initWithDictionary:");
+    state.snapshot_selector = bridge.selector("dictionaryOfData");
+    state.path_selector = bridge.selector("path");
+    state.count_selector = bridge.selector("count");
+    state.index_selector = bridge.selector("contentAtIndex:");
+    if (!state.generator_init_selector || !state.state_init_selector || !state.snapshot_selector ||
+        !state.count_selector || !combat_method(api, content, state.path_selector, "@8@0:4") ||
+        !combat_method(api, content, array, "@8@0:4") ||
+        !combat_method(api, content, state.index_selector, index_encoding)) return;
+    state.random_method = random;
+    state.report_method = report;
 }
 
 }
@@ -1453,6 +1715,14 @@ bool PunctuationHookState::stage(HookTransaction& transaction) noexcept {
                            state_->generator_init_original, generator_init_fallback, "combat generator locale init") &&
                 state_->locale_state->register_refresh_listener(state_.get(), &refresh_combat)) {
                 state_->tracking_combat.store(true, std::memory_order_release);
+                const auto optional = transaction.checkpoint();
+                if (state_->report_method &&
+                    (!stage_hook(state_->random_method, "@8@0:4", callback_imp(&random_hook),
+                                 state_->random_original, random_fallback, "combat random") ||
+                     !stage_hook(state_->report_method, report_encoding, callback_imp(&report_hook),
+                                 state_->report_original, report_fallback, "combat report"))) {
+                    if (!transaction.rollback_to(optional)) return false;
+                }
             } else {
                 transaction.rollback_to(checkpoint);
             }

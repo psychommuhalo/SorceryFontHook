@@ -1,4 +1,5 @@
 #include "sfh/punctuation_hook.h"
+#include "sfh/ui_text_hook.h"
 #include "test_framework.h"
 
 #include <Windows.h>
@@ -16,7 +17,13 @@
 #include <stdexcept>
 #include <string>
 #include <string_view>
+#include <thread>
 #include <utility>
+#include <vector>
+
+namespace sfh {
+extern std::array<std::uint32_t, 1249> test_report_random;
+}
 
 namespace {
 
@@ -1293,9 +1300,14 @@ using GeneratorInitFn = sfh::ObjcId (*)(sfh::ObjcId, sfh::Selector, sfh::ObjcId,
 using DeallocFn = void (*)(sfh::ObjcId, sfh::Selector);
 
 struct CombatReloadFixture {
-    enum Class { root = 1, combat, generator, string, dictionary, array, string_meta, dictionary_meta, array_meta };
+    enum Class { root = 1, combat, generator, string, dictionary, array, string_meta, dictionary_meta, array_meta,
+                 content, combat_state, generator_meta, state_meta, label };
     enum Method { dealloc = 1, init, init_generator, load, make_array, rebuild, lookup, make_string,
-                  utf8, pronoun, retain, release, boolean, combat_dealloc, generator_dealloc };
+                  utf8, pronoun, retain, release, boolean, alloc, snapshot, report, get_random, path, count,
+                  at_index, set_text, combat_dealloc, generator_dealloc, init_state, content_array };
+    struct Outcome { int winner, attack, defence; };
+    using Report = sfh::ObjcId (*)(sfh::ObjcId, sfh::Selector, Outcome, sfh::ObjcId);
+    using Getter = sfh::ObjcId (*)(sfh::ObjcId, sfh::Selector);
     struct Object {
         Class cls;
         int owners{};
@@ -1307,7 +1319,8 @@ struct CombatReloadFixture {
         sfh::ObjcId modifiers{};
         sfh::ObjcId player{};
         sfh::ObjcId monster{};
-    } generator_data;
+        int female{};
+    } generator_data, shadow;
     struct Battle {
         Object object{combat, 1};
         sfh::ObjcId ref{};
@@ -1322,7 +1335,15 @@ struct CombatReloadFixture {
     Object player_mods{dictionary}, monster_mods{dictionary};
     std::array<Object, 4> arrays{{{array}, {array}, {array}, {array}}};
     std::map<std::string, Object, std::less<>> strings;
-    std::array<sfh::Imp, generator_dealloc + 1> imps{};
+    std::array<sfh::Imp, content_array + 1> imps{};
+    Object state{combat_state, 1}, copy{combat_state}, data{dictionary};
+    Object choices{content}, first{content, 0, "line.0.12"}, second{content, 0, "line.1.0"};
+    bool reports{}, has_gender{true}, fail_snapshot{}, throw_shadow{}, extra_choice{};
+    Method bad_encoding{};
+    unsigned choice_count{3};
+    std::uint32_t branch{};
+    int cycles{4}, copied_cycles{}, primary_calls{}, shadow_calls{}, draws{}, shadow_inits{}, shadow_releases{};
+    std::vector<int> replayed;
     int loads{};
     int rebuilt{};
     int arrays_created{};
@@ -1346,6 +1367,7 @@ struct CombatReloadFixture {
 
     CombatReloadFixture() {
         active = this;
+        shadow.object.owners = 0;
         imps[dealloc] = as_imp(+[](sfh::ObjcId self, sfh::Selector) {
             ++active->destroyed;
             if (self == id(active->battle.object)) {
@@ -1354,8 +1376,9 @@ struct CombatReloadFixture {
                 const auto generator = active->battle.generator;
                 active->battle.generator = nullptr;
                 if (generator) active->destroy(generator);
-            } else if (self == id(active->generator_data.object)) {
-                auto& value = active->generator_data;
+            } else if (object(self).cls == generator) {
+                auto& value = self == id(active->generator_data.object) ? active->generator_data : active->shadow;
+                if (&value == &active->shadow) ++active->shadow_releases;
                 replace(value.dictionary, nullptr);
                 replace(value.modifiers, nullptr);
                 replace(value.player, nullptr);
@@ -1371,8 +1394,14 @@ struct CombatReloadFixture {
             replace(fixture.battle.name, fixture.text("Goblin"));
             return self;
         });
-        imps[init_generator] = as_imp(+[](sfh::ObjcId self, sfh::Selector, sfh::ObjcId dictionary, sfh::ObjcId) {
+        imps[init_generator] = as_imp(+[](sfh::ObjcId self, sfh::Selector, sfh::ObjcId dictionary, sfh::ObjcId mods) {
             auto& fixture = *active;
+            SFH_REQUIRE(mods == id(fixture.modifier_set));
+            if (self == id(fixture.shadow.object)) {
+                ++fixture.shadow_inits;
+                replace(fixture.shadow.dictionary, dictionary);
+                return self;
+            }
             replace(fixture.generator_data.dictionary, dictionary);
             replace(fixture.generator_data.modifiers, id(fixture.arrays[0]));
             replace(fixture.generator_data.player, fixture.text("Previous player line"));
@@ -1418,11 +1447,81 @@ struct CombatReloadFixture {
             return active->text("it");
         });
         imps[retain] = as_imp(+[](sfh::ObjcId value, sfh::Selector) { ++object(value).owners; return value; });
-        imps[release] = as_imp(+[](sfh::ObjcId value, sfh::Selector) { --object(value).owners; });
+        imps[release] = as_imp(+[](sfh::ObjcId value, sfh::Selector) {
+            if (--object(value).owners == 0 && value == id(active->shadow.object)) active->destroy(value);
+        });
         imps[boolean] = as_imp(+[](sfh::ObjcId value, sfh::Selector) -> int { return object(value).text == "true"; });
+        imps[alloc] = as_imp(+[](sfh::ObjcId receiver, sfh::Selector) {
+            auto& value = receiver == pointer_at<sfh::ObjcId>(generator) ? active->shadow.object : active->copy;
+            SFH_REQUIRE(value.owners == 0);
+            ++value.owners;
+            return id(value);
+        });
+        imps[snapshot] = as_imp(+[](sfh::ObjcId self, sfh::Selector) -> sfh::ObjcId {
+            SFH_REQUIRE(self == id(active->state));
+            if (active->fail_snapshot) throw std::runtime_error("snapshot");
+            return id(active->data);
+        });
+        imps[init_state] = as_imp(+[](sfh::ObjcId self, sfh::Selector, sfh::ObjcId source) {
+            SFH_REQUIRE(self == id(active->copy) && source == id(active->data));
+            // The dictionary still aliases the live cycle counters until initWithDictionary:.
+            active->copied_cycles = active->cycles;
+            return self;
+        });
+        imps[get_random] = as_imp(+[](sfh::ObjcId self, sfh::Selector) {
+            SFH_REQUIRE(self == id(active->choices));
+            return id(active->draws++ % 2 == 0 ? active->first : active->second);
+        });
+        imps[path] = as_imp(+[](sfh::ObjcId self, sfh::Selector) { return active->text(object(self).text); });
+        imps[content_array] = as_imp(+[](sfh::ObjcId, sfh::Selector) { return id(active->arrays[0]); });
+        imps[count] = as_imp(+[](sfh::ObjcId self, sfh::Selector) {
+            SFH_REQUIRE(self == id(active->arrays[0]));
+            return active->choice_count;
+        });
+        imps[at_index] = as_imp(+[](sfh::ObjcId self, sfh::Selector, int index) {
+            SFH_REQUIRE(self == id(active->choices));
+            active->replayed.push_back(index);
+            return id(index == 0 ? active->second : active->first);
+        });
+        imps[set_text] = as_imp(+[](sfh::ObjcId, sfh::Selector, sfh::ObjcId) {});
+        imps[report] = as_imp(+[](sfh::ObjcId self, sfh::Selector command, Outcome outcome, sfh::ObjcId input) {
+            SFH_REQUIRE(command == sel(report));
+            SFH_REQUIRE(outcome.winner == -1 && outcome.attack == 17 && outcome.defence == 3);
+            auto& fixture = *active;
+            const bool replay = self == id(fixture.shadow.object);
+            auto& random = sfh::test_report_random;
+            const auto draw_branch = ++random.front();
+            random.back() += replay ? 2u : 1u;
+            if (replay) SFH_REQUIRE(fixture.branch == draw_branch);
+            else fixture.branch = draw_branch;
+            const auto& current = replay ? fixture.shadow : fixture.generator_data;
+            const bool chinese = fixture.locale.mode() == sfh::LocaleMode::zh;
+            SFH_REQUIRE(current.dictionary == id(chinese ? fixture.chinese : fixture.english));
+            if (replay) {
+                ++fixture.shadow_calls;
+                SFH_REQUIRE(input == id(fixture.copy) && fixture.copy.owners == 1);
+                SFH_REQUIRE(fixture.copied_cycles == fixture.cycles - 1);
+                SFH_REQUIRE(current.female == (fixture.has_gender ? fixture.generator_data.female : 0));
+                if (fixture.throw_shadow) throw std::runtime_error("shadow report");
+            } else {
+                SFH_REQUIRE(self == id(fixture.generator_data.object) && input == id(fixture.state));
+                ++fixture.primary_calls;
+            }
+            const int cycle = replay ? fixture.copied_cycles++ : fixture.cycles++;
+            const auto draw = std::bit_cast<Getter>(fixture.imps[get_random]);
+            const auto one = draw(id(fixture.choices), sel(get_random));
+            const auto two = draw(id(fixture.choices), sel(get_random));
+            if (replay && fixture.extra_choice) draw(id(fixture.choices), sel(get_random));
+            if (!replay || fixture.choice_count) {
+                SFH_REQUIRE(one == id(fixture.first) && two == id(fixture.second));
+            }
+            return fixture.text((chinese ? "战报" : "Report ") + std::to_string(cycle));
+        });
     }
 
     static sfh::ObjcClass object_class(sfh::ObjcId value) {
+        if (value == pointer_at<sfh::ObjcId>(generator)) return cls(generator_meta);
+        if (value == pointer_at<sfh::ObjcId>(combat_state)) return cls(state_meta);
         if (value == pointer_at<sfh::ObjcId>(string)) return cls(string_meta);
         if (value == pointer_at<sfh::ObjcId>(dictionary)) return cls(dictionary_meta);
         if (value == pointer_at<sfh::ObjcId>(array)) return cls(array_meta);
@@ -1439,11 +1538,18 @@ struct CombatReloadFixture {
                 return method_at(generator_dealloc);
             return method_at(dealloc);
         case retain: case release: return method_at(method);
-        case init: return type == cls(combat) ? method_at(method) : nullptr;
-        case init_generator: case rebuild: case pronoun:
+        case init: return type == cls(combat_state) ? method_at(init_state) :
+                          type == cls(combat) ? method_at(method) : nullptr;
+        case alloc: return type == cls(generator_meta) || type == cls(state_meta) ? method_at(method) : nullptr;
+        case snapshot: return type == cls(combat_state) ? method_at(method) : nullptr;
+        case get_random: case path: case at_index: return type == cls(content) ? method_at(method) : nullptr;
+        case count: return type == cls(array) ? method_at(method) : nullptr;
+        case set_text: return type == cls(label) ? method_at(method) : nullptr;
+        case init_generator: case rebuild: case pronoun: case report:
             return type == cls(generator) ? method_at(method) : nullptr;
         case load: return type == cls(dictionary_meta) ? method_at(method) : nullptr;
-        case make_array: return type == cls(array_meta) ? method_at(method) : nullptr;
+        case make_array: return type == cls(content) ? method_at(content_array) :
+                                type == cls(array_meta) ? method_at(method) : nullptr;
         case lookup: return type == cls(dictionary) ? method_at(method) : nullptr;
         case make_string: return type == cls(string_meta) ? method_at(method) : nullptr;
         case utf8: case boolean: return type == cls(string) ? method_at(method) : nullptr;
@@ -1457,17 +1563,21 @@ struct CombatReloadFixture {
             const std::string_view value{name};
             if (value == "Combat") return cls(combat);
             if (value == "CombatTextGenerator") return cls(generator);
+            if (value == "TextGenContent" && active->reports) return cls(content);
+            if (value == "CombatState") return cls(combat_state);
+            if (value == "AP_Label") return cls(label);
             if (value == "NSString") return cls(string);
             if (value == "NSDictionary") return cls(dictionary);
             if (value == "NSMutableArray") return cls(array);
             return nullptr;
         };
         api.sel_registerName = +[](const char* name) -> sfh::Selector {
-            constexpr std::array<std::string_view, boolean + 1> names{
+            constexpr std::array<std::string_view, set_text + 1> names{
                 "", "dealloc", "initWithDictionary:", "initWithEnemyDictionary:modifierSet:",
                 "dictionaryWithResource:ofType:", "array", "getAttackDefendModsFromDictionary:",
                 "objectForKey:", "stringWithUTF8String:", "UTF8String", "genderedPronoun:",
-                "retain", "release", "boolValue"};
+                "retain", "release", "boolValue", "alloc", "dictionaryOfData", "reportTextFromOutcome:state:",
+                "getRandom", "path", "count", "contentAtIndex:", "setText:"};
             for (std::size_t i = 1; i < names.size(); ++i)
                 if (names[i] == name) return pointer_at<sfh::Selector>(i);
             return nullptr;
@@ -1477,8 +1587,11 @@ struct CombatReloadFixture {
         api.method_getTypeEncoding = +[](sfh::ObjcMethod method) {
             constexpr std::array encodings{"", "v8@0:4", "@12@0:4@8", "@16@0:4@8@12", "@16@0:4@8@12",
                 "@8@0:4", "v12@0:4@8", "@12@0:4@8", "@12@0:4r*8", "r*8@0:4", "@12@0:4@8",
-                "@8@0:4", "Vv8@0:4", "i8@0:4", "v8@0:4", "v8@0:4"};
-            return encodings.at(method_index(method));
+                "@8@0:4", "Vv8@0:4", "i8@0:4", "@8@0:4", "@8@0:4", "@24@0:4{?=iii}8@20",
+                "@8@0:4", "@8@0:4", "I8@0:4", "@12@0:4i8", "v12@0:4@8", "v8@0:4", "v8@0:4",
+                "@12@0:4@8", "@8@0:4"};
+            const auto index = method_index(method);
+            return static_cast<std::size_t>(active->bad_encoding) == index ? "invalid" : encodings.at(index);
         };
         api.method_getImplementation = +[](sfh::ObjcMethod method) { return active->imps.at(method_index(method)); };
         api.method_setImplementation = +[](sfh::ObjcMethod method, sfh::Imp replacement) {
@@ -1508,10 +1621,15 @@ struct CombatReloadFixture {
                 if (value == "_encounterModifierSet") return pointer_at<sfh::ObjcIvar>(offsetof(Generator, modifiers));
                 if (value == "_playerContent") return pointer_at<sfh::ObjcIvar>(offsetof(Generator, player));
                 if (value == "_monsterContent") return pointer_at<sfh::ObjcIvar>(offsetof(Generator, monster));
+                if (value == "_playerIsFemale" && active->has_gender)
+                    return pointer_at<sfh::ObjcIvar>(offsetof(Generator, female));
             }
             return nullptr;
         };
-        api.ivar_getTypeEncoding = +[](sfh::ObjcIvar ivar) { return ivar == pointer_at<sfh::ObjcIvar>(UINTPTR_MAX) ? "i" : "@"; };
+        api.ivar_getTypeEncoding = +[](sfh::ObjcIvar ivar) {
+            return ivar == pointer_at<sfh::ObjcIvar>(UINTPTR_MAX) ||
+                   ivar == pointer_at<sfh::ObjcIvar>(offsetof(Generator, female)) ? "i" : "@";
+        };
         api.ivar_getOffset = +[](sfh::ObjcIvar ivar) -> std::ptrdiff_t {
             return ivar == pointer_at<sfh::ObjcIvar>(UINTPTR_MAX) ? offsetof(Battle, proper) : reinterpret_cast<std::ptrdiff_t>(ivar);
         };
@@ -1537,6 +1655,31 @@ struct CombatReloadFixture {
         locale.poll_refresh_on_main_thread();
     }
 
+    void start_battle() {
+        auto self = id(battle.object);
+        SFH_REQUIRE(std::bit_cast<CombatFn>(imps[init])(self, sel(init), nullptr) == self);
+        generator_data.female = 1;
+    }
+
+    void require_report(bool paired) {
+        const auto mode = locale.mode();
+        const auto generation = locale.generation();
+        const int before = cycles;
+        const auto random_before = sfh::test_report_random;
+        const auto english_line = text("Report " + std::to_string(before));
+        const auto chinese_line = text("战报" + std::to_string(before));
+        const auto result = std::bit_cast<Report>(imps[report])(
+            id(generator_data.object), sel(report), {-1, 17, 3}, id(state));
+        SFH_REQUIRE(result == (mode == sfh::LocaleMode::en ? english_line : chinese_line));
+        SFH_REQUIRE(cycles == before + 1 && primary_calls == cycles - 4 && draws == 2 * primary_calls);
+        SFH_REQUIRE(sfh::test_report_random.front() == random_before.front() + 1);
+        SFH_REQUIRE(sfh::test_report_random.back() == random_before.back() + 1);
+        SFH_REQUIRE(state.owners == 1 && copy.owners == 0 && generator_data.female == 1);
+        SFH_REQUIRE(locale.mode() == mode && locale.generation() == generation);
+        SFH_REQUIRE(sfh::localized_ui_title(english_line, sfh::LocaleMode::zh) == (paired ? chinese_line : english_line));
+        SFH_REQUIRE(sfh::localized_ui_title(chinese_line, sfh::LocaleMode::en) == (paired ? english_line : chinese_line));
+    }
+
     void require_text(std::string_view name, std::string_view line, std::string_view expected_pronoun) {
         SFH_REQUIRE(object(battle.name).text == name);
         const auto phrase = std::bit_cast<CombatFn>(imps[lookup])(generator_data.dictionary, sel(lookup), text("line"));
@@ -1546,6 +1689,45 @@ struct CombatReloadFixture {
     }
 };
 
+}
+
+SFH_TEST(punctuation_combat_thread_mode_nests_and_defers_pending_refresh) {
+    using sfh::LocaleMode;
+    sfh::LocaleState locale({.initial_mode = LocaleMode::en});
+    struct Listener {
+        int calls{};
+        LocaleMode mode{LocaleMode::en};
+    } listener;
+    SFH_REQUIRE(locale.register_refresh_listener(&listener, [](void* context, LocaleMode mode) noexcept {
+        auto& observed = *static_cast<Listener*>(context);
+        ++observed.calls;
+        observed.mode = mode;
+    }));
+    locale.set_mode(LocaleMode::zh);
+    const auto generation = locale.generation();
+    {
+        sfh::LocaleState::ScopedThreadMode other(LocaleMode::en);
+        SFH_REQUIRE(locale.mode() == LocaleMode::en);
+        LocaleMode observed{};
+        std::thread reader([&] { observed = locale.mode(); });
+        reader.join();
+        SFH_REQUIRE(observed == LocaleMode::zh);
+        {
+            sfh::LocaleState::ScopedThreadMode nested(LocaleMode::zh);
+            SFH_REQUIRE(locale.mode() == LocaleMode::zh);
+            locale.poll_refresh_on_main_thread();
+            SFH_REQUIRE(listener.calls == 0);
+        }
+        SFH_REQUIRE(locale.mode() == LocaleMode::en && locale.generation() == generation);
+        locale.poll_refresh_on_main_thread();
+        SFH_REQUIRE(listener.calls == 0);
+    }
+    SFH_REQUIRE(locale.mode() == LocaleMode::zh && locale.generation() == generation);
+    locale.poll_refresh_on_main_thread();
+    SFH_REQUIRE(listener.calls == 1 && listener.mode == LocaleMode::zh);
+    locale.poll_refresh_on_main_thread();
+    SFH_REQUIRE(listener.calls == 1);
+    locale.unregister_refresh_listener(&listener);
 }
 
 SFH_TEST(punctuation_combat_reload_switches_existing_battle_and_releases_tracking) {
@@ -1607,4 +1789,106 @@ SFH_TEST(punctuation_combat_reload_switches_existing_battle_and_releases_trackin
     SFH_REQUIRE(fixture.loads == 3);
     fixture.destroy(battle);
     SFH_REQUIRE(fixture.destroyed == 4 && fixture.english.owners == 0);
+}
+
+SFH_TEST(punctuation_combat_report_replays_on_a_copy_and_releases_cached_generators) {
+    if (!enter_isolated_punctuation_case(L"combat_pairs", L"punctuation_combat_report_replays")) return;
+    using Fixture = CombatReloadFixture;
+    Fixture fixture;
+    fixture.reports = true;
+    const auto api = fixture.api();
+    sfh::RuntimeBridge bridge(api);
+    sfh::HookGate gate;
+    sfh::PunctuationHookState hooks(api, false, &fixture.locale);
+    TempDirectory directory;
+    sfh::UiTextHookState ui(api, directory.path(), true, nullptr);
+    SFH_REQUIRE(hooks.prepare(bridge, gate) && ui.prepare(bridge, gate));
+    sfh::HookTransaction transaction(api);
+    SFH_REQUIRE(hooks.stage(transaction) && ui.stage(transaction));
+    transaction.commit();
+    gate.enable();
+
+    fixture.start_battle();
+    SFH_REQUIRE(fixture.loads == 0 && fixture.shadow_inits == 0);
+    fixture.fail_snapshot = true;
+    fixture.require_report(false);
+    fixture.fail_snapshot = false;
+    fixture.first.text = "bad.12x";
+    fixture.require_report(false);
+    fixture.first.text = "line.0.12";
+    SFH_REQUIRE(fixture.loads == 0 && fixture.shadow_calls == 0);
+    fixture.fail_load = true;
+    fixture.require_report(false);
+    fixture.fail_load = false;
+    fixture.require_report(true);
+    fixture.require_report(true);
+    SFH_REQUIRE((fixture.replayed == std::vector<int>{2, 0, 2, 0}));
+    SFH_REQUIRE(fixture.shadow_inits == 1 && fixture.shadow_calls == 2 && fixture.loads == 2);
+    SFH_REQUIRE(fixture.shadow.object.owners == 1 && fixture.modifier_set.owners == 1);
+    fixture.choice_count = 0;
+    fixture.require_report(false);
+    fixture.choice_count = 3;
+    fixture.extra_choice = true;
+    fixture.require_report(false);
+    fixture.extra_choice = false;
+    fixture.throw_shadow = true;
+    fixture.require_report(false);
+    fixture.throw_shadow = false;
+    fixture.switch_to(sfh::LocaleMode::zh);
+    SFH_REQUIRE(fixture.shadow_releases == 1 && fixture.shadow.object.owners == 0);
+    fixture.require_report(true);
+    SFH_REQUIRE(fixture.shadow_inits == 2 && fixture.shadow.dictionary == Fixture::id(fixture.english));
+
+    const auto battle = Fixture::id(fixture.battle.object);
+    const auto generator_id = Fixture::id(fixture.generator_data.object);
+    fixture.battle.generator = nullptr;
+    fixture.destroy(battle);
+    SFH_REQUIRE(fixture.shadow_releases == 2 && fixture.modifier_set.owners == 1);
+    fixture.destroy(generator_id);
+    SFH_REQUIRE(fixture.modifier_set.owners == 0);
+    fixture.switch_to(sfh::LocaleMode::en);
+    fixture.start_battle();
+    fixture.require_report(true);
+    fixture.destroy(generator_id);
+    SFH_REQUIRE(fixture.shadow_releases == 3 && fixture.modifier_set.owners == 0);
+    fixture.battle.generator = nullptr;
+    fixture.destroy(battle);
+
+    fixture.start_battle();
+    fixture.require_report(true);
+    retire(hooks, transaction, gate);
+    ui.retire_after_rollback();
+    SFH_REQUIRE(fixture.shadow_releases == 4 && fixture.modifier_set.owners == 0);
+    fixture.destroy(battle);
+    SFH_REQUIRE(fixture.english.owners == 0 && fixture.chinese.owners == 0);
+}
+
+SFH_TEST(punctuation_combat_report_optional_abi_and_missing_gender) {
+    if (!enter_isolated_punctuation_case(L"combat_abi", L"punctuation_combat_report_optional")) return;
+    using Fixture = CombatReloadFixture;
+    for (const auto bad : {Fixture::report, Fixture::get_random, Fixture::at_index, Fixture::Method{}}) {
+        Fixture fixture;
+        fixture.reports = true;
+        fixture.has_gender = false;
+        fixture.bad_encoding = bad;
+        const auto api = fixture.api();
+        sfh::RuntimeBridge bridge(api);
+        sfh::HookGate gate;
+        sfh::PunctuationHookState hooks(api, false, &fixture.locale);
+        TempDirectory directory;
+        sfh::UiTextHookState ui(api, directory.path(), true, nullptr);
+        SFH_REQUIRE(hooks.prepare(bridge, gate) && ui.prepare(bridge, gate));
+        sfh::HookTransaction transaction(api);
+        SFH_REQUIRE(hooks.stage(transaction));
+        SFH_REQUIRE(transaction.checkpoint() == (bad ? 5u : 7u));
+        SFH_REQUIRE(ui.stage(transaction));
+        transaction.commit();
+        gate.enable();
+        fixture.start_battle();
+        fixture.require_report(!bad);
+        SFH_REQUIRE(fixture.shadow_calls == (bad ? 0 : 1));
+        fixture.destroy(Fixture::id(fixture.battle.object));
+        retire(hooks, transaction, gate);
+        ui.retire_after_rollback();
+    }
 }
