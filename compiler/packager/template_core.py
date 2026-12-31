@@ -16,6 +16,9 @@ _CJK = re.compile(r"[㐀-䶿一-鿿豈-﫿　-〿！-＠［-｀｛-･]")
 _LATIN = re.compile(r"[A-Za-z]")
 _ASCII_WORD = re.compile(r"[A-Za-z0-9]")
 _TAG = re.compile(r"<[^>]*>")
+_STYLE = re.compile(r"</?(?:i|b|u|em|strong|font|span|color)(?=[\s/>])")
+_MARKUP_TOKEN = re.compile(r"""</?[a-zA-Z](?:[^'"<>]|'[^']*'|"[^"]*")*>|[ \t\xa0]""")
+_SPACE_NEIGHBOR = re.compile(r"[㐀-䶿一-鿿豈-﫿。！？，、；：“”‘’（）《》【】—…]")
 _QA_MARKUP = re.compile(r"<[^>]*>|\[[^\[\]]*\]|\b[A-Z]{3}\b", re.ASCII)
 _ROMAN = re.compile(r"[IVXLCDM]+")
 # AST tags name substitutions such as PLAYER TEXT and the monster.
@@ -154,6 +157,43 @@ def visible_text(node):
 def chinese(node):
     text = "".join(visible_text(node))
     return bool(_CJK.search(text)) and not _ASCII_WORD.search(text)
+
+
+def clean_fragment(text, *, after_slot=False, before_slot=False):
+    """Remove one gap at a Chinese style or slot boundary, keeping markup verbatim."""
+    if not (" " in text or "\t" in text or "\xa0" in text) or not (after_slot or before_slot or "<" in text):
+        return text
+    styles = {}
+    spaces = []
+    for match in _MARKUP_TOKEN.finditer(text):
+        start, end = match.span()
+        if match[0].isspace():
+            spaces.append(start)
+        elif _STYLE.match(match[0]):
+            styles[start] = end
+    ends = {end: start for start, end in styles.items()}
+    parts = []
+    kept = 0
+    for index in spaces:
+        left, right = index, index + 1
+        while left in ends:
+            left = ends[left]
+        while right in styles:
+            right = styles[right]
+        at_slot = (after_slot and left == 0) or (before_slot and right == len(text))
+        if not at_slot and left == index and right == index + 1:
+            continue
+        if left and not _SPACE_NEIGHBOR.match(text[left - 1]):
+            continue
+        if right < len(text) and not _SPACE_NEIGHBOR.match(text[right]):
+            continue
+        if left or right < len(text):
+            parts.append(text[kept:index])
+            kept = index + 1
+    if not parts:
+        return text
+    parts.append(text[kept:])
+    return "".join(parts)
 
 
 def mixed_english(text):

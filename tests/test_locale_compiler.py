@@ -194,8 +194,49 @@ class LocaleCompilerTests(unittest.TestCase):
             dict(key="/stitches/scene/content/1", original="Drop", translation=" ", stage=1),
             dict(key="/stitches/scene/content/2", original="Keep", translation=" 保留 空格 ", stage=1),
         ])
-        self.assertEqual(stage_direction, [condition, "前进", " ", {"tag": ["NPC"]}])
+        self.assertEqual(stage_direction, [condition, "前进", {"tag": ["NPC"]}])
         self.assertEqual(doc["stitches"]["scene"]["content"][1:], ["", " 保留 空格 "])
+
+    def test_glue_removes_chinese_slot_gaps_after_template_rewrite(self):
+        doc = json.loads(self.file.read_bytes())
+        rows = list(compiler._rows(self.translations / "模版句", ROUTE))
+        rows[0]["translation"] = "⟦When:02⟧ 正如<i>你 </i>在改变， ⟦Who:01⟧ 。"
+        self.assertEqual(compiler._render(doc, "fight", rows), [])
+        self.assertEqual(doc["sentence"], [
+            {"tag": ["中午"]}, "正如<i>你</i>在改变，", {"cycle": [["你"]]}, "。",
+        ])
+
+    def test_glue_handles_standalone_nodes_and_preserves_word_and_art_spacing(self):
+        block = {"buildingBlock": "hero", "params": {"name": "<i>键 </i>"}}
+        tag = {"tag": ["The monster"]}
+        condition = {"condition": "check", "then": "<i>已非昔日之身 </i>。"}
+        body = [" ", block, "  ", tag, "\xa0", condition, " 向前\xa0", {"sequence": ["走"]}]
+        compiler._glue(body)
+        self.assertEqual(body, [block, tag, condition, "向前", {"sequence": ["走"]}])
+        self.assertEqual(condition["then"], "<i>已非昔日之身</i>。")
+        self.assertEqual(block["params"]["name"], "<i>键 </i>")
+        for sentence in (["Hello ", block, " ", tag, " world"], ["使用 Pray ", block, "按钮  ", tag],
+                         ["使用 ", {"cycle": ["Pray"]}, " 按钮"], ["使用 Pray", " ", block, "按钮"],
+                         ["Hello", " ", tag, " world", "<br>", "中文"], ["前进", "\n", tag],
+                         ["<i>末  日  降  临</i>  ", tag, "  背  对  着  小  屋"], ["使用 <i>Pray</i> 按钮"],
+                         ["甲 <br>乙", "<i>词  </i>", "你 <i> 在</i>"], ["<i>English </i>text"]):
+            with self.subTest(sentence=sentence):
+                original = list(sentence)
+                compiler._glue(sentence)
+                self.assertEqual(sentence, original)
+
+    def test_glue_cleans_inline_text_without_touching_attributes_or_routes(self):
+        choice = {"option": "<i>词 </i>", "linkPath": ":<i>词 </i>"}
+        text = "你 <i>在</i> 家，<i title='甲 乙 > 丙'>你 </i>在这里。"
+        body = [text, choice]
+        compiler._glue(body)
+        self.assertEqual(body, ["你<i>在</i>家，<i title='甲 乙 > 丙'>你</i>在这里。",
+                                {"option": "<i>词</i>", "linkPath": ":<i>词 </i>"}])
+
+    def test_glue_preserves_independent_cycle_arms(self):
+        cycle = {"cycle": ["<i>词 </i>", " ", {"buildingBlock": "hero"}, " 再见"]}
+        compiler._glue([cycle])
+        self.assertEqual(cycle["cycle"], ["<i>词</i>", " ", {"buildingBlock": "hero"}, " 再见"])
 
     def test_story_ranges_are_reencoded_as_utf8_byte_offsets(self):
         member = "s1/Sorcery1.json"
@@ -328,7 +369,7 @@ class LocaleCompilerTests(unittest.TestCase):
         compiler._render(doc, "story", [dict(
             key=clipped, original=" ⟦Aorthe:01⟧ pouch of sand", translation="⟦Aorthe:01⟧一袋沙子", stage=1,
         )])
-        self.assertEqual(nested, [" ", {"buildingBlock": "Aorthe"}, "一袋沙子"])
+        self.assertEqual(nested, [{"buildingBlock": "Aorthe"}, "一袋沙子"])
 
     def test_dice_route_options_keep_english(self):
         dice = {"action": "Dice", "userInfo": {"links": {

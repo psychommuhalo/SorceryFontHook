@@ -12,9 +12,9 @@ import orjson
 from .ast_schema import CONDITION_BRANCHES, RENDER_KEYS
 from .primitives import _pointer_tokens, canonical_pointer
 from .template_core import (
-    ALIASES, TOKEN, TemplatePlan, at, chinese, dot_path, has_han, has_untranslated_leaf,
+    ALIASES, TOKEN, TemplatePlan, at, chinese, clean_fragment, dot_path, has_han, has_untranslated_leaf,
     mixed_english, mixed_story_english, plan_template, split_translation, template_key,
-    untranslated_english,
+    untranslated_english, visible_text,
 )
 from .ui_strings import combat_pronouns_tsv, compile_ui_strings
 
@@ -557,19 +557,68 @@ def _report_untranslated_leaves(rewritten, report):
         if slots := [token for token, node in slot_nodes.items() if has_untranslated_leaf(node)]:
             report(row, dict(kind="untranslated_template_leaf", slots=slots))
 
-def _glue(node):
+
+_SLOTS = RENDER_KEYS | {"buildingBlock", "condition"}
+_SUBSTITUTIONS = {"buildingBlock", "tag"}
+_TEXT_FIELDS = {*CONDITION_BRANCHES, "content", "option", *_FIGHT_TEXT}
+
+
+def _slot(node, keys=_SLOTS):
+    return type(node) is dict and not keys.isdisjoint(node)
+
+
+def _translated_slot(node):
+    if not _slot(node):
+        return False
+    if _slot(node, _SUBSTITUTIONS):
+        return True
+    # A mixed set of arms still needs clean Chinese joins. Leave English-only slots alone.
+    return not has_untranslated_leaf(node) or any(map(has_han, visible_text(node)))
+
+
+def _word_edge(node, *, end):
+    if type(node) is not str:
+        return False
+    text = _MARKUP.sub("", node).strip()
+    edge = text[-1:] if end else text[:1]
+    return edge.isascii() and edge.isalnum()
+
+
+def _glue(node, *, alternatives=False):
     if type(node) is dict:
-        for child in node.values():
+        for key, child in node.items():
+            if key in ("tag", "condition", "params", "doFuncs", "linkPath", "divert"):
+                continue
             if type(child) in (dict, list):
-                _glue(child)
+                _glue(child, alternatives=key in RENDER_KEYS)
+            elif key in _TEXT_FIELDS and type(child) is str:
+                node[key] = clean_fragment(child)
     elif type(node) is list:
+        has_chinese = None
         for i in range(len(node) - 1, -1, -1):
             child = node[i]
             if type(child) in (dict, list):
                 _glue(child)
-            elif (type(child) is str and child and not child.strip(" \t") and 0 < i < len(node) - 1
-                  and chinese(node[i - 1]) and chinese(node[i + 1])):
+                continue
+            if type(child) is not str or not child:
+                continue
+            if alternatives:
+                node[i] = clean_fragment(child)
+                continue
+            left = node[i - 1] if i else None
+            right = node[i + 1] if i + 1 < len(node) else None
+            if child.strip(" \t\xa0"):
+                after = child[0].isspace() and _translated_slot(left)
+                before = child[-1].isspace() and _translated_slot(right)
+                node[i] = clean_fragment(child, after_slot=after, before_slot=before)
+            elif _slot(left, _SUBSTITUTIONS) or _slot(right, _SUBSTITUTIONS):
+                if has_chinese is None:
+                    has_chinese = any(map(has_han, visible_text(node)))
+                if has_chinese and not _word_edge(left, end=True) and not _word_edge(right, end=False):
+                    del node[i]
+            elif len(child) == 1 and chinese(left) and chinese(right):
                 del node[i]
+
 
 def _render(doc, adapter, rows, *, member=None):
     lookup = list(doc["stitches"]) if adapter == "story" else _catalog(doc)
@@ -630,7 +679,7 @@ def _render(doc, adapter, rows, *, member=None):
             rewritten.append((row, slot_nodes))
         if not plan.body:
             replaced.add(target_id)
-    if plans or writes:
+    if adapter in ("story", "fight") and (plans or writes):
         _glue(doc)
     _report_untranslated_leaves(rewritten, report)
     return issues

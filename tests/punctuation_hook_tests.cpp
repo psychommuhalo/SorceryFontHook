@@ -525,6 +525,48 @@ SFH_TEST(punctuation_transform_matches_through_inline_tags_and_fullwidth_spaces)
         SFH_REQUIRE(!rules.repair(input, output));
 }
 
+SFH_TEST(punctuation_transform_removes_single_spaces_across_inline_styles_only) {
+    const sfh::CompiledPunctuationRules rules(sfh::compiled_punctuation_rules());
+    std::string output;
+    for (const auto& [input, expected] : std::array{
+             std::pair{"正如<i>你 </i>在改变，且<i>常常 </i>拒绝", "正如<i>你</i>在改变，且<i>常常</i>拒绝"},
+             std::pair{"你 <i>在</i> 家，<i>你</i> 在这里", "你<i>在</i>家，<i>你</i>在这里"},
+             std::pair{"<i>已非昔日之身 </i>。", "<i>已非昔日之身</i>。"},
+             std::pair{"至关重要。 它能", "至关重要。它能"},
+             std::pair{"“肮脏的高个子 ！”", "“肮脏的高个子！”"},
+             std::pair{"<b>你</b> <i title='甲 乙 > 丙'>在</i>。", "<b>你</b><i title='甲 乙 > 丙'>在</i>。"},
+         }) {
+        SFH_REQUIRE(rules.repair(input, output));
+        SFH_REQUIRE(output == expected);
+        std::string unchanged;
+        SFH_REQUIRE(!rules.repair(output, unchanged));
+    }
+    for (const auto text : {"<i>末  日  降  临</i>", "背  对  着  小  屋", "把   我   的   眼   睛",
+                            "你 <i> 在</i>", "你 <br>在", "Hello world", "使用 Pray 按钮", "使用 <i>Pray</i> 按钮"})
+        SFH_REQUIRE(!rules.repair(text, output));
+}
+
+SFH_TEST(punctuation_spacing_only_and_compiled_append_preserve_art_spacing_across_fragments) {
+    const auto rules = sfh::compiled_punctuation_rules();
+    const sfh::CompiledPunctuationRules compiled(rules);
+    const auto check = [](const auto& settings) {
+        sfh::InterwordAppendCursor cursor;
+        std::string text, output;
+        for (const auto part : {"末 ", " 日<i>  ", "降 </i>", " 临", "。<i title='甲 乙'>", "你 </i>", "在这里"}) {
+            const auto boundary = text.size();
+            text += part;
+            if (sfh::repair_chinese_interword_append_utf8(text, boundary, cursor, output, settings))
+                text = output;
+        }
+        SFH_REQUIRE(text == "末  日<i>  降 </i> 临。<i title='甲 乙'>你</i>在这里");
+    };
+    check(rules);
+    check(compiled);
+    std::string output;
+    SFH_REQUIRE(sfh::repair_chinese_boundaries_utf8("末  日  降  临。 它能<i>改变 </i>你！！", output, rules, false));
+    SFH_REQUIRE(output == "末  日  降  临。它能<i>改变</i>你！！");
+}
+
 SFH_TEST(punctuation_transform_append_keeps_context_after_ascii_tail) {
     const sfh::CompiledPunctuationRules rules(sfh::compiled_punctuation_rules());
     sfh::InterwordAppendCursor cursor;
@@ -613,6 +655,10 @@ SFH_TEST(punctuation_hook_language_hooks_work_with_combat_cleanup_off) {
     append_story("刺客 DOP<i>.</i>");
     append_story(".");
     SFH_REQUIRE(story_text == "刺客 DOP<i>。</i>");
+    append_story("正如<i>你 </i>");
+    append_story("在改变。 ");
+    append_story("它能");
+    SFH_REQUIRE(story_text == "刺客 DOP<i>。</i>正如<i>你</i>在改变。它能");
 
     locale.set_mode(sfh::LocaleMode::en);
     SFH_REQUIRE(invoke_pronoun() == original_pronoun_result());

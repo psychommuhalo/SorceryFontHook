@@ -356,36 +356,17 @@ bool is_cjk_ideograph(std::uint32_t value) noexcept {
         (value >= 0xf900 && value <= 0xfaff);
 }
 
-bool cjk_ideograph_at(std::string_view input, std::size_t index) noexcept {
-    if (input.size() - index < 3) return false;
-    const auto a = static_cast<unsigned char>(input[index]);
-    const auto b = static_cast<unsigned char>(input[index + 1]);
-    const auto c = static_cast<unsigned char>(input[index + 2]);
-    if (a < 0xe3 || a > 0xef || (b & 0xc0) != 0x80 || (c & 0xc0) != 0x80) return false;
-    return is_cjk_ideograph(((a & 0x0f) << 12) | ((b & 0x3f) << 6) | (c & 0x3f));
+bool is_cjk_space_neighbor(char32_t cp) noexcept {
+    constexpr std::u32string_view marks = U"。！？，、；：“”‘’（）《》【】—…";
+    return is_cjk_ideograph(cp) || marks.find(cp) != marks.npos;
 }
 
-bool remove_cjk_spaces(std::string_view input, std::string& output) {
-    auto space = input.find_first_of(" \t");
-    std::size_t kept = 0;
-    std::string result;
-    while (space != std::string_view::npos) {
-        auto end = input.find_first_not_of(" \t", space);
-        if (end == std::string_view::npos) break;
-        if (space >= 3 && cjk_ideograph_at(input, space - 3) && cjk_ideograph_at(input, end)) {
-            if (kept == 0) result.reserve(input.size());
-            result.append(input.substr(kept, space - kept));
-            kept = end;
-        }
-        space = input.find_first_of(" \t", end);
-    }
-    if (kept == 0) return false;
-    result.append(input.substr(kept));
-    output = std::move(result);
-    return true;
-}
 
 constexpr std::uint32_t first_markup = 0x110000;
+
+bool inline_token(std::uint32_t token) noexcept {
+    return token >= first_markup && (token & 1u) == 0;
+}
 
 bool punctuation_space(std::uint32_t value) noexcept {
     return value == ' ' || value == '\t' || value == 0x3000 || value == 0x00a0;
@@ -403,7 +384,7 @@ bool inline_tag(std::string_view tag) noexcept {
 
 template <bool Markup>
 bool repair_plain_boundaries(std::string_view input, std::string& output,
-                             const PunctuationRules& rules, const CompiledPunctuationTable& table,
+                             const PunctuationRules& rules, const CompiledPunctuationTable* replacements,
                              bool* invalid_utf8, bool has_cjk_context) {
 
     std::array<std::uint32_t, 512> stack_source;
@@ -418,6 +399,7 @@ bool repair_plain_boundaries(std::string_view input, std::string& output,
     }
     std::size_t size{};
     bool changed_any{};
+    bool has_space{};
     std::vector<std::string_view> tags;
     const auto invalid = [&] {
         if (invalid_utf8) *invalid_utf8 = true;
@@ -441,19 +423,7 @@ bool repair_plain_boundaries(std::string_view input, std::string& output,
         }
         if (first < 0x80) {
             if (first == 0) return invalid();
-            if constexpr (!Markup) {
-                if ((first == ' ' || first == '\t') && rules.remove_cjk_interword_spaces &&
-                    size != 0 && is_cjk_ideograph(source[size - 1])) {
-                    auto following = i;
-                    while (following < input.size() &&
-                           (input[following] == ' ' || input[following] == '\t')) ++following;
-                    if (cjk_ideograph_at(input, following)) {
-                        i = following;
-                        changed_any = true;
-                        continue;
-                    }
-                }
-            }
+            has_space |= first == ' ' || first == '\t';
             source[size++] = first;
             continue;
         }
@@ -489,7 +459,7 @@ bool repair_plain_boundaries(std::string_view input, std::string& output,
                                        [[maybe_unused]] bool cross_tags) noexcept {
         while (index < value.size()) {
             if constexpr (Markup) {
-                if (cross_tags && value[index] >= first_markup && (value[index] & 1u) == 0) {
+                if (cross_tags && inline_token(value[index])) {
                     ++index;
                     continue;
                 }
@@ -516,28 +486,38 @@ bool repair_plain_boundaries(std::string_view input, std::string& output,
         return true;
     };
 
-    if (Markup && rules.remove_cjk_interword_spaces && size >= 3) {
+    if (has_space && rules.remove_cjk_interword_spaces && size >= 3) {
         std::size_t written{};
-        for (std::size_t index{}; index < size;) {
-            if ((source[index] == ' ' || source[index] == '\t') &&
-                written != 0 && is_cjk_ideograph(source[written - 1])) {
-                auto end = index;
-                while (end < size && (source[end] == ' ' || source[end] == '\t')) ++end;
-                if (end < size && is_cjk_ideograph(source[end])) {
-                    index = end;
+        for (std::size_t index{}; index < size; ++index) {
+            if (source[index] == ' ' || source[index] == '\t') {
+                // Skip only style tokens. A second visible space preserves the whole gap.
+                auto left = written;
+                auto right = index + 1;
+                // The spacing-only API also consumes tab-delimited separators.
+                if (!replacements && source[index] == ' ' && right < size && source[right] == '\t')
+                    ++right;
+                const auto end = right;
+                if constexpr (Markup) {
+                    while (left && inline_token(source[left - 1])) --left;
+                    while (right < size && inline_token(source[right])) ++right;
+                }
+                if (left && right < size && is_cjk_space_neighbor(source[left - 1]) &&
+                    is_cjk_space_neighbor(source[right])) {
+                    index = end - 1;
                     changed_any = true;
                     continue;
                 }
             }
-            source[written++] = source[index++];
+            source[written++] = source[index];
         }
         size = written;
     }
 
-    const bool track_cycles = rules.repeat_until_stable && !table.shrinking;
+    const bool track_cycles = replacements && rules.repeat_until_stable && !replacements->shrinking;
     std::vector<std::vector<std::uint32_t>> seen;
     if (track_cycles) seen.emplace_back(source.begin(), source.begin() + size);
-    for (std::uint32_t pass{}; pass < rules.max_passes; ++pass) {
+    for (std::uint32_t pass{}; replacements && pass < rules.max_passes; ++pass) {
+        const auto& table = *replacements;
         const auto characters = source.first(size);
         std::size_t written{};
         bool changed{};
@@ -674,51 +654,13 @@ bool repair_chinese_boundaries_impl(std::string_view input, std::string& output,
         if (invalid_utf8 && !validated) *invalid_utf8 = !valid_utf8(input);
         return false;
     }
-    const auto markup = input.find('<');
-    if (!validated && !table &&
-        (!valid_utf8(input) || input.find('\0') != input.npos)) {
+    if (input.find('<') == input.npos)
+        return repair_plain_boundaries<false>(input, output, rules, table, invalid_utf8, has_cjk_context);
+    if (!validated && (!valid_utf8(input) || input.find('\0') != input.npos)) {
         if (invalid_utf8) *invalid_utf8 = true;
         return false;
     }
-    if (table) {
-        if (!validated && markup != input.npos &&
-            (!valid_utf8(input) || input.find('\0') != input.npos)) {
-            if (invalid_utf8) *invalid_utf8 = true;
-            return false;
-        }
-        return markup == input.npos
-            ? repair_plain_boundaries<false>(input, output, rules, *table, invalid_utf8, has_cjk_context)
-            : repair_plain_boundaries<true>(input, output, rules, *table, invalid_utf8, has_cjk_context);
-    }
-    if (markup == input.npos) return remove_cjk_spaces(input, output);
-    std::string result;
-    bool changed = false;
-    const auto append_text = [&](std::string_view text) {
-        std::string repaired;
-        if (remove_cjk_spaces(text, repaired)) {
-            result += repaired;
-            changed = true;
-        } else result += text;
-    };
-    std::size_t start = 0;
-    for (auto index = markup; index < input.size(); ++index) {
-        if (input[index] != '<' || index + 1 == input.size()) continue;
-        if (!starts_tag(input[index + 1])) continue;
-        auto end = index + 1;
-        char quote = 0;
-        for (; end < input.size(); ++end) {
-            if (closes_tag(input[end], quote)) break;
-        }
-        // An unfinished tag is not safe to rewrite, even its apparent text.
-        if (end == input.size()) return false;
-        append_text(input.substr(start, index - start));
-        result += input.substr(index, end + 1 - index);
-        index = end;
-        start = end + 1;
-    }
-    append_text(input.substr(start));
-    if (changed) output = std::move(result);
-    return changed;
+    return repair_plain_boundaries<true>(input, output, rules, table, invalid_utf8, has_cjk_context);
 }
 
 ObjcId punctuation_hook(ObjcId self, Selector command, ObjcId value) noexcept {
@@ -1307,35 +1249,28 @@ bool cjk_context_at(std::string_view input, std::size_t index) noexcept {
 
 std::size_t interword_seam(std::string_view input,
                            const CompiledPunctuationTable* table) noexcept {
-    if (table) {
-        std::size_t end = input.size();
-        // Preserve a character of context plus the entire trailing run of marks and
-        // style tags. Custom rules can consume up to eight visible codepoints.
-        unsigned context = table->only_punctuation ? 1u : 7u;
-        while (end != 0) {
-            auto start = end - 1;
-            if (input[start] == '>') {
-                const auto open = input.rfind('<', start);
-                if (open != input.npos && start - open <= 8 && open + 1 < start &&
-                    starts_tag(input[open + 1]) && inline_tag(input.substr(open, end - open))) {
-                    end = open;
-                    continue;
-                }
-                return end;
+    std::size_t end = input.size();
+    // Preserve a character of context plus the entire trailing run of marks and
+    // style tags. Custom rules can consume up to eight visible codepoints.
+    unsigned context = !table || table->only_punctuation ? 1u : 7u;
+    while (end != 0) {
+        auto start = end - 1;
+        if (input[start] == '>') {
+            const auto open = input.rfind('<', start);
+            if (open != input.npos && open + 1 < start &&
+                starts_tag(input[open + 1]) && inline_tag(input.substr(open, end - open))) {
+                end = open;
+                continue;
             }
-            while (start != 0 && (static_cast<unsigned char>(input[start]) & 0xc0) == 0x80) --start;
-            const auto value = bmp_at(input, start);
-            end = start;
-            if (!punctuation_space(value) && punctuation_index(value) < 0 && value != 0x2026 &&
-                --context == 0) return start;
+            return end;
         }
-        return 0;
+        while (start != 0 && (static_cast<unsigned char>(input[start]) & 0xc0) == 0x80) --start;
+        const auto value = bmp_at(input, start);
+        end = start;
+        if (!punctuation_space(value) && punctuation_index(value) < 0 && value != 0x2026 &&
+            --context == 0) return start;
     }
-    const auto end = input.find_last_not_of(" \t");
-    if (end == input.npos) return 0;
-    auto seam = end;
-    while (seam != 0 && (static_cast<unsigned char>(input[seam]) & 0xc0) == 0x80) --seam;
-    return seam;
+    return 0;
 }
 
 bool repair_append(
