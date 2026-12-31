@@ -24,7 +24,10 @@
 #include <thread>
 #include <vector>
 
-namespace sfh { extern thread_local ULONGLONG motion_test_time; }
+namespace sfh {
+extern thread_local ULONGLONG motion_test_time;
+extern thread_local unsigned test_window_dpi;
+}
 
 namespace {
 
@@ -85,6 +88,10 @@ struct H5Fake {
     int alignment{};
     RenderTransform rendered{};
     H5Point tile_size{};
+    float screen_scale{}, parent_scale{1.f}, root_scale{1.f};
+    TileBounds screen_bounds{}, application_frame{};
+    H5Point pointer{}, wheel{};
+    std::function<void()> layout;
     int label_deallocations{};
     float rendered_opacity{};
     std::function<void()> check_blend;
@@ -100,7 +107,9 @@ H5Fake* h5_fake{};
 enum : uintptr_t {
     h5_split = 32, h5_finish, h5_dealloc, h5_count, h5_at, h5_replace, h5_alignment,
     h8_render, font_data_dealloc, p2_label_render, p2_invalidate_layout, r2_init_run,
-    label_dealloc, view_draw, image_draw, flight_bounds, get_url, set_url, get_image, set_image, h5_method_limit,
+    label_dealloc, view_draw, image_draw, flight_bounds, get_url, set_url, get_image, set_image,
+    main_screen, screen_scale, set_screen, window_update, touch_location, mouse_hover, map_wheel,
+    layout_text, view_transform, parent_view, h5_method_limit,
 };
 
 constexpr uintptr_t h5_label_class = 119, h5_array_class = 120, h5_style_class = 121;
@@ -835,6 +844,12 @@ int h5_style_alignment(sfh::ObjcId self, sfh::Selector) {
 sfh::RuntimeApi h5_object_api() {
     auto api = object_api();
     api.objc_getClass = [](const char* name) {
+        if (hook_methods[set_screen]) {
+            if (std::strcmp(name, "UIScreen") == 0) return pointer_at<sfh::ObjcClass>(124);
+            if (std::strcmp(name, "AP_Window") == 0) return pointer_at<sfh::ObjcClass>(125);
+            if (std::strcmp(name, "Real_UITouch") == 0) return pointer_at<sfh::ObjcClass>(126);
+            if (std::strcmp(name, "MapView") == 0) return pointer_at<sfh::ObjcClass>(127);
+        }
         if (hook_methods[view_draw] && std::strcmp(name, "AP_View") == 0) return pointer_at<sfh::ObjcClass>(122);
         if (hook_methods[image_draw] && std::strcmp(name, "AP_Image") == 0) return pointer_at<sfh::ObjcClass>(123);
         if (std::strcmp(name, "AP_Label") == 0) return pointer_at<sfh::ObjcClass>(h5_label_class);
@@ -842,6 +857,16 @@ sfh::RuntimeApi h5_object_api() {
         return object_class(name);
     };
     api.sel_registerName = [](const char* name) {
+        if (std::strcmp(name, "mainScreen") == 0) return pointer_at<sfh::Selector>(main_screen);
+        if (std::strcmp(name, "scale") == 0) return pointer_at<sfh::Selector>(screen_scale);
+        if (std::strcmp(name, "setBounds:applicationFrame:scale:") == 0) return pointer_at<sfh::Selector>(set_screen);
+        if (std::strcmp(name, "update") == 0) return pointer_at<sfh::Selector>(window_update);
+        if (std::strcmp(name, "setLocation:") == 0) return pointer_at<sfh::Selector>(touch_location);
+        if (std::strcmp(name, "mouseMoved:withEvent:") == 0) return pointer_at<sfh::Selector>(mouse_hover);
+        if (std::strcmp(name, "handleMouseWheelX:Y:mousePos:") == 0) return pointer_at<sfh::Selector>(map_wheel);
+        if (std::strcmp(name, "scaledTextLayoutWithWidth:") == 0) return pointer_at<sfh::Selector>(layout_text);
+        if (std::strcmp(name, "transform") == 0) return pointer_at<sfh::Selector>(view_transform);
+        if (std::strcmp(name, "superview") == 0) return pointer_at<sfh::Selector>(parent_view);
         if (std::strcmp(name, "url") == 0) return pointer_at<sfh::Selector>(get_url);
         if (std::strcmp(name, "setUrl:") == 0) return pointer_at<sfh::Selector>(set_url);
         if (std::strcmp(name, "image") == 0) return pointer_at<sfh::Selector>(get_image);
@@ -899,6 +924,15 @@ sfh::RuntimeApi h5_object_api() {
     api.method_getTypeEncoding = [](sfh::ObjcMethod method) -> const char* {
         switch (reinterpret_cast<uintptr_t>(method)) {
         case r2_init_run: return "@20@0:4@8i12i16";
+        case main_screen: case parent_view: return "@8@0:4";
+        case screen_scale: return "f8@0:4";
+        case set_screen: return "v44@0:4{CGRect={CGPoint=ff}{CGSize=ff}}8{CGRect={CGPoint=ff}{CGSize=ff}}24f40";
+        case window_update: return "i8@0:4";
+        case touch_location: return "v16@0:4{CGPoint=ff}8";
+        case mouse_hover: return "v20@0:4{CGPoint=ff}8@16";
+        case map_wheel: return "i24@0:4f8f12{CGPoint=ff}16";
+        case layout_text: return "v12@0:4f8";
+        case view_transform: return "{CGAffineTransform=ffffff}8@0:4";
         case get_url: case get_image: return "@8@0:4";
         case set_url: case set_image: return "v12@0:4@8";
         case label_dealloc: return "v8@0:4";
@@ -963,6 +997,17 @@ sfh::RuntimeApi h5_object_api() {
     api.objc_msg_lookup = [](sfh::ObjcId object, sfh::Selector selector) {
         switch (reinterpret_cast<uintptr_t>(selector)) {
         case r2_init_run: return hook_methods[r2_init_run];
+        case main_screen: return as_imp(+[](sfh::ObjcId, sfh::Selector) { return h5_id(h5_fake); });
+        case screen_scale: return as_imp(+[](sfh::ObjcId, sfh::Selector) { return h5_fake->screen_scale; });
+        case parent_view: return as_imp(+[](sfh::ObjcId view, sfh::Selector) -> sfh::ObjcId {
+            if (view == h5_id(&h5_fake->label)) return h5_id(&h5_fake->parent_scale);
+            if (view == h5_id(&h5_fake->parent_scale)) return h5_id(&h5_fake->root_scale);
+            return nullptr;
+        });
+        case view_transform: return as_imp(+[](sfh::ObjcId view, sfh::Selector) {
+            const auto scale = view == h5_id(&h5_fake->label) ? 1.f : *reinterpret_cast<float*>(view);
+            return RenderTransform{scale, 0, 0, scale, 25, 75};
+        });
         case flight_bounds: return as_imp(+[](sfh::ObjcId view, sfh::Selector) -> TileBounds {
             return {{}, reinterpret_cast<TileView*>(view)->extent};
         });
@@ -2799,7 +2844,7 @@ void check_r2_line_callbacks(H5Fake& fake, const sfh::ObjcObjects& objects, sfh:
 SFH_TEST(font_hook_h8_routes_and_emphasis) {
     char mode[16]{};
     if (!GetEnvironmentVariableA("SFH_H8_RUNTIME_CHILD", mode, sizeof(mode))) {
-        for (const auto style : {L"italic", L"bold_italic", L"bold"})
+        for (const auto style : {L"italic", L"bold_italic", L"bold", L"retina", L"dpi_off"})
             SFH_REQUIRE(run_hook_child_process(L"SFH_H8_RUNTIME_CHILD", L"font_hook_h8_routes_and_emphasis", style, 0) == 0);
         return;
     }
@@ -2812,6 +2857,26 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
     fake.has_positions = std::string_view(mode) == "italic";
     auto& now = sfh::motion_test_time;
     now = 1000;
+    const bool dpi_off = std::string_view(mode) == "dpi_off";
+    const bool with_screen = dpi_off || std::string_view(mode) == "retina";
+    if (with_screen) {
+        hook_methods[set_screen] = as_imp(+[](sfh::ObjcId, sfh::Selector, TileBounds screen, TileBounds frame, float scale) {
+            h5_fake->screen_scale = scale;
+            h5_fake->screen_bounds = screen;
+            h5_fake->application_frame = frame;
+        });
+        hook_methods[window_update] = as_imp(+[](sfh::ObjcId, sfh::Selector) { return 7; });
+        hook_methods[touch_location] = as_imp(+[](sfh::ObjcId, sfh::Selector, H5Point point) { h5_fake->pointer = point; });
+        hook_methods[mouse_hover] = as_imp(+[](sfh::ObjcId, sfh::Selector, H5Point point, sfh::ObjcId) {
+            h5_fake->pointer = point;
+        });
+        hook_methods[map_wheel] = as_imp(+[](sfh::ObjcId, sfh::Selector, float x, float y, H5Point point) {
+            h5_fake->pointer = point;
+            h5_fake->wheel = {x, y};
+            return 3;
+        });
+        hook_methods[layout_text] = as_imp(+[](sfh::ObjcId, sfh::Selector, float) { h5_fake->layout(); });
+    }
     hook_methods[label_dealloc] = as_imp(+[](sfh::ObjcId, sfh::Selector) { ++h5_fake->label_deallocations; });
     using ImageDraw = void (*)(sfh::ObjcId, sfh::Selector, H5Point, RenderTransform, float);
     hook_methods[image_draw] = as_imp(+[](sfh::ObjcId, sfh::Selector, H5Point size, RenderTransform bounds, float) {
@@ -2848,7 +2913,9 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
         return self;
     });
     dynamic_texture_class = true;
-    const auto config = sfh::load_config(make_hook_config_root(strict ? "1.25\ntypography_mode=strict" : "1.25", mode));
+    std::string settings = strict ? "1.25\ntypography_mode=strict" : "1.25";
+    if (dpi_off) settings += "\nhigh_dpi=off";
+    const auto config = sfh::load_config(make_hook_config_root(settings, with_screen ? "bold" : mode));
     SFH_REQUIRE(config.config);
     SFH_REQUIRE((config.config->typography_mode() == sfh::TypographyMode::strict_mode) == strict);
     auto api = h5_object_api();
@@ -2860,7 +2927,7 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
     sfh::DynamicFontAtlasOptions options;
     options.primary.file = sfh::test::fixtures().parent_path().parent_path() / L"config/font-shared/ChillDuanHeiSongPro_Regular.otf";
     options.calibration = sfh::DynamicFontCalibration{50.f, 0.f};
-    options.italic = std::string_view(mode) != "bold";
+    options.italic = !with_screen && std::string_view(mode) != "bold";
     options.bold = std::string_view(mode) != "italic";
     if (fake.has_positions) options.subpixel = sfh::FontSubpixel::rgb;
     const std::vector<uint8_t> coverage(1024 * 1024, 100);
@@ -2985,11 +3052,33 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
     const RenderTransform transform{2, 1, 3, 4, 6, 7};
     const auto background = std::bit_cast<LabelRender>(hook_methods[view_draw]);
     background(h5_id(&tile), label_selector, transform, 1.f);
-    SFH_REQUIRE(fake.tile_size.x == 257 && fake.tile_size.y == 257);
-    SFH_REQUIRE(fake.rendered.tx == 3.5f && fake.rendered.ty == 4.5f);
+    SFH_REQUIRE(fake.tile_size.x == 256 && fake.tile_size.y == 256);
+    SFH_REQUIRE(fake.rendered.tx == 6 && fake.rendered.ty == 7);
+    tile.extent = {768, 512};
+    for (const float span : {1024.f, 479.375f}) {
+        const float dx = 2.f * span / width;
+        const float dy = -2.f * span / height;
+        const auto tile_at = [&](int col, int row) {
+            const RenderTransform t{dx / 256, 0, 0, dy / 256, -1 + col * dx, 1 + row * dy};
+            background(h5_id(&tile), label_selector, t, .5f);
+            SFH_REQUIRE(fake.tile_size.x == 256 && fake.tile_size.y == 256);
+            return fake.rendered;
+        };
+        for (int col : {0, 1}) {
+            const auto current_tile = tile_at(col, 0);
+            const auto right = tile_at(col + 1, 0);
+            const auto below = tile_at(col, 1);
+            const float end_x = current_tile.tx + 256 * current_tile.a;
+            const float end_y = current_tile.ty + 256 * current_tile.d;
+            SFH_REQUIRE(std::abs(end_x - right.tx) * width < .001f);
+            SFH_REQUIRE(std::abs(end_y - below.ty) * height < .001f);
+            SFH_REQUIRE(std::abs((end_x + 1) * width * .5f - std::round((col + 1) * span)) < .001f);
+            SFH_REQUIRE(std::abs((1 - end_y) * height * .5f - std::round(span)) < .001f);
+        }
+    }
     std::bit_cast<ImageDraw>(hook_methods[image_draw])(tile.background, nullptr, {64, 64}, transform, 1.f);
     SFH_REQUIRE(fake.tile_size.x == 64 && fake.rendered.tx == 6);
-    tile.extent.x = 256;
+    tile.extent = {256, 256};
     background(h5_id(&tile), label_selector, transform, 1.f);
     SFH_REQUIRE(fake.tile_size.x == 256 && fake.rendered.ty == 7);
     const auto draw = [&](float scale, float rotation = 0.f) {
@@ -3021,6 +3110,125 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
         require_aligned(run, bounds_at(scale));
     };
 
+    const auto cleanup = [&] {
+        gate.disable();
+        SFH_REQUIRE(gate.wait_idle(1000) && hooks.release_cached_proxies_after_idle());
+        for (const auto count : fake.page_references) SFH_REQUIRE(count == 0);
+        SFH_REQUIRE(transaction.rollback());
+        hooks.retire_after_rollback();
+        delete_framebuffers(1, &offscreen);
+        if (sdl) {
+            gl_entry<void (*)(void*)>(sdl, "SDL_GL_DeleteContext")(sdl_context);
+            gl_entry<void (*)(void*)>(sdl, "SDL_DestroyWindow")(sdl_window);
+            gl_entry<void (*)()>(sdl, "SDL_Quit")();
+            FreeLibrary(sdl);
+        } else {
+            SFH_REQUIRE(current(nullptr, nullptr) && destroy(context));
+            SFH_REQUIRE(ReleaseDC(window, dc) && DestroyWindow(window));
+        }
+        FreeLibrary(gl);
+        h5_fake = nullptr;
+    };
+    if (with_screen) {
+        using SetScreen = void (*)(sfh::ObjcId, sfh::Selector, TileBounds, TileBounds, float);
+        using Update = int (*)(sfh::ObjcId, sfh::Selector);
+        using Touch = void (*)(sfh::ObjcId, sfh::Selector, H5Point);
+        using Hover = void (*)(sfh::ObjcId, sfh::Selector, H5Point, sfh::ObjcId);
+        using Wheel = int (*)(sfh::ObjcId, sfh::Selector, float, float, H5Point);
+        using Layout = void (*)(sfh::ObjcId, sfh::Selector, float);
+        const auto label = h5_id(&fake.label);
+        const auto layout = std::bit_cast<Layout>(hook_methods[layout_text]);
+        if (sdl && !dpi_off) {
+            std::bit_cast<SetScreen>(hook_methods[set_screen])(label, nullptr,
+                {{}, {2000, 1078}}, {{}, {2000, 1078}}, 1.f);
+            SFH_REQUIRE(fake.screen_scale >= 1.f && int(fake.screen_bounds.size.y * fake.screen_scale) == 1078);
+            std::printf("SDL window scale %.3f, logical %.2f x %.2f\n", fake.screen_scale,
+                        fake.screen_bounds.size.x, fake.screen_bounds.size.y);
+        }
+        for (const auto dpi : {96u, 120u, 144u, 168u, 192u}) {
+            sfh::test_window_dpi = dpi;
+            for (const float native : {1.f, 2.f}) {
+                const auto target = dpi_off ? native : (std::max)(native, dpi / 96.f);
+                const auto ratio = native / target;
+                std::bit_cast<SetScreen>(hook_methods[set_screen])(label, nullptr,
+                    {{}, {2560, 1440}}, {{0, 24}, {2560, 1416}}, native);
+                SFH_REQUIRE(fake.screen_scale == target);
+                SFH_REQUIRE(int(fake.screen_bounds.size.x * target) == int(2560 * native));
+                SFH_REQUIRE(int(fake.screen_bounds.size.y * target) == int(1440 * native));
+                SFH_REQUIRE(fake.application_frame.origin.y == 24 * ratio);
+                SFH_REQUIRE(int(fake.application_frame.size.y * target) == int(1416 * native));
+                SFH_REQUIRE(std::bit_cast<Update>(hook_methods[window_update])(label, nullptr) == 7);
+                std::bit_cast<Touch>(hook_methods[touch_location])(label, nullptr, {240, 360});
+                SFH_REQUIRE(fake.pointer.x == 240 * ratio && fake.pointer.y == 360 * ratio);
+                std::bit_cast<Hover>(hook_methods[mouse_hover])(label, nullptr, {360, 240}, label);
+                SFH_REQUIRE(fake.pointer.x == 360 * ratio && fake.pointer.y == 240 * ratio);
+                SFH_REQUIRE(std::bit_cast<Wheel>(hook_methods[map_wheel])(label, nullptr, -2, 3, {96, 480}) == 3);
+                SFH_REQUIRE(fake.pointer.x == 96 * ratio && fake.pointer.y == 480 * ratio);
+                SFH_REQUIRE(fake.wheel.x == -2 && fake.wheel.y == 3);
+                if (native != 1.f) continue;
+                for (const float panel : {1.f, .4265f, .603f}) {
+                    fake.parent_scale = panel * 2.f;
+                    fake.root_scale = .5f;
+                    const float points = panel == 1.f ? 23.f : 35.f;
+                    set_points(points);
+                    sfh::ObjcId run{};
+                    fake.layout = [&] { run = make_run(font, 3); };
+                    layout(label, nullptr, 500.f);
+                    check_pixel_em(points * target * panel);
+                    const auto page = run_proxy;
+                    const auto advance_before = observed_glyphs.front().x_advance;
+                    const auto kern_before = fake.kerning;
+                    fake.draw_label = [&](RenderTransform bounds) { render_run(run, bounds); };
+                    for (const float zoom : {.25f, .65f, .95f}) {
+                        now += 16;
+                        draw(target * panel * zoom);
+                        SFH_REQUIRE(fake.relayouts == 0);
+                    }
+                    auto bounds = bounds_at(target * panel);
+                    for (int frame = 0; frame < 16; ++frame) {
+                        now += 16;
+                        bounds.ty += 5.5f / height;
+                        label_render(label, label_selector, bounds, .75f);
+                    }
+                    for (int elapsed : {50, 70, 380}) {
+                        now += elapsed;
+                        label_render(label, label_selector, bounds, .75f);
+                        SFH_REQUIRE(fake.relayouts == 0);
+                    }
+                    SFH_REQUIRE(objects.release(run));
+                    layout(label, nullptr, 500.f);
+                    SFH_REQUIRE(run_proxy == page && observed_glyphs.front().x_advance == advance_before);
+                    SFH_REQUIRE(fake.kerning == kern_before && size_argument == points);
+                    SFH_REQUIRE(objects.release(run));
+                    const auto outside = make_run(font, 2);
+                    check_pixel_em(points * target);
+                    SFH_REQUIRE(objects.release(outside));
+                }
+            }
+        }
+        fake.root_scale = fake.parent_scale = 1.f;
+        set_points(35.f);
+        sfh::ObjcId popup{};
+        fake.layout = [&] { popup = make_run(font, 3); };
+        layout(label, nullptr, 500.f);
+        check_pixel_em(70.f);
+        fake.parent_scale = .4265f;
+        fake.draw_label = [&](RenderTransform bounds) {
+            SFH_REQUIRE(fake.relayouts == 1);
+            SFH_REQUIRE(objects.release(popup));
+            layout(label, nullptr, 500.f);
+            check_pixel_em(70.f * .4265f);
+            render_run(popup, bounds);
+        };
+        draw(.25f);
+        fake.draw_label = [&](RenderTransform bounds) { render_run(popup, bounds); };
+        draw(2.f * .4265f);
+        now += 500;
+        draw(2.f * .4265f);
+        SFH_REQUIRE(fake.relayouts == 1 && objects.release(popup));
+        cleanup();
+        return;
+    }
     bind_offscreen();
     const auto ordinary = make_run(font, 2);
     if (sdl) check_pixel_em(20.f);
@@ -3038,7 +3246,8 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
 
     set_points(16.f);
     const auto cold = make_run(font, 2);
-    check_pixel_em(16.f * height / 768.f);
+    if (sdl) check_pixel_em(16.f);
+    else check_distance_field();
     SFH_REQUIRE(objects.release(cold));
     fake.draw_label = [&](RenderTransform bounds) { render_run(ordinary, bounds); };
     draw(1.404f);
@@ -3350,7 +3559,7 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
         SFH_REQUIRE(objects.release(run));
     };
     check_sampled_em(.49f, 20.f);
-    check_sampled_em(.5f, 20.f);
+    check_sampled_em(.5f, 10.f);
     check_sampled_em(5.99f, 119.8f);
     check_sampled_em(6.1f, 119.8f);
     SFH_REQUIRE(objects.release(large));
@@ -3392,7 +3601,14 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
         SFH_REQUIRE(fake.rendered.tx == translated.tx);
         ++now;
         frame(translated);
+        SFH_REQUIRE(fake.rendered.tx == translated.tx);
+        now += 35;
+        frame(translated);
+        const float halfway = fake.rendered.tx;
+        now += 35;
+        frame(translated);
         require_aligned(run, translated);
+        SFH_REQUIRE(std::abs(2 * halfway - fake.rendered.tx - translated.tx) < .000001f);
         translated.ty += .15f * 2.f / height;
         frame(translated);
         SFH_REQUIRE(fake.rendered.tx != translated.tx && fake.rendered.ty == translated.ty);
@@ -3460,23 +3676,7 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
         });
     }
 
-    gate.disable();
-    SFH_REQUIRE(gate.wait_idle(1000) && hooks.release_cached_proxies_after_idle());
-    for (const auto count : fake.page_references) SFH_REQUIRE(count == 0);
-    SFH_REQUIRE(transaction.rollback());
-    hooks.retire_after_rollback();
-    delete_framebuffers(1, &offscreen);
-    if (sdl) {
-        gl_entry<void (*)(void*)>(sdl, "SDL_GL_DeleteContext")(sdl_context);
-        gl_entry<void (*)(void*)>(sdl, "SDL_DestroyWindow")(sdl_window);
-        gl_entry<void (*)()>(sdl, "SDL_Quit")();
-        FreeLibrary(sdl);
-    } else {
-        SFH_REQUIRE(current(nullptr, nullptr) && destroy(context));
-        SFH_REQUIRE(ReleaseDC(window, dc) && DestroyWindow(window));
-    }
-    FreeLibrary(gl);
-    h5_fake = nullptr;
+    cleanup();
 }
 
 SFH_TEST(font_hook_nine_profiles_startup_child) {

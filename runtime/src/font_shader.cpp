@@ -37,10 +37,9 @@ varying SFH_HIGHP vec2 _texCoord;
 vec3 mactypeAlpha(vec3 c, vec3 fgColor) {
     float luma = dot(fgColor, vec3(0.299, 0.587, 0.114));
     float darkText = 1.0 - smoothstep(0.30, 0.70, luma);
-    // Unit endpoints and slope 1.08 at mid-coverage. Limit ink gain on interpolated edges.
+    // Keep a mild contrast curve and cap added dark-text coverage at 0.02.
     vec3 s = c + 0.16 * c * (1.0 - c) * (2.0 * c - 1.0);
-    vec3 ink = 1.0 - pow(max(1.0 - s, vec3(0.0)), vec3(1.45));
-    return mix(s, ink, 0.65 * darkText);
+    return s + (0.08 * darkText) * s * (1.0 - s);
 }
 float mtsdfCoverage(vec2 uv, float screenRange, float trueDistanceWeight,
                     float opticalWeight) {
@@ -70,7 +69,32 @@ void main() {
         alpha = TEXTURE_2D_BIAS(tex, _texCoord, -0.25).r;
         mask = vec3(alpha);
     } else if (_texCoord.x < pixelPlaneEnd) {
-        vec4 texel = texture2D(tex, fract(_texCoord));
+        vec4 texel;
+        // A reduced page can cover several atlas texels per fragment. Integrate
+        // the footprint before applying the ink curve, including during motion.
+        if (footprint > 1.03 && min(pxSize.x, pxSize.y) > 0.0) {
+            vec2 uv = fract(_texCoord);
+            if (footprint > 2.5) {
+                vec2 stepX = dx * min(0.25, 1.0 / footprint);
+                vec2 stepY = dy * min(0.25, 1.0 / footprint);
+                texel = vec4(0.0);
+                for (int j = 0; j < 4; ++j) {
+                    for (int i = 0; i < 4; ++i) {
+                        vec2 offset = (float(i) - 1.5) * stepX + (float(j) - 1.5) * stepY;
+                        texel += texture2D(tex, uv + offset);
+                    }
+                }
+                texel *= 0.0625;
+            } else {
+                float radius = 0.25 * smoothstep(1.03, 1.65, footprint);
+                vec2 a = (dx + dy) * radius;
+                vec2 b = (dx - dy) * radius;
+                texel = 0.25 * (texture2D(tex, uv + a) + texture2D(tex, uv - a) +
+                                texture2D(tex, uv + b) + texture2D(tex, uv - b));
+            }
+        } else {
+            texel = texture2D(tex, fract(_texCoord));
+        }
         vec3 coverage = lcd ? texel.rgb : vec3(grayRGBA ? texel.a : texel.r);
         mask = mactypeAlpha(coverage, color.rgb);
     } else if (_texCoord.x >= 4.0) {

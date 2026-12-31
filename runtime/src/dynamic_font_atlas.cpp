@@ -91,10 +91,11 @@ struct RasterSlot {
         if (!initialized) {
             initialized = true;
             if (FT_Init_FreeType(&library)) return nullptr;
-            constexpr FT_Int darkening[]{500, 400, 1000, 255, 1667, 255, 2333, 0};
+            // Keep light hinting and add horizontal-stroke support to the hinted outline below.
+            constexpr FT_Bool no_darkening = true;
             // Each color phase contributes 85 or 86 / 256 to a gray edge.
             FT_Byte weights[]{0x08, 0x4d, 0x56, 0x4d, 0x08};
-            if (FT_Property_Set(library, "autofitter", "darkening-parameters", darkening) ||
+            if (FT_Property_Set(library, "autofitter", "no-stem-darkening", &no_darkening) ||
                 FT_Library_SetLcdFilter(library, FT_LCD_FILTER_DEFAULT) ||
                 FT_Library_SetLcdFilterWeights(library, weights)) {
                 FT_Done_FreeType(library);
@@ -910,12 +911,16 @@ bool DynamicFontAtlas::State::raster_freetype(Tile& result, const Face& face, fl
     if (!face.fragment || !face.fragment->data) return false;
     const auto font = slot.get(result.face, *face.fragment);
     if (!font || FT_Set_Char_Size(font, 0, std::lround(em * 64.f), 72, 72)) return false;
-    const FT_Bool no_darkening = em >= 32.f;
-    if (FT_Property_Set(slot.library, "autofitter", "no-stem-darkening", &no_darkening) ||
-        FT_Load_Glyph(font, result.index, FT_LOAD_NO_BITMAP | FT_LOAD_TARGET_LIGHT) ||
+    if (FT_Load_Glyph(font, result.index, FT_LOAD_NO_BITMAP | FT_LOAD_TARGET_LIGHT) ||
         font->glyph->format != FT_GLYPH_FORMAT_OUTLINE) return false;
     auto& outline = font->glyph->outline;
     if (!outline.n_points) return true;
+    // Add at most 10/64 px in Y, centered on the hinted stroke. Taper from 16
+    // to 40 ppem before rounding to FreeType units. Keep the original X coordinates.
+    const float t = std::clamp((em - 16.f) / 24.f, 0.f, 1.f);
+    const FT_Pos half_strength = std::lround(5.f * (1.f - t * t * (3.f - 2.f * t)));
+    if (half_strength && !FT_Outline_EmboldenXY(&outline, 0, 2 * half_strength))
+        FT_Outline_Translate(&outline, 0, -half_strength);
     if (face.faux_bold) embolden_outline(outline, em, face.bold_ratio, faux_bold_offset(face, em));
     if (face.faux_italic) {
         // FreeType uses an upward Y axis, the game uses a downward Y axis.

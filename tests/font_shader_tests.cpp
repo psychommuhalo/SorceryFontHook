@@ -480,7 +480,7 @@ std::array<float, 16> affine_quad(float u, float v, float ux, float uy, float vx
 
 float expected_alpha(float coverage, bool dark) {
     const float s = coverage + .16f * coverage * (1 - coverage) * (2 * coverage - 1);
-    return dark ? .35f * s + .65f * (1.f - std::pow(1.f - s, 1.45f)) : s;
+    return dark ? s + .08f * s * (1.f - s) : s;
 }
 
 void check_constant(ShaderRenderer& renderer, const Pixels& sample, float u, float v,
@@ -561,8 +561,7 @@ void check_motion_ink(ShaderRenderer& renderer) {
             if (x != 15 && x != 16) SFH_REQUIRE(ink == 0);
             mass += ink;
         }
-        // R2 dark ink jumped by 1/3 under this translation (two samples at 2/3).
-        SFH_REQUIRE(std::abs(mass - 255) <= (dark ? 48 : 3));
+        SFH_REQUIRE(std::abs(mass - 255) <= (dark ? 12 : 3));
     }
 }
 
@@ -718,6 +717,95 @@ std::array<float, 16> pixel_glyph_quad(const sfh::Glyph& glyph, float uv_scale,
 void append_quad(std::vector<float>& vertices, const std::array<float, 16>& quad) {
     for (const int j : {0, 4, 8, 8, 4, 12})
         vertices.insert(vertices.end(), quad.begin() + j, quad.begin() + j + 4);
+}
+
+void check_reduced_text(ShaderRenderer& renderer, const sfh::MasterFont& western,
+                        const Pixels& coverage, sfh::DynamicFontAtlasOptions options) {
+    constexpr std::array<uint32_t, 6> text{U'你', U'停', U'了', U'藏', U'岩', U'石'};
+    for (const float ratio : {.4265f / 1.875f, .603f / 1.404f, .7f, .9f}) {
+        const float em = ratio < .3f ? 64.f : ratio < .5f ? 36.f : 29.f;
+        options.bold = ratio < .5f;
+        const auto atlas = sfh::DynamicFontAtlas::create(options, {western, coverage},
+            em / western.header().units_per_em);
+        std::array<sfh::DynamicAtlasGlyph, text.size()> glyphs{};
+        SFH_REQUIRE(atlas && atlas->resolve_run(text, glyphs) == 0);
+        const auto texture = atlas->upload_page(0);
+        SFH_REQUIRE(texture);
+        const float uv = atlas->header().uv_scale;
+        unsigned low = UINT_MAX, high = 0;
+        for (int frame = 0; frame <= 16; ++frame) {
+            std::vector<float> vertices;
+            float x = 12.f;
+            const float y = 38.f - frame / 16.f;
+            for (const auto& entry : glyphs) {
+                append_quad(vertices, pixel_glyph_quad(entry.glyph, uv, x / ratio, y / ratio,
+                    192.f / ratio, 48.f / ratio));
+                x += entry.glyph.x_advance * uv * ratio;
+            }
+            const auto pixels = renderer.draw_text(texture, 192, 48, vertices, 0x262422, 0xf4f2ea);
+            unsigned ink = 0;
+            for (size_t p = 0; p < pixels.size(); p += 4) ink += 244 - pixels[p];
+            low = std::min(low, ink);
+            high = std::max(high, ink);
+        }
+        std::printf("Reduced text scale=%.2f ink variation=%.2f%%\n", ratio, 100. * (high - low) / high);
+        SFH_REQUIRE(low > 0 && high < 1.025 * low);
+    }
+}
+
+void check_pixel_text_ink(ShaderRenderer& renderer, const sfh::MasterFont& western,
+                          const Pixels& coverage, const sfh::DynamicFontAtlasOptions& options) {
+    constexpr std::array<uint32_t, 4> text{U'一', U'丨', U'永', U'藏'};
+    for (const float em : {15.f, 20.f, 24.f, 31.f, 32.f, 33.f, 36.f, 40.f, 48.f}) {
+        const auto atlas = sfh::DynamicFontAtlas::create(options, {western, coverage},
+            em / western.header().units_per_em);
+        std::array<sfh::DynamicAtlasGlyph, text.size()> glyphs{};
+        SFH_REQUIRE(atlas && atlas->subpixel() == sfh::FontSubpixel::off);
+        const auto page = atlas->resolve_run(text, glyphs);
+        SFH_REQUIRE(page);
+        const auto mask = atlas->copy_page_coverage(*page);
+        const auto texture = atlas->upload_page(*page);
+        SFH_REQUIRE(texture && mask && mask->size() == size_t(atlas_side) * atlas_side);
+        const float uv = atlas->header().uv_scale;
+        renderer.bind_atlas(texture);
+        renderer.set_color(0x262422);
+        for (size_t i = 0; i < text.size(); ++i) {
+            const auto& glyph = glyphs[i].glyph;
+            const int x = glyph.texture_x % atlas_side;
+            const int y = glyph.texture_y;
+            const int width = static_cast<int>(std::ceil((glyph.box_right - glyph.offset_x) * uv));
+            const int height = static_cast<int>(std::ceil((glyph.box_bottom - glyph.offset_y) * uv));
+            SFH_REQUIRE(glyph.codepoint == text[i] && glyph.texture_x / atlas_side == 1 &&
+                        width > 0 && height > 0 && x + width <= atlas_side && y + height <= atlas_side);
+            unsigned atlas_ink{};
+            for (int row = y; row < y + height; ++row)
+                for (int column = x; column < x + width; ++column)
+                    atlas_ink += (*mask)[size_t(row) * atlas_side + column];
+            SFH_REQUIRE(atlas_ink > 0);
+            const auto pixels = renderer.draw(pixel_glyph_quad(glyph, uv));
+            unsigned shader_ink{};
+            for (size_t j = 3; j < pixels.size(); j += 4) shader_ink += pixels[j];
+            const double ratio = double(shader_ink) / atlas_ink;
+            std::printf("Shader %.0fpx U+%04X output/atlas ink=%.4f\n", em, text[i], ratio);
+            SFH_REQUIRE(ratio >= .95 && ratio <= 1.08);
+            if (i <= 1) {
+                const int left = static_cast<int>(baseline_x + std::round(glyph.offset_x * uv));
+                const int top = static_cast<int>(baseline_y + std::round(glyph.offset_y * uv));
+                SFH_REQUIRE(left >= 0 && top >= 0 && left + width <= render_side && top + height <= render_side);
+                const bool horizontal = i == 0;
+                int gain{};
+                for (int p = 0; p < (horizontal ? height : width); ++p) {
+                    const int dx = horizontal ? width / 2 : p;
+                    const int dy = horizontal ? p : height / 2;
+                    gain += pixels[(size_t(top + dy) * render_side + left + dx) * 4 + 3] -
+                            (*mask)[size_t(y + dy) * atlas_side + x + dx];
+                }
+                std::printf("Shader %.0fpx %s stroke thickness gain=%+.4fpx\n",
+                            em, horizontal ? "horizontal" : "vertical", gain / 255.);
+                SFH_REQUIRE(std::abs(gain) <= 20);
+            }
+        }
+    }
 }
 
 void check_lcd_blending(ShaderRenderer& renderer, const sfh::MasterFont& western,
@@ -1112,6 +1200,8 @@ void check_pixel_atlas(const OffscreenContext& context, ShaderRenderer& renderer
         }
     }
     check_lcd_blending(renderer, *western.font, western_coverage, options);
+    check_pixel_text_ink(renderer, *western.font, western_coverage, options);
+    check_reduced_text(renderer, *western.font, western_coverage, options);
     auto samples = environment(L"SFH_S2_COMPARISON_DIR");
     const bool s2 = !samples.empty();
     if (samples.empty()) samples = environment(L"SFH_R2_COMPARISON_DIR");

@@ -25,6 +25,7 @@ namespace detail { bool running_under_wine() noexcept; }
 
 #ifdef SFH_STATIC
 thread_local ULONGLONG motion_test_time{};
+thread_local unsigned test_window_dpi{};
 #endif
 
 namespace {
@@ -56,6 +57,10 @@ constexpr char render_encoding[] =
 constexpr char label_render_encoding[] = "v36@0:4{CGAffineTransform=ffffff}8f32";
 constexpr char image_render_encoding[] = "v44@0:4{CGSize=ff}8{CGAffineTransform=ffffff}16f40";
 constexpr char subrun_encoding[] = "@20@0:4@8i12i16";
+constexpr char screen_encoding[] = "v44@0:4{CGRect={CGPoint=ff}{CGSize=ff}}8{CGRect={CGPoint=ff}{CGSize=ff}}24f40";
+constexpr char touch_encoding[] = "v16@0:4{CGPoint=ff}8";
+constexpr char hover_encoding[] = "v20@0:4{CGPoint=ff}8@16";
+constexpr char wheel_encoding[] = "i24@0:4f8f12{CGPoint=ff}16";
 
 bool rotated(Transform bounds) noexcept {
     return std::abs(bounds.b) >= 1e-4f || std::abs(bounds.c) >= 1e-4f;
@@ -70,11 +75,13 @@ bool pixel_em(float em) noexcept { return em >= .5f && em <= DynamicFontAtlas::m
 
 struct LabelRenderScope {
     float scale{};
-    bool snap_x{}, snap_y{}, scale_stable{}, allow_relayout{};
+    float snap_x{}, snap_y{};
+    bool allow_relayout{};
     bool had_relayout{}, mismatch{};
 };
 
 thread_local LabelRenderScope* active_label{};
+thread_local std::optional<float> layout_scale;
 
 struct RunSlice {
     std::shared_ptr<const RunMeta> meta;
@@ -95,6 +102,13 @@ struct LineHooks {
     ObjcMethod split{}, subrun_init{}, finish{}, render{}, label_render{};
     OriginalImpSlot split_original, subrun_init_original, finish_original, render_original, label_render_original;
     Selector invalidate_layout{};
+    ObjcId screen_class{};
+    Selector main_screen{}, screen_scale{}, transform{}, parent{};
+    ObjcMethod screen_bounds{}, update{}, touch{}, hover{}, wheel{};
+    OriginalImpSlot screen_original, update_original, touch_original, hover_original, wheel_original;
+    std::atomic<float> input_scale{1.f};
+    ObjcMethod label_layout{};
+    OriginalImpSlot layout_original;
     ObjcClass label_class{}, repeating_class{};
     ObjcMethod view_render{}, image_view_render{}, image_render{};
     OriginalImpSlot view_original, image_view_original, image_original;
@@ -109,6 +123,7 @@ struct LineHooks {
     };
     std::array<MotionState, 128> motion{};
     size_t next_motion{};
+    std::unordered_map<ObjcId, float> pending_layouts;
     std::optional<std::ptrdiff_t> font_data, positions, text_color, image_offset;
     struct Property { Selector get{}, set{}; } url, image;
     std::ptrdiff_t data{}, start{}, end{}, origin{}, width{}, cursor{}, line_runs{}, style{}, line_count{};
@@ -332,6 +347,8 @@ using FactoryFn = ObjcId (*)(ObjcId, Selector, ObjcId, float);
 HookStateSlot<FontHookState::State> hook_state;
 LocaleDeallocHook font_data_cleanup, run_cleanup, label_cleanup;
 HookSlot retired_view, retired_image_view, retired_image;
+HookSlot retired_layout;
+HookSlot retired_screen, retired_update, retired_touch, retired_hover, retired_wheel;
 HookSlot retired_init, retired_run, retired_split, retired_subrun_init, retired_finish, retired_render, retired_label_render;
 HookSlot retired_shader, retired_font_factory, retired_marker_style, retired_markup_italic;
 std::mutex hook_install_mutex;
@@ -674,6 +691,7 @@ ObjcId construct_run(const FontHookState::State& state, ObjcId proxy, const RunM
 }
 
 struct Point { float x, y; };
+struct ViewBounds { Point origin, size; };
 
 template<class T>
 T field(ObjcId object, std::ptrdiff_t offset) noexcept {
@@ -759,6 +777,154 @@ ObjcId subrun_init_hook(ObjcId self, Selector command, ObjcId parent_run, int st
     return result;
 }
 
+float window_scale() noexcept {
+#ifdef SFH_STATIC
+    if (test_window_dpi) return test_window_dpi / 96.f;
+#endif
+    // SDL2's Windows SysWMinfo starts with SDL_version, subsystem and HWND.
+    struct WindowInfo {
+        uint8_t version[3]{2, 0, 4};
+        int subsystem{};
+        HWND hwnd{};
+        std::byte reserved[64]{};
+    } info;
+    using Current = void* (*)();
+    using GetInfo = int (*)(void*, WindowInfo*);
+    using GetDpi = UINT (WINAPI*)(HWND);
+    static const auto sdl = GetModuleHandleW(L"SDL2.dll");
+    static const auto current = std::bit_cast<Current>(GetProcAddress(sdl, "SDL_GL_GetCurrentWindow"));
+    static const auto get_info = std::bit_cast<GetInfo>(GetProcAddress(sdl, "SDL_GetWindowWMInfo"));
+    static const auto get_dpi = std::bit_cast<GetDpi>(GetProcAddress(GetModuleHandleW(L"user32.dll"), "GetDpiForWindow"));
+    const auto window = current ? current() : nullptr;
+    if (!window || !get_info || !get_dpi || !get_info(window, &info) || info.subsystem != 1 || !info.hwnd)
+        return 1.f;
+    return get_dpi(info.hwnd) / 96.f;
+}
+
+void screen_bounds_hook(ObjcId self, Selector command, ViewBounds bounds, ViewBounds frame, float scale) noexcept {
+    const auto state = hook_state.acquire();
+    auto call = state ? std::optional{state->gate->enter()} : std::nullopt;
+    using Set = void (*)(ObjcId, Selector, ViewBounds, ViewBounds, float);
+    const auto set = typed_imp<Set>(state ? state->lines.screen_original.wait() : retired_screen.load());
+    if (!set) return;
+    if (call && call->extension_enabled() && scale > 0 && bounds.size.x > 0 && bounds.size.y > 0) {
+        const float target = (std::max)(scale, window_scale());
+        const float ratio = scale / target;
+        // AP_Window truncates logical size * scale to the integer GL viewport.
+        const auto logical = [=](float size) {
+            const float pixels = size * scale;
+            const float points = pixels / target;
+            return points * target < pixels ? std::nextafter(points, FLT_MAX) : points;
+        };
+        for (auto rect : {&bounds, &frame}) {
+            rect->origin.x *= ratio;
+            rect->origin.y *= ratio;
+            rect->size = {logical(rect->size.x), logical(rect->size.y)};
+        }
+        state->lines.input_scale.store(ratio, std::memory_order_relaxed);
+        scale = target;
+    }
+    set(self, command, bounds, frame, scale);
+}
+
+float read_screen_scale(FontHookState::State& state) noexcept {
+    const auto& lines = state.lines;
+    const auto lookup = state.api.objc_msg_lookup;
+    const auto main = typed_imp<TextureFn>(lookup(lines.screen_class, lines.main_screen));
+    const auto screen = main ? main(lines.screen_class, lines.main_screen) : nullptr;
+    if (!screen) return 0.f;
+    const auto get = typed_imp<PointSizeFn>(lookup(screen, lines.screen_scale));
+    const float scale = get ? get(screen, lines.screen_scale) : 0.f;
+    if (!(scale > 0 && std::isfinite(scale))) return 0.f;
+    state.ui_px_per_pt.store(scale, std::memory_order_relaxed);
+    return scale;
+}
+
+float main_scale(FontHookState::State& state) noexcept {
+    float scale = state.ui_px_per_pt.load(std::memory_order_relaxed);
+    if (scale <= 0 && state.lines.screen_class) scale = read_screen_scale(state);
+    return scale > 0 ? scale : DynamicFontAtlas::display_scale();
+}
+
+int window_update_hook(ObjcId self, Selector command) noexcept {
+    const auto state = hook_state.acquire();
+    auto call = state ? std::optional{state->gate->enter()} : std::nullopt;
+    using Update = int (*)(ObjcId, Selector);
+    const auto update = typed_imp<Update>(state ? state->lines.update_original.wait() : retired_update.load());
+    if (call && call->extension_enabled()) read_screen_scale(*state);
+    return update ? update(self, command) : 0;
+}
+
+Point logical_point(const LineHooks& lines, Point point) noexcept {
+    const float ratio = lines.input_scale.load(std::memory_order_relaxed);
+    return {point.x * ratio, point.y * ratio};
+}
+
+void touch_hook(ObjcId self, Selector command, Point point) noexcept {
+    const auto state = hook_state.acquire();
+    auto call = state ? std::optional{state->gate->enter()} : std::nullopt;
+    using Touch = void (*)(ObjcId, Selector, Point);
+    const auto touch = typed_imp<Touch>(state ? state->lines.touch_original.wait() : retired_touch.load());
+    if (call && call->extension_enabled()) point = logical_point(state->lines, point);
+    if (touch) touch(self, command, point);
+}
+
+void hover_hook(ObjcId self, Selector command, Point point, ObjcId event) noexcept {
+    const auto state = hook_state.acquire();
+    auto call = state ? std::optional{state->gate->enter()} : std::nullopt;
+    using Hover = void (*)(ObjcId, Selector, Point, ObjcId);
+    const auto hover = typed_imp<Hover>(state ? state->lines.hover_original.wait() : retired_hover.load());
+    if (call && call->extension_enabled() && (event || point.x != -100.f || point.y != -100.f))
+        point = logical_point(state->lines, point);
+    if (hover) hover(self, command, point, event);
+}
+
+int wheel_hook(ObjcId self, Selector command, float x, float y, Point point) noexcept {
+    const auto state = hook_state.acquire();
+    auto call = state ? std::optional{state->gate->enter()} : std::nullopt;
+    using Wheel = int (*)(ObjcId, Selector, float, float, Point);
+    const auto wheel = typed_imp<Wheel>(state ? state->lines.wheel_original.wait() : retired_wheel.load());
+    if (call && call->extension_enabled()) point = logical_point(state->lines, point);
+    return wheel ? wheel(self, command, x, y, point) : 0;
+}
+
+float target_scale(FontHookState::State& state, ObjcId view) noexcept {
+    const auto& lines = state.lines;
+    // AP_View.transform reads the animation destination. UIFont.pointSize already
+    // includes AP_Label's own font fitting and device-specific font multiplier.
+    float scale = main_scale(state);
+    for (unsigned depth = 0; view && depth < 64; ++depth) {
+        using GetTransform = Transform (*)(ObjcId, Selector);
+        const auto transform = typed_imp<GetTransform>(state.api.objc_msg_lookup(view, lines.transform));
+        const auto parent = typed_imp<TextureFn>(state.api.objc_msg_lookup(view, lines.parent));
+        if (!transform || !parent) break;
+        const auto matrix = transform(view, lines.transform);
+        if (rotated(matrix)) return 0.f;
+        scale *= std::abs(matrix.d);
+        view = parent(view, lines.parent);
+    }
+    return std::isfinite(scale) && scale > 0 ? scale : main_scale(state);
+}
+
+void label_layout_hook(ObjcId self, Selector command, float width) noexcept {
+    const auto state = hook_state.acquire();
+    auto call = state ? std::optional{state->gate->enter()} : std::nullopt;
+    using Layout = void (*)(ObjcId, Selector, float);
+    const auto layout = typed_imp<Layout>(state ? state->lines.layout_original.wait() : retired_layout.load());
+    if (!layout) return;
+    const auto previous = layout_scale;
+    if (call && call->extension_enabled()) {
+        layout_scale = target_scale(*state, self);
+        try {
+            auto& lines = state->lines;
+            std::lock_guard lock(lines.mutex);
+            lines.pending_layouts[self] = *layout_scale;
+        } catch (...) {}
+    }
+    layout(self, command, width);
+    layout_scale = previous;
+}
+
 LabelRenderScope observe_motion(LineHooks& lines, ObjcId key, Transform bounds,
                                 DynamicFontAtlas::ViewportInfo vp, float scale, bool rotation) {
     const float x = bounds.tx * vp.width * .5f;
@@ -799,9 +965,16 @@ LabelRenderScope observe_motion(LineHooks& lines, ObjcId key, Transform bounds,
     const auto x_ms = now - it->x_stable_since;
     const auto y_ms = now - it->y_stable_since;
     const auto scale_ms = now - it->scale_stable_since;
-    const bool snap = !it->zoomed || scale_ms >= 50;
-    return {scale, snap && (!it->moved_x || x_ms >= 50), snap && (!it->moved_y || y_ms >= 50),
-            scale_ms >= 120, x_ms >= 120 && y_ms >= 120 && scale_ms >= 120, it->has_relayout};
+    // Ease the last fraction of a pixel into place instead of stepping at the timeout.
+    const auto snap = [&](bool moved, ULONGLONG elapsed) {
+        if (it->zoomed && (!moved || scale_ms < elapsed)) elapsed = scale_ms;
+        if (!it->zoomed && !moved) return 1.f;
+        if (elapsed <= 50) return 0.f;
+        const float t = (std::min)(1.f, (elapsed - 50) / 70.f);
+        return t * t * (3.f - 2.f * t);
+    };
+    return {scale, snap(it->moved_x, x_ms), snap(it->moved_y, y_ms),
+            x_ms >= 120 && y_ms >= 120 && scale_ms >= 120, it->has_relayout};
 }
 
 void label_render_hook(ObjcId self, Selector command, Transform bounds, float alpha) noexcept {
@@ -825,6 +998,19 @@ void label_render_hook(ObjcId self, Selector command, Transform bounds, float al
     const bool rotation = rotated(bounds);
     auto& lines = state->lines;
     auto scope = observe_motion(lines, self, bounds, vp, measured_scale(bounds, half_height, rotation), rotation);
+    // sizeThatFits: may run before the label is attached to its scaled page.
+    // Recheck once before the first draw, using the destination even during zoom.
+    if (lines.label_layout && lines.invalidate_layout) {
+        std::optional<float> previous_scale;
+        {
+            std::lock_guard lock(lines.mutex);
+            if (const auto entry = lines.pending_layouts.extract(self)) previous_scale = entry.mapped();
+        }
+        if (previous_scale && std::abs(*previous_scale - target_scale(*state, self)) > .03f * *previous_scale) {
+            if (auto invalidate = typed_imp<DeallocFn>(state->api.objc_msg_lookup(self, lines.invalidate_layout)))
+                invalidate(self, lines.invalidate_layout);
+        }
+    }
     const auto previous = std::exchange(active_label, &scope);
     render(self, command, bounds, alpha);
     active_label = previous;
@@ -952,7 +1138,7 @@ void render_hook(ObjcId self, Selector command, Transform bounds, Color color) n
                 const float scale = measured_scale(bounds, half_height, rotation);
                 const auto motion = active_label ? *active_label
                     : observe_motion(state->lines, self, bounds, vp, scale, rotation);
-                if (motion.allow_relayout && scale >= .85f * (vp.height / 768.f) && scale >= .5f && scale <= 6.f &&
+                if (!state->lines.screen_class && motion.allow_relayout && scale >= .5f && scale <= 6.f &&
                     scale != state->ui_px_per_pt.load(std::memory_order_relaxed)) {
                     state->ui_px_per_pt.store(scale, std::memory_order_relaxed);
                 }
@@ -963,7 +1149,8 @@ void render_hook(ObjcId self, Selector command, Transform bounds, Color color) n
                         ? rotation || error > .03f * expected
                         : pixel_em(slice.meta->point_size * scale);
                 }
-                if ((motion.snap_x || motion.snap_y) && vp.width > 0 && scale > 0 && expected > 0 && error <= .03f * expected) {
+                if ((motion.snap_x || motion.snap_y) && vp.width > 0 && scale > 0 &&
+                    expected > 0 && error <= .03f * expected) {
                     const float half_width = vp.width * .5f;
                     const auto origin = field<Point>(self, state->lines.origin);
                     const auto start = field<uint32_t>(self, state->lines.start);
@@ -976,9 +1163,9 @@ void render_hook(ObjcId self, Selector command, Transform bounds, Color color) n
                     }
                     const float x = (bounds.tx + bounds.a * (origin.x - start_x) + 1.f) * half_width;
                     const float y = (bounds.ty + bounds.d * origin.y + 1.f) * half_height;
-                    if (motion.snap_x) bounds.tx += (std::round(x) - x) / half_width;
-                    if (motion.snap_y) bounds.ty += (std::round(y) - y) / half_height;
-                    aligned = motion.snap_x && motion.snap_y &&
+                    bounds.tx += motion.snap_x * (std::round(x) - x) / half_width;
+                    bounds.ty += motion.snap_y * (std::round(y) - y) / half_height;
+                    aligned = motion.snap_x == 1.f && motion.snap_y == 1.f &&
                         std::abs(bounds.a * half_width - expected) <= .03f * expected;
                 }
             }
@@ -997,6 +1184,7 @@ void label_dealloc_hook(ObjcId self, Selector command) noexcept {
         std::lock_guard lock(lines.mutex);
         const auto it = std::ranges::find(lines.motion, self, &LineHooks::MotionState::key);
         if (it != lines.motion.end()) *it = {};
+        lines.pending_layouts.erase(self);
     }
     label_cleanup.forward(self, command);
 }
@@ -1325,7 +1513,6 @@ void finish_hook(ObjcId self, Selector command) noexcept {
     typed_imp<DeallocFn>(original)(self, command);
 }
 
-struct ViewBounds { Point origin, size; };
 struct TileScope { ObjcId image; Point extent; bool repeating; };
 thread_local TileScope tile_scope{};
 
@@ -1356,18 +1543,38 @@ void background_hook(ObjcId self, Selector command, Transform transform, float a
     tile_scope = previous;
 }
 
+// Adjacent translucent tiles must share an edge. Keep the texture size intact
+// and map both ends onto the same screen grid, including the inverted Y axis.
+void align_tile_axis(float& origin, float& step, float length, int pixels, bool scrolling) noexcept {
+    if (length <= 0 || pixels <= 0) return;
+    const float half = .5f * pixels;
+    const float grid = scrolling ? 64.f : 1.f;
+    const auto edge = [=](float clip) {
+        const float pixel = (clip + 1.f) * half;
+        return std::round(pixel * grid) / grid;
+    };
+    const float first = edge(origin);
+    const float last = edge(origin + step * length);
+    if (first == last) return;
+    origin = first / half - 1.f;
+    step = (last - first) / (half * length);
+}
+
 void tile_hook(ObjcId self, Selector command, Point size, Transform transform, float alpha) noexcept {
     const auto state = hook_state.acquire();
     auto call = state ? std::optional{state->gate->enter()} : std::nullopt;
     using Draw = void (*)(ObjcId, Selector, Point, Transform, float);
     const auto draw = typed_imp<Draw>(state ? state->lines.image_original.wait() : retired_image.load());
     if (!draw) return;
-    if (call && call->extension_enabled() && self == tile_scope.image &&
+    if (call && call->extension_enabled() && self == tile_scope.image && !transform.b && !transform.c &&
         (tile_scope.repeating || tile_scope.extent.x > size.x || tile_scope.extent.y > size.y)) {
-        size.x += 1.f;
-        size.y += 1.f;
-        transform.tx -= .5f * (transform.a + transform.c);
-        transform.ty -= .5f * (transform.b + transform.d);
+        const auto vp = DynamicFontAtlas::viewport_info();
+        if (vp.main_framebuffer) {
+            if (tile_scope.repeating || tile_scope.extent.x > size.x)
+                align_tile_axis(transform.tx, transform.a, size.x, vp.width, tile_scope.repeating);
+            if (tile_scope.repeating || tile_scope.extent.y > size.y)
+                align_tile_axis(transform.ty, transform.d, size.y, vp.height, tile_scope.repeating);
+        }
     }
     draw(self, command, size, transform, alpha);
 }
@@ -1389,6 +1596,30 @@ void prepare_lines(FontHookState::State& state, RuntimeBridge& bridge) {
         return found && encoding_equals(api.method_getTypeEncoding(found), expected) ? found : nullptr;
     };
     const auto cls = state.run_class;
+    const auto screen = api.objc_getClass("UIScreen");
+    const auto window = api.objc_getClass("AP_Window");
+    const auto main = bridge.selector("mainScreen");
+    const auto scale = bridge.selector("scale");
+    const auto getter = bridge.class_method("UIScreen", main);
+    if (getter && encoding_equals(api.method_getTypeEncoding(getter), "@8@0:4") &&
+        method(screen, scale, "f8@0:4")) {
+        lines.screen_class = reinterpret_cast<ObjcId>(screen);
+        lines.main_screen = main;
+        lines.screen_scale = scale;
+        lines.update = method(window, bridge.selector("update"), "i8@0:4");
+        if (state.config.high_dpi() && lines.update) {
+            const auto touch = method(api.objc_getClass("Real_UITouch"), bridge.selector("setLocation:"), touch_encoding);
+            const auto hover = method(window, bridge.selector("mouseMoved:withEvent:"), hover_encoding);
+            const auto wheel = method(api.objc_getClass("MapView"), bridge.selector("handleMouseWheelX:Y:mousePos:"), wheel_encoding);
+            const auto bounds = method(screen, bridge.selector("setBounds:applicationFrame:scale:"), screen_encoding);
+            if (touch && hover && wheel && bounds) {
+                lines.touch = touch;
+                lines.hover = hover;
+                lines.wheel = wheel;
+                lines.screen_bounds = bounds;
+            }
+        }
+    }
     const auto render = method(cls, bridge.selector("renderWithBoundsToGL:color:"), render_encoding);
     if (state.locale_state) lines.render = render;
     if (!state.page_proxy_init || !api.ivar_getTypeEncoding || !api.ivar_getOffset ||
@@ -1444,6 +1675,13 @@ void prepare_lines(FontHookState::State& state, RuntimeBridge& bridge) {
     lines.render = render;
     const auto label = api.objc_getClass("AP_Label");
     if (render) {
+        const auto transform = bridge.selector("transform");
+        const auto parent = bridge.selector("superview");
+        if (lines.screen_class && method(view, transform, "{CGAffineTransform=ffffff}8@0:4") &&
+            method(view, parent, "@8@0:4")) {
+            lines.transform = transform;
+            lines.parent = parent;
+        }
         const auto label_render = method(label, bridge.selector("renderWithBoundsToGL:alpha:"), label_render_encoding);
         if (label_render && label_render != method(view, draw, label_render_encoding) &&
             api.method_getImplementation(label_render)) {
@@ -1452,6 +1690,8 @@ void prepare_lines(FontHookState::State& state, RuntimeBridge& bridge) {
         }
         const auto invalidate = bridge.selector("setNeedsTextLayout");
         if (method(label, invalidate, "v8@0:4")) lines.invalidate_layout = invalidate;
+        if (lines.label_class && lines.invalidate_layout && lines.transform)
+            lines.label_layout = method(label, bridge.selector("scaledTextLayoutWithWidth:"), "v12@0:4f8");
     }
     if (state.config.typography_mode() != TypographyMode::strict_mode) return;
     const auto finish = method(label, bridge.selector("finishCurrentLine"), "v8@0:4");
@@ -1789,6 +2029,17 @@ bool FontHookState::stage(HookTransaction& transaction) noexcept {
             return displaced != nullptr;
         };
         auto& lines = state_->lines;
+        if (lines.update && !stage(lines.update, "i8@0:4", callback_imp(&window_update_hook),
+                                   lines.update_original, retired_update)) return fail("window_update");
+        if (lines.screen_bounds) {
+            if (!stage(lines.touch, touch_encoding, callback_imp(&touch_hook), lines.touch_original, retired_touch) ||
+                !stage(lines.hover, hover_encoding, callback_imp(&hover_hook), lines.hover_original, retired_hover) ||
+                !stage(lines.wheel, wheel_encoding, callback_imp(&wheel_hook), lines.wheel_original, retired_wheel) ||
+                !stage(lines.screen_bounds, screen_encoding, callback_imp(&screen_bounds_hook),
+                       lines.screen_original, retired_screen)) return fail("screen_coordinates");
+        }
+        if (lines.label_layout && !stage(lines.label_layout, "v12@0:4f8", callback_imp(&label_layout_hook),
+                                         lines.layout_original, retired_layout)) return fail("label_layout");
         if (lines.split) {
             if (!run_cleanup.stage(state_->api, transaction, state_->run_class, callback_imp(&run_dealloc_hook)))
                 return fail("run_dealloc");
@@ -1999,16 +2250,14 @@ ObjcId font_run_hook(ObjcId self, Selector command, const uint16_t* characters,
         const auto revision = state->identity_revision.load(std::memory_order_acquire);
         float observed_scale{};
         if (state->lines.render && state->lines.split) {
-            if (active_label) observed_scale = active_label->scale;
-            if (!active_label || (!active_label->scale_stable && observed_scale > 0)) {
-                float baseline = state->ui_px_per_pt.load(std::memory_order_relaxed);
-                if (!(baseline > 0)) {
-                    const auto vp = DynamicFontAtlas::viewport_info();
-                    baseline = vp.main_framebuffer && vp.height > 0 ? vp.height / 768.f
-                                                                  : DynamicFontAtlas::display_scale();
+            if (layout_scale) observed_scale = *layout_scale;
+            else if (active_label) {
+                observed_scale = active_label->scale;
+                if (observed_scale > 0 && !active_label->allow_relayout && !state->lines.label_layout) {
+                    const float baseline = main_scale(*state);
+                    if (observed_scale < .75f * baseline) observed_scale = baseline;
                 }
-                if (observed_scale < .75f * baseline) observed_scale = baseline;
-            }
+            } else observed_scale = main_scale(*state);
         }
         for (auto entry = recent_runs.begin(); entry != recent_runs.end(); ++entry) {
             const auto& recent = *entry;

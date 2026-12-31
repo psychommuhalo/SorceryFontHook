@@ -27,6 +27,7 @@
 #include FT_FREETYPE_H
 #include FT_LCD_FILTER_H
 #include FT_MODULE_H
+#include FT_OUTLINE_H
 #include <wrl/client.h>
 #include "native_test_paths.h"
 
@@ -329,8 +330,8 @@ GrayGlyph gray_glyph(const sfh::DynamicFontAtlas& atlas, const Pixels& page, con
     return result;
 }
 
-// FreeType 2.13.3 (FreeType License). Use an independent face for the unmodified
-// glyphs and for controls with stem darkening or vertical hinting disabled.
+// FreeType 2.13.3 (FreeType License). Compare atlas glyphs to an independent
+// face with optional horizontal-stroke support and hinting.
 struct ReferenceFace {
     Pixels bytes;
     FT_Library library{};
@@ -342,8 +343,8 @@ struct ReferenceFace {
         SFH_REQUIRE(file.read(reinterpret_cast<char*>(bytes.data()), static_cast<std::streamsize>(bytes.size())));
         SFH_REQUIRE(!FT_Init_FreeType(&library));
         SFH_REQUIRE(!FT_New_Memory_Face(library, bytes.data(), static_cast<FT_Long>(bytes.size()), 0, &face));
-        constexpr FT_Int darkening[]{500, 400, 1000, 255, 1667, 255, 2333, 0};
-        SFH_REQUIRE(!FT_Property_Set(library, "autofitter", "darkening-parameters", darkening));
+        constexpr FT_Bool disabled = true;
+        SFH_REQUIRE(!FT_Property_Set(library, "autofitter", "no-stem-darkening", &disabled));
         SFH_REQUIRE(!FT_Library_SetLcdFilter(library, FT_LCD_FILTER_DEFAULT));
     }
 
@@ -354,15 +355,21 @@ struct ReferenceFace {
     ReferenceFace(const ReferenceFace&) = delete;
     ReferenceFace& operator=(const ReferenceFace&) = delete;
 
-    GrayGlyph raster(std::uint32_t cp, float em, bool darken, bool hint = true) const {
-        const FT_Bool disabled = !darken;
-        SFH_REQUIRE(!FT_Property_Set(library, "autofitter", "no-stem-darkening", &disabled));
+    GrayGlyph raster(std::uint32_t cp, float em, bool support = true, bool hint = true) const {
         SFH_REQUIRE(!FT_Set_Char_Size(face, 0, std::lround(em * 64.f), 72, 72));
         const auto index = FT_Get_Char_Index(face, cp);
         SFH_REQUIRE(index);
         const auto flags = FT_LOAD_NO_BITMAP | (hint ? FT_LOAD_TARGET_LIGHT : FT_LOAD_NO_HINTING);
         SFH_REQUIRE(!FT_Load_Glyph(face, index, flags));
         const auto slot = face->glyph;
+        if (support && slot->outline.n_points) {
+            const float t = std::clamp((em - 16.f) / 24.f, 0.f, 1.f);
+            const auto half = std::lround(5.f * (1.f - t * t * (3.f - 2.f * t)));
+            if (half) {
+                SFH_REQUIRE(!FT_Outline_EmboldenXY(&slot->outline, 0, 2 * half));
+                FT_Outline_Translate(&slot->outline, 0, -half);
+            }
+        }
         SFH_REQUIRE(!FT_Render_Glyph(slot, FT_RENDER_MODE_LCD));
         const auto& bitmap = slot->bitmap;
         SFH_REQUIRE(bitmap.pixel_mode == FT_PIXEL_MODE_LCD && bitmap.width % 3 == 0);
@@ -766,7 +773,7 @@ SFH_TEST(dynamic_font_atlas_freetype_pixel_sizes_preserve_float_uv_and_blank_pla
         require_pixel_atlas(*atlas, *pixels, glyphs[0].glyph);
         SFH_REQUIRE(atlas->subpixel() == sfh::FontSubpixel::off);
         const auto mask = gray_glyph(*atlas, *pixels, glyphs[1].glyph);
-        require_same_mask(mask, reference.raster(text[1], em, em < 32.f));
+        require_same_mask(mask, reference.raster(text[1], em));
         SFH_REQUIRE(std::any_of(mask.alpha.begin(), mask.alpha.end(),
             [](auto alpha) { return alpha > 0 && alpha < 255; }));
         require_physical_advance(glyphs[1].glyph, uv, physical_advance(*reference_face.Get(), text[1], em));
@@ -805,7 +812,7 @@ SFH_TEST(dynamic_font_atlas_coarse_layout_preserves_pixel_geometry_and_western_s
             SFH_REQUIRE(glyph);
             const auto page = atlas->copy_page_coverage(glyph->page);
             SFH_REQUIRE(page);
-            require_same_mask(gray_glyph(*atlas, *page, glyph->glyph), reference.raster(0x85cf, em, em < 32.f));
+            require_same_mask(gray_glyph(*atlas, *page, glyph->glyph), reference.raster(0x85cf, em));
             require_physical_advance(glyph->glyph, uv, physical_advance(*face.Get(), 0x85cf, em));
         }
     }
@@ -846,7 +853,7 @@ SFH_TEST(dynamic_font_atlas_freetype_parallel_cold_batch_matches_serial_coverage
                 const auto& glyph = glyphs[i].glyph;
                 SFH_REQUIRE(glyph.codepoint == text[i] && glyphs[i].page == 0);
                 const auto mask = gray_glyph(*atlas, *page, glyph);
-                require_same_mask(mask, reference.raster(text[i], em, em < 32.f));
+                require_same_mask(mask, reference.raster(text[i], em));
                 require_physical_advance(glyph, uv, physical_advance(*face.Get(), text[i], em));
             }
         }
@@ -864,8 +871,7 @@ SFH_TEST(dynamic_font_atlas_freetype_light_hints_and_darkens_small_horizontal_st
     options.calibration = sfh::DynamicFontCalibration{raster_em, 0.f};
     const ReferenceFace reference(options.primary.file);
     constexpr std::array<std::uint32_t, 2> text{U'三', U'目'};
-    constexpr std::array sizes{16.f, 18.f, 20.f, 22.f, 32.f};
-    constexpr auto darkened_sizes = std::count_if(sizes.begin(), sizes.end(), [](float em) { return em < 32.f; });
+    constexpr std::array sizes{16.f, 18.f, 20.f, 22.f};
     std::array<double, 2> spread{}, unhinted_spread{};
     const auto report = [](const char* label, const std::vector<int>& peaks) {
         const auto [low, high] = std::minmax_element(peaks.begin(), peaks.end());
@@ -884,28 +890,78 @@ SFH_TEST(dynamic_font_atlas_freetype_light_hints_and_darkens_small_horizontal_st
         SFH_REQUIRE(page);
         for (size_t i = 0; i < text.size(); ++i) {
             const auto mask = gray_glyph(*atlas, *page, glyphs[i].glyph);
-            require_same_mask(mask, reference.raster(text[i], em, em < 32.f));
+            require_same_mask(mask, reference.raster(text[i], em));
             const auto peaks = stroke_peaks(mask);
             const auto raw = stroke_peaks(reference.raster(text[i], em, false, false));
             SFH_REQUIRE(peaks.size() == 3 + i && raw.size() == peaks.size());
             std::printf("S2 U+%04X em=%.0f", text[i], em);
             const auto before = report("raw", raw);
-            const auto after = report(em < 32.f ? "light+darkening" : "light", peaks);
+            const auto after = report("light+support", peaks);
             std::printf("\n");
-            if (em >= 32.f) continue;
-            const auto light = reference.raster(text[i], em, false);
-            SFH_REQUIRE(mask.ink > light.ink);
-            SFH_REQUIRE(*std::min_element(peaks.begin(), peaks.end()) >= 64);
-            SFH_REQUIRE(after < 22.0);
             spread[i] += after;
             unhinted_spread[i] += before;
         }
     }
     for (size_t i = 0; i < text.size(); ++i) {
-        std::printf("S2 U+%04X mean relative spread 16-22 px, raw=%.2f%% light+darkening=%.2f%%\n",
-                    text[i], unhinted_spread[i] / darkened_sizes, spread[i] / darkened_sizes);
+        std::printf("S2 U+%04X mean relative spread, raw=%.2f%% light+support=%.2f%%\n",
+                    text[i], unhinted_spread[i] / sizes.size(), spread[i] / sizes.size());
     }
     for (size_t i = 0; i < text.size(); ++i) SFH_REQUIRE(spread[i] < unhinted_spread[i]);
+}
+
+SFH_TEST(dynamic_font_atlas_small_horizontal_strokes_gain_ink_without_widening_verticals) {
+    const WesternFixture fixture(pixel_layout_em, pixel_fixture_uv);
+    auto options = profile_options(release_profiles.front());
+    options.calibration = sfh::DynamicFontCalibration{raster_em, 0.f};
+    const ReferenceFace reference(options.primary.file);
+    constexpr std::array<std::uint32_t, 4> text{U'一', U'丨', U'永', U'藏'};
+    constexpr std::array sizes{15.f, 20.f, 24.f, 31.f, 32.f, 33.f, 36.f, 40.f, 48.f};
+    std::array<double, sizes.size()> horizontal_gain{};
+    // A cross-section through the middle excludes changes at the stroke tips.
+    const auto thickness = [](const GrayGlyph& mask, bool horizontal, int center) {
+        int mass{};
+        for (int sample = center - 1; sample <= center + 1; ++sample) {
+            if (horizontal) {
+                for (int y = 0; y < mask.height; ++y) mass += mask.at(sample - mask.left, y);
+            } else {
+                for (int x = 0; x < mask.width; ++x) mass += mask.at(x, sample - mask.top);
+            }
+        }
+        return mass / (3. * 255.);
+    };
+    for (size_t i = 0; i < sizes.size(); ++i) {
+        const float em = sizes[i];
+        const auto atlas = sfh::DynamicFontAtlas::create(options, fixture.western(), em / pixel_layout_em);
+        std::array<sfh::DynamicAtlasGlyph, text.size()> glyphs{};
+        SFH_REQUIRE(atlas && atlas->resolve_run(text, glyphs) == 0);
+        const auto page = atlas->copy_page_coverage(0);
+        SFH_REQUIRE(page);
+        for (size_t j = 0; j < text.size(); ++j) {
+            SFH_REQUIRE(glyphs[j].glyph.codepoint == text[j]);
+            const auto mask = gray_glyph(*atlas, *page, glyphs[j].glyph);
+            const auto light = reference.raster(text[j], em, false);
+            SFH_REQUIRE(light.ink > 0);
+            const double ratio = double(mask.ink) / light.ink;
+            std::printf("FreeType %.0fpx U+%04X atlas/light ink=%.4f\n", em, text[j], ratio);
+            if (j != 0) SFH_REQUIRE(ratio >= .98 && ratio <= 1.15);
+            if (j <= 1) {
+                const bool horizontal = j == 0;
+                const int center = horizontal ? light.left + light.width / 2 : light.top + light.height / 2;
+                const double gain = thickness(mask, horizontal, center) - thickness(light, horizontal, center);
+                std::printf("FreeType %.0fpx %s stroke thickness gain=%+.4fpx\n",
+                            em, horizontal ? "horizontal" : "vertical", gain);
+                if (horizontal) horizontal_gain[i] = gain;
+                else SFH_REQUIRE(std::abs(gain) <= .025);
+            }
+            if (em >= 40.f) require_same_mask(mask, light);
+        }
+    }
+    SFH_REQUIRE(horizontal_gain.front() >= .07 && horizontal_gain.front() <= .20);
+    SFH_REQUIRE(horizontal_gain[0] > horizontal_gain[2] && horizontal_gain[2] > horizontal_gain[3]);
+    for (size_t i = 3; i <= 5; ++i) {
+        SFH_REQUIRE(horizontal_gain[i] > .012 && horizontal_gain[i] < .09);
+        SFH_REQUIRE(std::abs(horizontal_gain[i] - horizontal_gain[i - 1]) <= .07);
+    }
 }
 
 SFH_TEST(dynamic_font_atlas_subpixel_masks_keep_western_gray_and_match_lcd_order) {
@@ -939,7 +995,7 @@ SFH_TEST(dynamic_font_atlas_subpixel_masks_keep_western_gray_and_match_lcd_order
             const auto width = static_cast<int>(std::ceil((glyph.box_right - glyph.offset_x) * lcd->header().uv_scale));
             const auto height = static_cast<int>(std::ceil((glyph.box_bottom - glyph.offset_y) * lcd->header().uv_scale));
             if (i) {
-                const auto expected = reference.raster(text[i], em, true);
+                const auto expected = reference.raster(text[i], em);
                 SFH_REQUIRE(width == expected.width && height == expected.height);
             }
             bool colored_edge{};
