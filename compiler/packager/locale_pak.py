@@ -6,8 +6,6 @@ and codec (0 = RAW, 1 = ZLIB). Offsets are absolute. ASCII keys follow the
 directory in sorted order, and each payload starts on a 16-byte boundary.
 """
 
-from __future__ import annotations
-
 import re
 import struct
 import zlib
@@ -26,23 +24,16 @@ _CONTAINERS = {b"common", b"s1", b"s1_stub", b"s2", b"s2_stub", b"s3", b"s3_stub
 
 
 def build_locale_paks(entries: dict[str, bytes], *, split_books: Iterable[str] = ()) -> dict[str, bytes]:
-    """Return pak bytes by filename for the selected sources.json split_books.
-
-    Each selected book and its stub share a volume. The main pak holds common
-    resources, metadata and all unselected books. An empty selection writes a
-    single pak with the complete input.
-    """
+    """Keep shared entries in the main pak and group selected books with their stubs."""
     selected = set(split_books)
     if selected.difference(_BOOKS):
         raise ValueError("unknown SFHPAK01 split book")
 
     main = {}
-    books = {book: {} for book in _BOOKS if book in selected}
-    volume_by_container = {container: volume for book, volume in books.items()
-                           for container in (book, f"{book}_stub")}
+    books = {book: {} for book in sorted(selected)}
     for key, payload in entries.items():
         container, separator, _ = key.partition("/")
-        volume = volume_by_container.get(container, main) if separator else main
+        volume = books.get(container.removesuffix("_stub"), main) if separator else main
         volume[key] = payload
     return {
         "locale.sfhpak": build_locale_pak(main),
@@ -68,40 +59,28 @@ def build_locale_pak(entries: dict[str, bytes]) -> bytes:
     if len(entries) > _MAX_ENTRIES:
         raise ValueError("too many SFHPAK01 entries")
 
-    keyed_entries = []
-    directory = bytearray()
-    data = bytearray()
-    keys_start = _HEADER.size + _ENTRY.size * len(entries)
-    decoded_total = 0
-    for name, payload in sorted(entries.items()):
+    if sum(map(len, entries.values())) > _MAX_SIZE:
+        raise ValueError("SFHPAK01 decoded size exceeds limit")
+    key_offset = _HEADER.size + _ENTRY.size * len(entries)
+    data_start = _align(key_offset + sum(map(len, entries)))
+    package = bytearray(data_start)
+    _HEADER.pack_into(package, 0, _MAGIC, len(entries), data_start)
+    for index, (name, payload) in enumerate(sorted(entries.items())):
         key = name.encode("ascii")
         if not _valid_key(key) or not payload:
             raise ValueError(f"invalid SFHPAK01 entry: {name!r}")
-        decoded_total += len(payload)
-        if decoded_total > _MAX_SIZE:
-            raise ValueError("SFHPAK01 decoded size exceeds limit")
-        keyed_entries.append((key, payload))
-
-    keys = b"".join(key for key, _ in keyed_entries)
-    data_start = _align(keys_start + len(keys))
-    key_offset = keys_start
-    for key, payload in keyed_entries:
-        padding = _align(len(data)) - len(data)
-        data.extend(b"\0" * padding)
+        package.extend(b"\0" * (_align(len(package)) - len(package)))
         # Leave larger payloads raw so the outer ZIP can compress them together.
         codec = _ZLIB if len(payload) <= 4096 and key.endswith((b".json", b".tsv", b".txt", b".html")) else _RAW
         stored = payload if codec == _RAW else zlib.compress(payload, level=6)
-        directory.extend(
-            _ENTRY.pack(key_offset, len(key), data_start + len(data), len(stored), len(payload), codec)
-        )
+        _ENTRY.pack_into(package, _HEADER.size + index * _ENTRY.size,
+                         key_offset, len(key), len(package), len(stored), len(payload), codec)
+        package[key_offset:key_offset + len(key)] = key
         key_offset += len(key)
-        data.extend(stored)
-    if data_start + len(data) > _MAX_SIZE:
+        package.extend(stored)
+    if len(package) > _MAX_SIZE:
         raise ValueError("SFHPAK01 stored size exceeds limit")
-    return b"".join((
-        _HEADER.pack(_MAGIC, len(entries), data_start), directory, keys,
-        b"\0" * (data_start - keys_start - len(keys)), data,
-    ))
+    return bytes(package)
 
 
 def read_locale_pak(package: bytes) -> dict[str, bytes]:

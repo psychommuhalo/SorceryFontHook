@@ -1,112 +1,74 @@
-"""Strict, deterministic contracts shared by build-toolchain commands."""
+"""Validate the font build configuration shared by the CLI and player package."""
 
-from __future__ import annotations
-
-import dataclasses
-from pathlib import Path, PurePosixPath
+from dataclasses import dataclass
+from pathlib import Path
+import re
 import tomllib
-from typing import Any
 
-from .font_converter.profile_config import ProfileConfig, parse_profile
+from .font_calibration import ProfileConfig, parse_profile
+from .io_utils import safe_relative
+
+_INVALID_PATH = re.compile(r'[<>:"|?*\x00-\x1f]')
+_PROFILE_FIELDS = {"source_font", "size", "synthetic_bold", "synthetic_oblique"}
 
 
-@dataclasses.dataclass(frozen=True)
+@dataclass(frozen=True)
 class FontBuildConfig:
     schema_version: int
     profile_root: Path
     release_profiles: tuple[str, ...]
     output_dir: Path
     profiles: dict[str, ProfileConfig]
+    fallback_font: Path = Path("ChillDuanHeiSongPro_Regular.otf")
+    symbol_font: Path = Path("SorceryFallbackSymbols.ttf")
 
 
-def safe_relative(value: str, label: str) -> PurePosixPath:
-    path = PurePosixPath(value)
-    if (
-        not value or "\\" in value or "\0" in value or path.is_absolute()
-        or not path.parts or ".." in path.parts or ":" in path.parts[0]
-    ):
-        raise ValueError(f"unsafe {label}: {value!r}")
-    return path
-
-
-def load_font_build_config(path: Path) -> FontBuildConfig:
-    try:
-        with Path(path).open("rb") as stream:
-            data = tomllib.load(stream)
-    except (OSError, tomllib.TOMLDecodeError) as error:
-        raise ValueError(f"invalid TOML config {path}: {error}") from error
-    _require_exact_keys(data, {"schema_version", "font_build"}, "font build config")
-    schema_version = data["schema_version"]
-    if type(schema_version) is not int or schema_version != 1:
-        raise ValueError("schema_version must be integer 1")
-    section = _required_table(data, "font_build")
-    fields = {"profile_root", "release_profiles", "output_dir"}
-    if "profiles" in section:
-        fields.add("profiles")
-    _require_exact_keys(section, fields, "font_build")
-    names = _profile_names(section["release_profiles"])
-    profiles = {}
-    if "profiles" in section:
-        defaults = _required_table(section, "profiles")
-        _require_exact_keys(defaults, set(names), "font_build.profiles")
-        profile_fields = {"source_font", "size", "synthetic_bold", "synthetic_oblique"}
-        for name in names:
-            profile = _required_table(defaults, name)
-            _require_exact_keys(profile, profile_fields, f"font_build.profiles.{name}")
-            profiles[name] = parse_profile(profile, name)
-    return FontBuildConfig(
-        schema_version=schema_version,
-        profile_root=_config_path(section["profile_root"], "profile_root"),
-        release_profiles=names,
-        output_dir=_config_path(section["output_dir"], "output_dir"),
-        profiles=profiles,
-    )
-
-
-def _require_exact_keys(value: dict[str, Any], expected: set[str], context: str) -> None:
-    missing = expected - value.keys()
-    if missing:
-        raise ValueError(f"{context}: missing required field {sorted(missing)[0]}")
-    unknown = value.keys() - expected
-    if unknown:
-        raise ValueError(f"{context}: unknown field {sorted(unknown)[0]}")
-
-
-def _required_table(data: dict[str, Any], name: str) -> dict[str, Any]:
-    value = data[name]
+def _table(value, fields, name, optional=()):
     if not isinstance(value, dict):
         raise ValueError(f"{name} must be a table")
+    if missing := fields - value.keys():
+        raise ValueError(f"{name}: missing required field {min(missing)}")
+    if unknown := value.keys() - fields - set(optional):
+        raise ValueError(f"{name}: unknown field {min(unknown)}")
     return value
 
 
-def _config_path(value: Any, field: str) -> Path:
-    if not isinstance(value, str) or not value:
-        raise ValueError(f"{field} must be a non-empty string")
-    if _has_windows_invalid_path_character(value):
+def _config_path(value, field):
+    if not isinstance(value, str) or not value or _INVALID_PATH.search(value):
         raise ValueError(f"{field} must be a safe relative path")
-    return Path(*safe_relative(value.replace("\\", "/"), field).parts)
+    return Path(safe_relative(value.replace("\\", "/"), field))
 
 
-def _profile_names(value: Any) -> tuple[str, ...]:
-    if not isinstance(value, list) or not value:
+def load_font_build_config(path: Path) -> FontBuildConfig:
+    path = Path(path)
+    try:
+        with path.open("rb") as stream:
+            data = tomllib.load(stream)
+    except (OSError, tomllib.TOMLDecodeError) as error:
+        raise ValueError(f"invalid TOML config {path}: {error}") from error
+    _table(data, {"schema_version", "font_build"}, "font build config")
+    if type(data["schema_version"]) is not int or data["schema_version"] != 1:
+        raise ValueError("schema_version must be integer 1")
+    fields = {"profile_root", "release_profiles", "output_dir"}
+    fallbacks = ("fallback_font", "symbol_font")
+    section = _table(data["font_build"], fields, "font_build", ("profiles", *fallbacks))
+    names = section["release_profiles"]
+    if not isinstance(names, list) or not names:
         raise ValueError("release_profiles must be a non-empty array")
-    profiles: list[str] = []
-    seen: set[str] = set()
-    for profile in value:
-        if not isinstance(profile, str) or not profile or profile.strip() != profile:
-            raise ValueError("release_profiles entries must be non-empty strings")
-        if (
-            "/" in profile or "\\" in profile or profile in {".", ".."}
-            or _has_windows_invalid_path_character(profile)
-        ):
+    for name in names:
+        if (not isinstance(name, str) or not name or name.strip() != name or name in {".", ".."}
+                or "/" in name or "\\" in name or _INVALID_PATH.search(name)):
             raise ValueError("release_profiles entries must be simple names")
-        key = profile.casefold()
-        if key in seen:
-            raise ValueError(f"duplicate profile {profile}")
-        seen.add(key)
-        profiles.append(profile)
-    return tuple(profiles)
-
-
-def _has_windows_invalid_path_character(value: str) -> bool:
-    return any(character in '<>:"|?*' or ord(character) < 0x20 for character in value)
+    if len(set(map(str.casefold, names))) != len(names):
+        raise ValueError("duplicate profile in release_profiles")
+    profiles = {}
+    if "profiles" in section:
+        defaults = _table(section["profiles"], set(names), "font_build.profiles")
+        for name in names:
+            profile = _table(defaults[name], _PROFILE_FIELDS, f"font_build.profiles.{name}")
+            profiles[name] = parse_profile(profile, name)
+    return FontBuildConfig(
+        data["schema_version"], _config_path(section["profile_root"], "profile_root"),
+        tuple(names), _config_path(section["output_dir"], "output_dir"), profiles,
+        **{key: path.resolve().parent / _config_path(section[key], key) for key in fallbacks if key in section},
+    )
