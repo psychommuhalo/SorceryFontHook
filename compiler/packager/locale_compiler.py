@@ -1,6 +1,5 @@
 """Compile Sorcery source documents and their translation routes in one pass."""
 import re
-from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from hashlib import blake2s
@@ -9,12 +8,11 @@ from pathlib import Path
 
 import orjson
 
-from .ast_schema import CONDITION_BRANCHES, RENDER_KEYS
-from .primitives import _pointer_tokens, canonical_pointer
+from .io_utils import _pointer_tokens, _shard_info, _validate_row, canonical_pointer
 from .template_core import (
-    ALIASES, TOKEN, TemplatePlan, at, chinese, clean_fragment, dot_path, has_han, has_untranslated_leaf,
-    mixed_english, mixed_story_english, plan_template, split_translation, template_key,
-    untranslated_english, visible_text,
+    ALIASES, CONDITION_BRANCHES, RENDER_KEYS, TOKEN, TemplatePlan, _LATIN, at, chinese, clean_fragment,
+    dot_path, has_han, has_untranslated_leaf, mixed_english, mixed_story_english, plan_template,
+    split_translation, template_key, untranslated_english, visible_text,
 )
 from .ui_strings import combat_pronouns_tsv, compile_ui_strings
 
@@ -42,15 +40,20 @@ _FIGHT_TEXT = ("weakeningText", "failingText", "endText")
 _PLAY_KINDS = ("strong", "weak", "dodge", "defend")
 _STORY_BREAK = re.compile(r"(?:\s*<br\s*/?>\s*)+", re.IGNORECASE)
 _MARKUP = re.compile(r"<[^>]*>")
+_NON_ALNUM = re.compile(r"[^A-Za-z0-9]")
+_PATH_PART = re.compile(r"[^.\[\]]+")
+_BREAKS = re.compile(r"(?:<br>)+")
+_EFFECTS = {"divert", "action", "option", "linkPath", "doFuncs", "flagName", "set"}
 
 
 def _native_entry(member, path, original, context, plan=None):
     start, end = (plan.start, plan.end) if plan else (0, 1)
     prefix = "/" + member
     pointer = prefix + canonical_pointer(path)
-    if len(pointer.encode()) > 160:
-        digest = blake2s(pointer.encode(), digest_size=12).hexdigest()
-        readable = pointer.encode()[:134].decode(errors="ignore").rpartition("/")[0]
+    encoded = pointer.encode()
+    if len(encoded) > 160:
+        digest = blake2s(encoded, digest_size=12).hexdigest()
+        readable = encoded[:134].decode(errors="ignore").rpartition("/")[0]
         pointer = f"{readable or prefix}/~h{digest}"
     key = f"{pointer}@{start}:{end}"
     row = dict(key=key, original=original, translation="", stage=0,
@@ -73,11 +76,11 @@ def _native_slot(node):
                                   type(node.get(key)) is str and _visible_literal(node[key])
                                   for key in CONDITION_BRANCHES) else None
     if block := node.get("buildingBlock"):
-        return re.sub(r"[^A-Za-z0-9]", "", block)[:36].capitalize() or "Block"
+        return _NON_ALNUM.sub("", block)[:36].capitalize() or "Block"
     for field in ("tag", "sequence", "cycle", "random"):
         if field in node:
             if field == "tag" and node[field] and type(node[field][0]) is str:
-                return re.sub(r"[^A-Za-z0-9]", "", node[field][0])[:36] or "Tag"
+                return _NON_ALNUM.sub("", node[field][0])[:36] or "Tag"
             return field.capitalize()
     return None
 
@@ -87,41 +90,6 @@ def _native_body(node, path, context, member, *, story=False, after=None):
         if _visible_literal(node):
             yield _native_entry(member, path, node, context)
     elif type(node) is dict:
-        yield from _native_children(node, path, context, member, story=story)
-        if after:
-            yield from after(node)
-    elif type(node) is list:
-        index = 0
-        while index < len(node):
-            start = index
-            slots, literals, children = {}, [], []
-            while index < len(node):
-                child = node[index]
-                if type(child) is str and not (story and _STORY_BREAK.fullmatch(child)):
-                    literals.append(child)
-                elif name := _native_slot(child):
-                    token = f"⟦{name}:{len(slots) + 1:02}⟧"
-                    slots[token] = index
-                    literals.append(token)
-                    children.append(index)
-                else:
-                    break
-                index += 1
-            if index - start > 1 and any(type(item) is str and _visible_literal(item) for item in node[start:index]):
-                plan = TemplatePlan(list(path), node, start, index, slots, {}, True)
-                yield _native_entry(member, path, "".join(literals), context, plan)
-                for child in children:
-                    yield from _native_children(node[child], (*path, child), context, member, story=story)
-            else:
-                index = max(start + 1, index)
-                for child in range(start, index):
-                    yield from _native_children(node[child], (*path, child), context, member, story=story)
-            if after:
-                yield from after(node[start:index])
-
-
-def _native_children(node, path, context, member, *, story):
-    if type(node) is dict:
         if "option" in node:
             context = "Story choice text / " + context.partition(" / ")[2]
         for field in (*CONDITION_BRANCHES, "option", "options", "content"):
@@ -133,8 +101,35 @@ def _native_children(node, path, context, member, *, story):
         if node.get("action") == "Map":
             yield from _native_body(node.get("userInfo", {}).get("options"),
                                     (*path, "userInfo", "options"), context, member, story=story)
-    else:
-        yield from _native_body(node, path, context, member, story=story)
+        if after:
+            yield from after(node)
+    elif type(node) is list:
+        index = 0
+        while index < len(node):
+            start = index
+            slots, literals = {}, []
+            while index < len(node):
+                child = node[index]
+                if type(child) is str and not (story and _STORY_BREAK.fullmatch(child)):
+                    literals.append(child)
+                elif name := _native_slot(child):
+                    token = f"⟦{name}:{len(slots) + 1:02}⟧"
+                    slots[token] = index
+                    literals.append(token)
+                else:
+                    break
+                index += 1
+            if index - start > 1 and any(type(item) is str and _visible_literal(item) for item in node[start:index]):
+                plan = TemplatePlan(list(path), node, start, index, slots, {}, True)
+                yield _native_entry(member, path, "".join(literals), context, plan)
+                children = slots.values()
+            else:
+                index = max(start + 1, index)
+                children = range(start, index)
+            for child in children:
+                yield from _native_body(node[child], (*path, child), context, member, story=story)
+            if after:
+                yield from after(node[start:index])
 
 
 def _story_links(node):
@@ -146,13 +141,12 @@ def _story_links(node):
             value = node.get(field)
             if type(value) is str:
                 yield value
+        condition = node.get("condition")
+        debug = (type(condition) is dict and condition.get("func") == "FlagIsSet" and
+                 condition.get("params") in (["DEBUG"], ["DEBUG_TELEPORTERS"]))
         for field in (*CONDITION_BRANCHES, "sequence", "cycle", "random", "options", "content"):
-            child = node.get(field)
-            condition = node.get("condition")
-            if (field == "then" and type(condition) is dict and condition.get("func") == "FlagIsSet" and
-                    condition.get("params") in (["DEBUG"], ["DEBUG_TELEPORTERS"])):
-                continue
-            yield from _story_links(child)
+            if field in node and not (debug and field == "then"):
+                yield from _story_links(node[field])
         info = node.get("userInfo")
         if type(info) is dict:
             yield from _story_links(info.get("options"))
@@ -256,13 +250,11 @@ def _native_fight(doc, member):
 
     for name in ("name", "possessive"):
         yield from _native_body(doc.get(name), (name,), f"Combat opponent name / {name}", member)
+    base = ("situationContent",) if type(doc.get("situationContent")) is dict else ()
+    sections = at(doc, base)
     for name in _FIGHT_SECTIONS:
-        if type(doc.get("situationContent")) is dict:
-            path = ("situationContent", name)
-            section = doc["situationContent"].get(name)
-        else:
-            path = (name,)
-            section = doc.get(name)
+        path = (*base, name)
+        section = sections.get(name)
         if type(section) is not dict:
             yield from _native_body(section, path, f"Combat narrative / {name}", member)
             continue
@@ -309,7 +301,7 @@ def resolve_native_key(doc, adapter, key, *, member):
         if entry.row["key"] == key:
             return entry
     raise KeyError(key)
-_EFFECTS = {"divert", "action", "option", "linkPath", "doFuncs", "flagName", "set"}
+
 
 def _rows(root, route):
     file = root / route
@@ -317,48 +309,57 @@ def _rows(root, route):
     if not files:
         raise FileNotFoundError(file)
     for i, part in enumerate(files, 1):
-        if part != file and part.name != f"{file.stem}.__ptpart-{i:03}-of-{len(files):03}.json":
+        if part != file and (not part.match("*.__ptpart-???-of-???.json") or
+                             _shard_info(part.name) != (file.stem, i, len(files))):
             raise ValueError(f"Incomplete translation route: {route}")
-        rows = orjson.loads(part.read_bytes())
-        for row in rows:
+        for row in orjson.loads(part.read_bytes()):
+            _validate_row(row, route)
             row.pop("context", None)
+            row.setdefault("stage", 0)
             yield row
 
-def _story(main, ink):
+def _story(main, ink, dice_candidates=None):
     indexed = main.pop("indexed-content")
     stitches = {}
     for name, span in indexed["ranges"].items():
         start, length = map(int, span.split())
-        stitches[name] = orjson.loads(ink[start:start + length])
+        data = ink[start:start + length]
+        stitches[name] = orjson.loads(data)
+        # Only these slices can contain a Dice action, including JSON Unicode escapes.
+        if dice_candidates is not None and (b"Dice" in data or br"\u" in data):
+            dice_candidates.append(stitches[name])
     main["stitches"] = stitches
     return indexed
 
-def _encode_story(main, indexed):
+def _encode_document(member, main, indexed):
+    if indexed is None:
+        return {member: orjson.dumps(main)}
     ink = bytearray()
     for name, stitch in main.pop("stitches").items():
         data = orjson.dumps(stitch)
         indexed["ranges"][name] = f"{len(ink)} {len(data)}"
         ink.extend(data)
     main["indexed-content"] = indexed
-    return orjson.dumps(main), bytes(ink)
+    return {member: orjson.dumps(main), Path(member).with_suffix(".inkcontent").as_posix(): bytes(ink)}
 
 def _nested_dicts(node):
-    if type(node) is dict:
-        yield node
-        for child in node.values():
-            yield from _nested_dicts(child)
-    elif type(node) is list:
-        for child in node:
-            yield from _nested_dicts(child)
+    stack = [node]
+    while stack:
+        child = stack.pop()
+        if type(child) is dict:
+            yield child
+            stack.extend(reversed(child.values()))
+        elif type(child) is list:
+            stack.extend(reversed(child))
 
 def _target_knot(link):
     if type(link) is str and link.startswith(":"):
         return link[1:].partition(":")[0]
 
-def _dice_knots(stitches):
+def _dice_knots(stitches, candidates=None):
     seeds = {"how_to_play_dice", "default_dice_play"}
     outcomes = set()
-    for node in _nested_dicts(list(stitches.values())):
+    for node in _nested_dicts(list(stitches.values()) if candidates is None else candidates):
         if node.get("action") != "Dice":
             continue
         links = node.get("userInfo", {}).get("links", {})
@@ -366,9 +367,9 @@ def _dice_knots(stitches):
             seeds.update(_target_knot(link) for link in links.get(field, {}).values())
         outcomes.update(_target_knot(links.get(field)) for field in ("win", "lose"))
     internal = (seeds & stitches.keys()) - outcomes
-    pending = deque(internal)
+    pending = list(internal)
     while pending:
-        for node in _nested_dicts(stitches[pending.popleft()]):
+        for node in _nested_dicts(stitches[pending.pop()]):
             for field in ("linkPath", "divert"):
                 target = _target_knot(node.get(field))
                 if target in stitches and target not in outcomes and target not in internal:
@@ -379,10 +380,9 @@ def _dice_knots(stitches):
 def _walk(node, parts, path):
     steps = iter(parts)
     for raw in steps:
-        key = ALIASES.get(raw, raw)
         if type(node) is list:
-            key = int(key)
-        elif key not in node:
+            key = int(raw)
+        elif (key := ALIASES.get(raw, raw)) not in node:
             if raw.isdecimal():
                 node = node["content"]
                 path.append("content")
@@ -415,29 +415,27 @@ def _story_path(doc, names, key):
                 node = node["stitches"][candidate]
                 rest = rest[len(candidate) + 1:]
         return _walk(node, rest.split("_") if rest else (), path)
-    head, *parts = re.findall(r"[^.\[\]]+", key)
+    head, *parts = _PATH_PART.findall(key)
     if head in ("BB", "buildingBlocks"):
         return _walk(doc["buildingBlocks"], parts, ["buildingBlocks"])
     return _walk(doc["stitches"][head], parts, ["stitches", head])
 
 def _catalog(doc):
     paths = {}
-    if "pages" in doc:
-        for index, page in enumerate(doc["pages"]):
-            name = page["name"]
-            for suffix, field in (("", "description"), ("_summary", "summary"), ("_requirements", "requirements")):
-                paths[name + suffix] = ["pages", index, "bodyText" if name == "preface" else field]
-    if "categories" in doc:
-        for category, group in doc["categories"].items():
-            base = ["categories", category]
-            paths["_category_" + category] = base + ["name"]
-            for i, item in enumerate(group["items"]):
-                start = base + ["items", i]
-                name = item["name"]
-                paths.setdefault(name, start + ["name"])
-                paths.setdefault(name + "_plural", start + ["plural"])
-                paths.setdefault(name + "_resultText", start + ["usebutton", "resultText"])
-                paths.setdefault(name + "_useLabel", start + ["usebutton", "label"])
+    for index, page in enumerate(doc.get("pages", ())):
+        name = page["name"]
+        for suffix, field in (("", "description"), ("_summary", "summary"), ("_requirements", "requirements")):
+            paths[name + suffix] = ["pages", index, "bodyText" if name == "preface" else field]
+    for category, group in doc.get("categories", {}).items():
+        base = ["categories", category]
+        paths["_category_" + category] = base + ["name"]
+        for i, item in enumerate(group["items"]):
+            start = base + ["items", i]
+            name = item["name"]
+            paths.setdefault(name, start + ["name"])
+            paths.setdefault(name + "_plural", start + ["plural"])
+            paths.setdefault(name + "_resultText", start + ["usebutton", "resultText"])
+            paths.setdefault(name + "_useLabel", start + ["usebutton", "label"])
     return paths
 
 def _path(doc, adapter, key, lookup):
@@ -451,10 +449,10 @@ def _path(doc, adapter, key, lookup):
         return ["spirits", key.removesuffix("_name")]
     return lookup[key]
 
-def _has_effect(node):
-    if type(node) is dict:
-        return not _EFFECTS.isdisjoint(node) or any(map(_has_effect, node.values()))
-    return type(node) is list and any(map(_has_effect, node))
+def _has_effect(node, *, native):
+    return any(not _EFFECTS.isdisjoint(child) or
+               native and ("buildingBlock" in child or type(child.get("condition")) is dict)
+               for child in _nested_dicts(node))
 
 def _pure(node):
     if type(node) is str:
@@ -483,7 +481,7 @@ def _project(target, start, end, slots, literals):
                 if not value.strip():
                     space = True
                     continue
-                if not re.fullmatch(r"(?:<br>)+", value):
+                if not _BREAKS.fullmatch(value):
                     pending.append(i)
                     continue
                 cut = text.find(value)
@@ -504,10 +502,9 @@ def _project(target, start, end, slots, literals):
 def _keep_translated_literals(plan, tokens, literals):
     # Keep each literal with its preceding slot when the translated template moves slots.
     english = {previous: index for index, (previous, text) in enumerate(zip((None, *tokens), literals))
-               if untranslated_english(text)}
+               if _LATIN.search(text) and untranslated_english(text)}
     if not english:
         return literals
-    literals = literals.copy()
     start = plan.start
     for previous, stop in zip((None, *plan.slots), (*plan.slots.values(), plan.end)):
         if previous in english:
@@ -520,7 +517,7 @@ def _keep_translated_literals(plan, tokens, literals):
     return literals
 
 
-def _rewrite(plan, tokens, literals, *, has_effect=_has_effect):
+def _rewrite(plan, tokens, literals, *, native):
     target, start, end = plan.target, plan.start, plan.end
     slots, silent, body = plan.slots, plan.silent, plan.body
     slot_nodes = {token: target[slots[token]] for token in tokens}
@@ -536,25 +533,20 @@ def _rewrite(plan, tokens, literals, *, has_effect=_has_effect):
     if body:
         original_order = sorted(order)
         for position, index in enumerate(original_order):
-            if has_effect(target[index]) and (order[position] != index or
-                                              set(order[:position]) != set(original_order[:position])):
+            moved = order[position] != index or set(order[:position]) != set(original_order[:position])
+            if moved and _has_effect(target[index], native=native):
                 return None
     target[start:end] = [target[x] if type(x) is int else x for x in parts if x != ""]
     return slot_nodes
 
 
 def _mixed_issue(adapter, text):
+    if not _LATIN.search(text):
+        return
     if adapter == "fight" and mixed_english(text):
         return dict(kind="mixed_fight_english")
     if adapter == "story" and mixed_story_english(text):
         return dict(kind="mixed_story_english")
-
-
-def _report_untranslated_leaves(rewritten, report):
-    # The slot nodes survive the rewrite and carry any later nested edits.
-    for row, slot_nodes in rewritten:
-        if slots := [token for token, node in slot_nodes.items() if has_untranslated_leaf(node)]:
-            report(row, dict(kind="untranslated_template_leaf", slots=slots))
 
 
 _SLOTS = RENDER_KEYS | {"buildingBlock", "condition"}
@@ -586,9 +578,9 @@ def _word_edge(node, *, end):
 def _glue(node, *, alternatives=False):
     if type(node) is dict:
         for key, child in node.items():
-            if key in ("tag", "condition", "params", "doFuncs", "linkPath", "divert"):
+            if key in {"tag", "condition", "params", "doFuncs", "linkPath", "divert"}:
                 continue
-            if type(child) in (dict, list):
+            if type(child) is list or type(child) is dict:
                 _glue(child, alternatives=key in RENDER_KEYS)
             elif key in _TEXT_FIELDS and type(child) is str:
                 node[key] = clean_fragment(child)
@@ -596,10 +588,12 @@ def _glue(node, *, alternatives=False):
         has_chinese = None
         for i in range(len(node) - 1, -1, -1):
             child = node[i]
-            if type(child) in (dict, list):
+            if type(child) is list or type(child) is dict:
                 _glue(child)
                 continue
             if type(child) is not str or not child:
+                continue
+            if "<" not in child and not child[0].isspace() and not child[-1].isspace():
                 continue
             if alternatives:
                 node[i] = clean_fragment(child)
@@ -619,68 +613,79 @@ def _glue(node, *, alternatives=False):
                 del node[i]
 
 
-def _render(doc, adapter, rows, *, member=None):
-    lookup = list(doc["stitches"]) if adapter == "story" else _catalog(doc)
-    dice_knots = _dice_knots(doc["stitches"]) if adapter == "story" else set()
-    plans = []
-    writes = []
-    issues = []
+def _render(doc, adapter, rows, *, member=None, route=None, entries=None, dice_candidates=None):
+    native = entries is not None
+    story = adapter == "story" and not native
+    lookup = list(doc["stitches"]) if story else _catalog(doc)
+    dice_knots = _dice_knots(doc["stitches"], dice_candidates) if story else set()
+    plans, writes, issues = [], [], []
 
     def report(row, issue):
-        issues.append(dict(member=member, route=row.get("route"), key=row["key"], **issue))
+        issues.append(dict(member=member, route=route if native else row.get("route"), key=row["key"], **issue))
 
     for row in rows:
         key, text, stage = row["key"], row["translation"], row["stage"]
-        if full_key := template_key(key):
-            if stage > 0 and text:
-                plan = plan_template(doc, row, full_key, adapter)
-                if plan is None:
-                    raise ValueError(f"Source template mismatch: {key}")
-                tokens, literals, slot_issues = split_translation(text, plan.slots)
-                for issue in slot_issues:
-                    report(row, issue)
-                if issue := _mixed_issue(adapter, text):
-                    report(row, issue)
-                if untranslated_english(text):
-                    report(row, dict(kind="untranslated_template"))
-                elif not slot_issues:
-                    plans.append((plan, row, tokens, literals))
+        entry = entries.pop(key, None) if native else None
+        if native and (entry is None or entry.row["original"] != row["original"]):
+            raise ValueError(f"Source mismatch or duplicate row: {route}: {key}")
+        if stage < 0 or not stage and not text:
             continue
-        if not stage and not text or stage < 0 or ("spirits" in doc and key.endswith("_name")):
+        plan = entry.plan if native else None
+        if not native and (full_key := template_key(key)):
+            if not stage or not text:
+                continue
+            plan = plan_template(doc, row, full_key, adapter)
+            if plan is None:
+                raise ValueError(f"Source template mismatch: {key}")
+        if plan is not None:
+            if not text:
+                continue
+            tokens, literals, slot_issues = split_translation(text, plan.slots)
+            for issue in slot_issues:
+                report(row, issue)
+            if stage and (issue := _mixed_issue(adapter, text)):
+                report(row, issue)
+            if stage and untranslated_english(text):
+                report(row, dict(kind="untranslated_template"))
+            elif not slot_issues:
+                plans.append((plan, row, tokens, literals))
             continue
-        path = _path(doc, adapter, key, lookup)
+        if not native and "spirits" in doc and key.endswith("_name"):
+            continue
+        path = entry.path if native else _path(doc, adapter, key, lookup)
         target = at(doc, path[:-1])
         field = int(path[-1]) if type(target) is list else path[-1]
-        if target[field] != row["original"]:
+        if not native and target[field] != row["original"]:
             raise ValueError(f"Source mismatch: {key}")
         if dice_knots and field == "option" and path[0] == "stitches" and path[1] in dice_knots:
             continue
-        if stage > 0 and (issue := _mixed_issue(adapter, text)):
+        if stage and (issue := _mixed_issue(adapter, text)):
             report(row, issue)
-        if text.isspace():
-            text = ""
-        writes.append((target, field, text))
-        if adapter == "fight" and field in ("name", "possessive") and text.strip() and text != target[field]:
+        writes.append((target, field, "" if text.isspace() else text))
+        if (adapter == "fight" and field in ("name", "possessive") and (not native or len(path) == 1)
+                and text.strip() and text != target[field]):
             doc["proper"] = True
     for target, field, text in writes:
         target[field] = text
     replaced, rewritten = set(), []
-    for plan, row, tokens, literals in sorted(
-            plans, key=lambda entry: (entry[0].body, -len(entry[0].path), -entry[0].start)):
+    plans.sort(key=lambda entry: (entry[0].body, -len(entry[0].path), -entry[0].start))
+    for plan, row, tokens, literals in plans:
         target_id = id(plan.target)
         if plan.body and target_id in replaced:
             continue
         if ((not plan.body and not _pure(plan.target)) or
-                (slot_nodes := _rewrite(plan, tokens, literals)) is None):
+                (slot_nodes := _rewrite(plan, tokens, literals, native=native)) is None):
             report(row, dict(kind="effect_conflict"))
             continue
-        if slot_nodes and has_han(row["translation"]):
+        if slot_nodes and row["stage"] > 0 and has_han(row["translation"]):
             rewritten.append((row, slot_nodes))
         if not plan.body:
             replaced.add(target_id)
     if adapter in ("story", "fight") and (plans or writes):
         _glue(doc)
-    _report_untranslated_leaves(rewritten, report)
+    for row, nodes in rewritten:
+        if slots := [token for token, node in nodes.items() if has_untranslated_leaf(node)]:
+            report(row, dict(kind="untranslated_template_leaf", slots=slots))
     return issues
 
 
@@ -739,11 +744,8 @@ def _source_config(repo_root):
 def _documents(repo_root, *, config=None):
     if config is None:
         config = _source_config(repo_root)
-    docs = config["documents"]
-    paths = config["translation_paths"]
-    for index, (first, adapter, container, name) in enumerate(docs):
-        stop = docs[index + 1][0] if index + 1 < len(docs) else len(paths)
-        yield adapter, config["containers"][container], name, paths[first:stop]
+    for doc in config["documents"]:
+        yield doc["adapter"], doc["container"], doc["member"], doc["routes"]
 
 def native_documents(repo_root: Path, source_root: Path, *, volumes=(3, 4), kinds=("story", "fight")):
     """Yield (adapter, source member, translation route) for the chosen native volumes."""
@@ -768,69 +770,19 @@ def native_documents(repo_root: Path, source_root: Path, *, volumes=(3, 4), kind
                     yield "fight", f"{spec['fights']}/{file.name}", f"{route}/FightScenes/{file.name}"
 
 
-def read_native_document(source_root: Path, adapter, member):
+def read_native_document(source_root: Path, adapter, member, *, dice_candidates=None):
     """Read an original native document, expanding indexed story content."""
     source = source_root / member
     doc = orjson.loads(source.read_bytes())
-    indexed = _story(doc, source.with_suffix(".inkcontent").read_bytes()) if adapter == "story" else None
+    indexed = None
+    if adapter == "story":
+        indexed = _story(doc, source.with_suffix(".inkcontent").read_bytes(), dice_candidates)
     return doc, indexed
-
-
-def _native_effect(node):
-    if type(node) is dict:
-        return ("buildingBlock" in node or type(node.get("condition")) is dict or
-                not _EFFECTS.isdisjoint(node) or any(map(_native_effect, node.values())))
-    return type(node) is list and any(map(_native_effect, node))
 
 
 def _render_native(doc, adapter, rows, *, member, route):
     entries = {entry.row["key"]: entry for entry in native_entries(doc, adapter, member=member)}
-    issues, writes, plans = [], [], []
-    seen = set()
-
-    def report(key, issue):
-        issues.append(dict(member=member, route=route, key=key, **issue))
-
-    for row in rows:
-        key, text, stage = row["key"], row["translation"], row["stage"]
-        entry = entries.get(key)
-        if entry is None or entry.row["original"] != row["original"] or key in seen:
-            raise ValueError(f"Source mismatch or duplicate row: {route}: {key}")
-        seen.add(key)
-        if stage < 0 or stage == 0 and not text:
-            continue
-        if entry.plan is not None:
-            if not text:
-                continue
-            tokens, literals, slot_issues = split_translation(text, entry.plan.slots)
-            for issue in slot_issues:
-                report(key, issue)
-            if stage > 0 and untranslated_english(text):
-                report(key, dict(kind="untranslated_template"))
-            elif not slot_issues:
-                plans.append((entry, row, tokens, literals))
-        else:
-            target = at(doc, entry.path[:-1])
-            field = entry.path[-1]
-            writes.append((target, field, "" if text.isspace() else text))
-            if adapter == "fight" and entry.path in (("name",), ("possessive",)) and text.strip() and text != target[field]:
-                doc["proper"] = True
-        if stage > 0 and (issue := _mixed_issue(adapter, text)):
-            report(key, issue)
-
-    for target, field, text in writes:
-        target[field] = text
-    rewritten = []
-    for entry, row, tokens, literals in sorted(plans, key=lambda item: (-len(item[0].path), -item[0].start)):
-        slot_nodes = _rewrite(entry.plan, tokens, literals, has_effect=_native_effect)
-        if slot_nodes is None:
-            report(row["key"], dict(kind="effect_conflict"))
-        elif slot_nodes and row["stage"] > 0 and has_han(row["translation"]):
-            rewritten.append((row["key"], slot_nodes))
-    if writes or plans:
-        _glue(doc)
-    _report_untranslated_leaves(rewritten, report)
-    return issues
+    return _render(doc, adapter, rows, member=member, route=route, entries=entries)
 
 
 def _compile_native(source_root, native_root, spec):
@@ -838,30 +790,24 @@ def _compile_native(source_root, native_root, spec):
     doc, indexed = read_native_document(source_root, adapter, member)
     rows = list(_rows(native_root, route))
     issues = _render_native(doc, adapter, rows, member=member, route=route)
-    texts = [row["translation"] for row in rows]
-    if adapter == "story":
-        main, body = _encode_story(doc, indexed)
-        return {member: main, Path(member).with_suffix(".inkcontent").as_posix(): body}, texts, [], issues
-    return {member: orjson.dumps(doc)}, texts, [], issues
+    return _encode_document(member, doc, indexed), [row["translation"] for row in rows], [], issues
 
 
 def _compile(source, root, spec):
     adapter, folder, name, routes = spec
-    member = folder + "/" + name
-    data = (source / member).read_bytes()
-    rows = [dict(row, route=route) for route in routes for row in _rows(root, route)]
+    member = f"{folder}/{name}"
+    rows = []
+    for route in routes:
+        for row in _rows(root, route):
+            row["route"] = route
+            rows.append(row)
     texts = [row["translation"] for row in rows]
     if adapter == "html":
-        return {member: _credits(data, rows)}, texts, [], []
-    doc = orjson.loads(data)
-    if adapter == "story":
-        ink = Path(member).with_suffix(".inkcontent").as_posix()
-        indexed = _story(doc, (source / ink).read_bytes())
-    issues = _render(doc, adapter, rows, member=member)
-    if adapter == "story":
-        main, body = _encode_story(doc, indexed)
-        return {member: main, ink: body}, texts, [], issues
-    return {member: orjson.dumps(doc)}, texts, rows if name == "spirits.json" else [], issues
+        return {member: _credits((source / member).read_bytes(), rows)}, texts, [], []
+    dice_candidates = []
+    doc, indexed = read_native_document(source, adapter, member, dice_candidates=dice_candidates)
+    issues = _render(doc, adapter, rows, member=member, dice_candidates=dice_candidates)
+    return _encode_document(member, doc, indexed), texts, rows if name == "spirits.json" else [], issues
 
 
 def compile_locale(repo_root: Path, source_root: Path, utf8_root: Path, *,
@@ -876,15 +822,15 @@ def compile_locale(repo_root: Path, source_root: Path, utf8_root: Path, *,
     if not selected or any(str(volume) not in config.get("native_volumes", {}) for volume in native_volumes):
         raise ValueError(f"Unsupported locale volumes: {sorted(selected)}")
     legacy_folders = containers & {f"s{volume}{suffix}" for volume in legacy_volumes for suffix in ("", "_stub")}
-    docs = ([spec for spec in _documents(repo_root, config=config) if spec[1] in legacy_folders | {"common"}]
+    legacy_folders.add("common")
+    docs = ([spec for spec in _documents(repo_root, config=config) if spec[1] in legacy_folders]
             if legacy_volumes else [])
     native = list(native_documents(repo_root, source_root, volumes=native_volumes)) if native_volumes else []
-    ui_route = "common/native_ui.json"
     with ThreadPoolExecutor(max_workers=4) as pool:
         jobs = [pool.submit(_compile, source_root, root, spec) for spec in docs]
         jobs.extend(pool.submit(_compile_native, source_root, native_root or root, spec) for spec in native)
         try:
-            ui = list(_rows(root, ui_route))
+            ui = list(_rows(root, config["ui_route"]))
         except FileNotFoundError:
             if legacy_volumes:
                 raise

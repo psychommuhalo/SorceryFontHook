@@ -6,30 +6,24 @@ from typing import Any
 
 
 _FORMAT_SPEC = re.compile(
-    r"%(?:([1-9][0-9]*)\$)?([-+ #0']*)([0-9]*)(\.[0-9]*)?"
-    r"(hh|ll|[hlz])?([@diuoxXfFeEgGaAcsp])"
+    r"%%|%(?:([1-9][0-9]*)\$)?([-+ #0']*)[0-9]*(?:\.[0-9]*)?"
+    r"(hh|ll|[hlz])?([@diuoxXfFeEgGaAcsp])|%"
 )
 
 
 def has_format_arguments(text: str) -> bool:
-    for percent in re.finditer(r"%%|%", text):
-        if percent[0] == "%%":
-            continue
-        spec = _FORMAT_SPEC.match(text, percent.start())
-        if spec and (spec[6] not in "@csp" or not spec[2].strip("-")):
-            return True
-    return False
+    return any(spec[4] and (spec[4] not in "@csp" or not spec[2].strip("-"))
+               for spec in _FORMAT_SPEC.finditer(text))
 
 
 def _format_arguments(text: str) -> list[tuple[str | None, str]]:
     arguments = []
-    for percent in re.finditer(r"%%|%", text):
-        if percent[0] == "%%":
+    for match in _FORMAT_SPEC.finditer(text):
+        if match[0] == "%%":
             continue
-        match = _FORMAT_SPEC.match(text, percent.start())
-        if not match:
+        position, flags, length, conversion = match.groups()
+        if not conversion:
             raise ValueError("invalid or unsupported format specifier")
-        position, flags, _, _, length, conversion = match.groups()
         if conversion in "@csp" and flags.strip("-"):
             raise ValueError("invalid flags on a non-numeric format argument")
         if length and conversion not in "diuoxX":
