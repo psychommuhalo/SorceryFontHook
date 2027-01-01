@@ -232,13 +232,14 @@
   const volumeRoute = /^Sorcery([1-4])\//i;
   const remote = new Map();
   const pending = new Map();
+  let revision = 0;
   let baseUrl = '';
   let cacheDb;
 
-  function makeIndex(packed) {
+  function makeIndex(packed, bytes) {
     const prefixes = [];
     for (const [prefix, ids] of Object.entries(packed.groups)) for (const id of ids) prefixes[id] = prefix;
-    return { packed, prefixes, shards: [], keyInfo: new Map(), expandedEntries: new Map(), reverse: null };
+    return { packed, bytes, prefixes, shards: [], keyInfo: new Map(), expandedEntries: new Map(), reverse: null };
   }
 
   const embedded = makeIndex(data);
@@ -254,14 +255,15 @@
   }
 
   function loadShard(index, id) {
-    if (!index.shards[id]) {
-      const [, size, payload] = index.packed.shards[id];
-      index.shards[id] = { entries: new Map(decodePayload(size, payload)) };
-    }
-    return index.shards[id];
+    const cached = index.shards[id];
+    if (cached) return cached;
+    const [, size, payload] = index.packed.shards[id];
+    const shard = { entries: new Map(decodePayload(size, payload)) };
+    index.shards[id] = shard;
+    return shard;
   }
 
-  function keyLocation(index, key) {
+  function lookupEntry(index, key) {
     if (!index) return null;
     const dot = key.indexOf('.');
     if (dot < 0) return null;
@@ -270,7 +272,7 @@
     if (!Object.hasOwn(groups, prefix)) return null;
     const suffix = key.slice(dot + 1);
     for (const id of groups[prefix]) {
-      if (suffix <= shards[id][0]) return { id, suffix };
+      if (suffix <= shards[id][0]) return loadShard(index, id).entries.get(suffix);
     }
     return null;
   }
@@ -318,10 +320,7 @@
     const index = indexFor(key);
     const cached = index?.keyInfo.get(key);
     if (cached) return cached;
-    const location = keyLocation(index, key);
-    if (!location) return null;
-    const shard = loadShard(index, location.id);
-    const entry = shard.entries.get(location.suffix);
+    const entry = lookupEntry(index, key);
     if (!entry) return null;
 
     const { slots, expand, fixed } = readEntry(key, entry);
@@ -363,10 +362,7 @@
     const index = indexFor(key);
     const cached = index?.expandedEntries.get(key);
     if (cached) return cached;
-    const location = keyLocation(index, key);
-    if (!location) return null;
-    const shard = loadShard(index, location.id);
-    const entry = shard.entries.get(location.suffix);
+    const entry = lookupEntry(index, key);
     if (!entry) return null;
 
     const { slots, expand, fixed } = readEntry(key, entry);
@@ -418,8 +414,11 @@
     return (crc ^ -1) >>> 0;
   }
 
-  function readVolume(buffer, volume) {
+  function readVolume(buffer, volume, previous) {
     const bytes = new Uint8Array(buffer);
+    if (previous?.bytes.length === bytes.length && bytes.every((byte, i) => byte === previous.bytes[i])) {
+      return previous;
+    }
     const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
     const end = bytes.length - 4;
     const fail = () => new Error('卷拓扑文件有误（S' + volume + '）');
@@ -452,7 +451,7 @@
     packed.shards = packed.shards.map(([last, size, length]) => [last, ...payload(size, length)]);
     packed.reverse = payload(...packed.reverse);
     if (offset !== end) throw fail();
-    return makeIndex(packed);
+    return makeIndex(packed, bytes);
   }
 
   function normalizeBaseUrl(value) {
@@ -467,10 +466,10 @@
     const next = normalizeBaseUrl(value);
     if (next === baseUrl) return;
     baseUrl = next;
+    if (remote.size) revision++;
     remote.clear();
     for (const work of pending.values()) work.controller.abort();
     pending.clear();
-    namespace.topology = { ...api };
   }
 
   function openCache() {
@@ -499,11 +498,13 @@
   }
 
   async function readRemote(url, volume, signal, refresh) {
-    const cached = await cacheRequest(url);
-    signal.throwIfAborted();
     let fallback = remote.get(volume);
-    if (cached) {
-      try { fallback ??= readVolume(cached, volume); } catch (_) { /* refresh invalid cache */ }
+    if (!fallback) {
+      const cached = await cacheRequest(url);
+      signal.throwIfAborted();
+      if (cached) {
+        try { fallback = readVolume(cached, volume); } catch (_) { /* refresh invalid cache */ }
+      }
     }
     if (fallback && !refresh) return fallback;
     try {
@@ -511,8 +512,8 @@
       if (!response.ok) throw new Error('HTTP ' + response.status);
       const bytes = await response.arrayBuffer();
       signal.throwIfAborted();
-      const index = readVolume(bytes, volume);
-      await cacheRequest(url, bytes);
+      const index = readVolume(bytes, volume, fallback);
+      if (index !== fallback) await cacheRequest(url, bytes);
       return index;
     } catch (error) {
       signal.throwIfAborted();
@@ -521,7 +522,7 @@
     }
   }
 
-  async function loadVolume(volume, { signal, refresh }) {
+  async function loadVolume(volume, { signal, refresh } = {}) {
     signal?.throwIfAborted();
     if (remote.has(volume) && !refresh) return;
     if (!baseUrl) throw new Error('请在设置中填写卷拓扑地址（S' + volume + '）');
@@ -532,8 +533,9 @@
       pending.set(volume, work);
       work.promise = readRemote(baseUrl + 'topology-s' + volume + '.bin', volume, controller.signal, refresh).then(index => {
         controller.signal.throwIfAborted();
-        if (remote.has(volume) && remote.get(volume) !== index) namespace.topology = { ...api };
+        if (remote.get(volume) === index) return;
         remote.set(volume, index);
+        revision++;
       }).finally(() => {
         if (pending.get(volume) === work) pending.delete(volume);
       });
@@ -568,14 +570,14 @@
   }
 
   const api = {
+    get revision() { return revision; },
     configure,
     normalizeBaseUrl,
     ensureForRows,
+    loadVolume,
     volumeOf,
     has(key) {
-      const index = indexFor(key);
-      const location = keyLocation(index, key);
-      return location !== null && loadShard(index, location.id).entries.has(location.suffix);
+      return lookupEntry(indexFor(key), key) != null;
     },
     get,
     keysOf,
