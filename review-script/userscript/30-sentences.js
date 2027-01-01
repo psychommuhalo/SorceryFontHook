@@ -6,7 +6,6 @@
   const api = factory(root);
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (root) {
-    root.SorceryParaTranzSentences = api;
     const namespace = root.SorceryParaTranz || (root.SorceryParaTranz = {});
     namespace.sentences = api;
   }
@@ -16,8 +15,9 @@
   const { normalizeRoute, physicalRoute, decodeHtmlEntities, matchingBrace, isBranchOpening, compositeKey,
     parseBraceExpr, serializeBraceExpr, rowIdentity: identityOf, rowIdentityKey, sameRow: compareRows } =
     host.SorceryParaTranz?.core || require('./15-core.js');
-  const topology = host.SorceryParaTranz?.topology
+  const initialTopology = host.SorceryParaTranz?.topology
     || (typeof require === 'function' ? require('./28-topology-runtime.js') : null);
+  const currentTopology = () => host.SorceryParaTranz?.topology || initialTopology;
   const canonicalLogicalRoute = value => normalizeRoute(value).toLowerCase();
   const TOKEN_PATTERN = /⟦[^⟦⟧]+⟧/;
   const TOKEN_RE = new RegExp(TOKEN_PATTERN.source, 'g');
@@ -37,6 +37,13 @@
     'Source expression', 'Source ordinal', 'Source slots', 'Source literal', 'Source statement effects', 'Source frame', 'Template members',
     'Template owners', 'Template slot sources', 'Source fingerprint', 'Source guards', 'Source pointers', 'sourceWindow'];
   const CONTEXT_MACHINE_HEADER_RE = new RegExp('^(?:' + CONTEXT_MACHINE_HEADERS.join('|') + ')\\s*[:：]', 'i');
+  const CONTEXT_LINES = /(\r\n|\r|\n)/;
+  const SLOT_HEADER = /^(?:Slots|包含叶子|包含槽位)\s*[:：]/i;
+  const OWNER_TOKEN = /^所属槽位\s*[:：]\s*(⟦[^⟦⟧]+⟧)/;
+  const OWNER_SLOTS = /所属槽位[^\S\r\n]*[:：][^\S\r\n]*(⟦[^⟦⟧\r\n]+⟧)/g;
+  const DECLARED_ROOT = /(?:^|[\r\n])[ \t]*(?:Source pointer|Template members)\s*:/i;
+  const DECLARED_LINKS = /Template (?:members|owners):/;
+  const NUMERIC_ROUTE = /^\d+$/;
   const CONTEXT_DISPLAY_HEADERS = new Set(['legacy seed', 'parent template', 'slots', '槽位', '例句', '空值例句',
     '包含', '包含叶子', '包含槽位', '上文', '下文', '所属槽位', '所属块']);
 
@@ -283,8 +290,9 @@
     const original = rowOriginal(row);
     const key = rowKey(row);
     const cached = rowContexts.get(row);
-    if (cached?.raw === raw && cached.original === original && cached.key === key) return cached.parsed;
-    const physicalLines = raw.split(/(\r\n|\r|\n)/);
+    const template = isTemplateKeyFast(key);
+    if (cached?.raw === raw && cached.original === original && cached.key === key && cached.template === template) return cached.parsed;
+    const physicalLines = raw.split(CONTEXT_LINES);
     let fullSentence = '';
     let fullSentenceDecoded = false;
     let sourceExpression = '';
@@ -344,7 +352,7 @@
       }
       // Compact uploads retain the visible slot expressions under 包含槽位;
       // older exports use Slots or 包含叶子 for the same source-only field.
-      if (/^(?:Slots|包含叶子|包含槽位)\s*[:：]/i.test(trimmed)) {
+      if (SLOT_HEADER.test(trimmed)) {
         inSlots = true;
         continue;
       }
@@ -358,7 +366,7 @@
           if (target && !targetSlots.some(slot => slot.token === target.token)) targetSlots.push(target);
         }
       }
-      const ownerToken = /^所属槽位\s*[:：]\s*(⟦[^⟦⟧]+⟧)/.exec(trimmed)?.[1];
+      const ownerToken = OWNER_TOKEN.exec(trimmed)?.[1];
       if (ownerToken && !ownerTokens.includes(ownerToken)) ownerTokens.push(ownerToken);
     }
     fullSentence = safeSourceExpression(fullSentence || field(row, ['fullSentence', 'full_sentence', 'completeSentence', 'sentence'], ''));
@@ -372,7 +380,6 @@
     const sourceValue = field(row, ['original', 'source'], '');
     const physicalSource = text(sourceValue);
     const originalTokens = tokenList(original);
-    const template = isTemplateKeyFast(key);
     if (!template && !originalTokens.length
       && !metadata.sourceWindow && !Array.isArray(metadata.templateMembers)
       && !Array.isArray(metadata.templateOwners)
@@ -431,7 +438,7 @@
       isBodyTemplate: Boolean(sourceExpression || slots.length
         || (template && (targetSlots.length || metadata.sourcePointer || Array.isArray(metadata.templateOwners)))),
     };
-    if (row === rowOrContext) rowContexts.set(row, { raw, original, key, parsed });
+    if (row === rowOrContext) rowContexts.set(row, { raw, original, key, template, parsed });
     return parsed;
   }
 
@@ -593,7 +600,10 @@
 
   function isTemplateKeyFast(key) {
     const len = key.length;
-    if (key[0] === '/' && topology?.volumeOf?.(key)) return topology.has(key);
+    if (key[0] === '/') {
+      const topology = currentTopology();
+      if (topology?.volumeOf?.(key)) return topology.has(key);
+    }
     return (len >= 8 && key.charCodeAt(len - 1) === 95 && key.charCodeAt(len - 2) === 95 && TEMPLATE_SUFFIX_RE.test(key))
       || Boolean(clippedBodyKey(key));
   }
@@ -869,6 +879,8 @@
   }
 
   const fastIndexes = new WeakMap();
+  const fileIndexes = new WeakMap();
+  const indexFiles = new WeakMap();
   const EMPTY_ROWS = [];
   const BLOCK_KEY = /(?:^|\.)buildingBlocks\.([^.[\]]+)/;
   const BODY_WINDOW = /\.(\d+)-(\d+)\.root[^.]*\.__body_template__$/;
@@ -966,30 +978,20 @@
     };
   }
 
-  function addRouteRow(singleRoute, singleMap, multiMap, route, key, row) {
-    if (singleRoute) {
-      addFastRow(singleMap, key, row);
-      return;
-    }
-    let map = multiMap.get(route);
-    if (!map) multiMap.set(route, map = new Map());
+  function addRouteRow(routes, route, key, row) {
+    let map = routes.get(route);
+    if (!map) routes.set(route, map = new Map());
     addFastRow(map, key, row);
   }
 
-  function lookupRouteEntry(singleRoute, onlyRoute, singleMap, multiMap, route, key) {
-    if (singleRoute) return route === onlyRoute ? singleMap.get(key) : undefined;
-    const map = multiMap.get(route);
-    return map ? map.get(key) : undefined;
-  }
-
   function lookupByRouteKey(index, route, key) {
-    if (!index._keysBuilt) ensureKeyIndex(index);
-    return lookupRouteEntry(index.singleRoute, index.onlyRoute, index._byKey, index._byRouteAndKey, route, key);
+    if (index.singleRoute) return route === index.onlyRoute ? index.byKey.get(key) : undefined;
+    return index._byRouteAndKey.get(route)?.get(key);
   }
 
   function isTopoPrefix(key) {
     const c = key.charCodeAt(0);
-    if (c === 47) return Boolean(topology?.volumeOf?.(key));
+    if (c === 47) return Boolean(currentTopology()?.volumeOf?.(key));
     if (c === 115) {
       const c1 = key.charCodeAt(1);
       return (c1 === 49 || c1 === 50) && key.charCodeAt(2) === 46;
@@ -1001,7 +1003,7 @@
     let pos = 0;
     const len = key.length;
     const c0 = key.charCodeAt(0);
-    if (c0 === 47 && topology?.volumeOf?.(key)) {
+    if (c0 === 47 && currentTopology()?.volumeOf?.(key)) {
       const end = key.indexOf('.json');
       return end >= 0 ? key.slice(0, end + 5) : key.slice(0, key.lastIndexOf('@'));
     }
@@ -1032,10 +1034,6 @@
     return start === 0 && end === len ? key : key.slice(start, end);
   }
 
-  function ensureKeyIndex(index) {
-    return index._byKey;
-  }
-
   function extractOwnerLabels(raw) {
     const labels = [];
     for (let pos = raw.indexOf('所属模板'); pos >= 0; pos = raw.indexOf('所属模板', pos + 4)) {
@@ -1059,161 +1057,78 @@
     return labels;
   }
 
+  function routeOf(index, row) {
+    return index.singleRoute ? index.onlyRoute : index.routes[index.rowPos.get(row)] || '';
+  }
+
+  function matchesOwnerRoute(route, ownerRoute) {
+    return !route || route === ownerRoute || route.endsWith('/' + ownerRoute) || NUMERIC_ROUTE.test(route);
+  }
+
+  const decodedSourceKey = value => sourceKey(value.includes('&') ? decodeHtmlEntities(value) : value);
+
+  function skeletonOwners(index, route, row, label, raw) {
+    const skeleton = decodedSourceKey(label);
+    const tokens = tokenList(skeleton);
+    if (!tokens.length) return EMPTY_ROWS;
+    for (const match of raw.matchAll(OWNER_SLOTS)) {
+      if (!tokens.includes(match[1])) continue;
+      if (!index.rootsBySource) {
+        index.rootsBySource = new Map();
+        for (const root of index.roots) {
+          addRouteRow(index.rootsBySource, routeOf(index, root), sourceKey(rowOriginal(root)), root);
+        }
+      }
+      const roots = index.rootsBySource.get(route);
+      return roots ? fastRows(roots, skeleton).filter(root => compactOwnerContains(root, row)) : EMPTY_ROWS;
+    }
+    return EMPTY_ROWS;
+  }
+
+  // Duplicate keys and ancestor claims only need the labels on the candidate row.
+  function ownersForRow(index, row) {
+    if (index._claimsBuilt) return index._exactCompactOwners.get(row);
+    const linked = index.topologyOwners.get(row);
+    const raw = rawContext(row);
+    if (!linked && !raw.includes('所属模板')) return;
+    const owners = new Set(fastRows(index.topologyOwners, row));
+    const route = routeOf(index, row);
+    for (const label of extractOwnerLabels(raw)) {
+      const ref = compactOwnerReference(label);
+      if (ref && (!ref.route || !matchesOwnerRoute(route, ref.route))) continue;
+      const found = lookupByRouteKey(index, route, ref ? ref.key : label);
+      let matches = Array.isArray(found) ? found : found ? [found] : EMPTY_ROWS;
+      if (ref?.original != null) {
+        matches = matches.filter(root => decodedSourceKey(rowOriginal(root)) === ref.original);
+      } else if (!ref && !found && raw.includes('所属槽位')) {
+        matches = skeletonOwners(index, route, row, label, raw);
+      }
+      if (matches.length === 1 && matches[0] !== row && isTemplateRow(matches[0])) owners.add(matches[0]);
+    }
+    return owners.size ? owners : undefined;
+  }
+
   function ensureCompactClaims(index) {
     if (index._claimsBuilt) return index._exactCompactOwners;
     ensureAllTopologyLinked(index);
-    index._claimsBuilt = true;
-    const { singleRoute, onlyRoute, roots, byPosition } = index;
-    const routeOf = row => singleRoute ? onlyRoute : (index.routes[index.rowPos.get(row)] || '');
-    const exactCompactOwners = index._exactCompactOwners = new Map();
-    const membersByRoot = index._membersByRoot = new Map();
-    const ownersByMember = index._ownersByMember = new Map();
-    const connect = (owner, row) => {
-      addFastRow(membersByRoot, owner, row);
-      addFastRow(ownersByMember, row, owner);
-    };
-    // Seed exactCompactOwners and graph edges from already-linked topology owners.
-    for (const [member, rawOwners] of index.topologyOwners) {
-      const set = new Set();
-      if (Array.isArray(rawOwners)) {
-        for (let i = 0; i < rawOwners.length; i++) {
-          set.add(rawOwners[i]);
-          connect(rawOwners[i], member);
-        }
-      } else {
-        set.add(rawOwners);
-        connect(rawOwners, member);
-      }
-      exactCompactOwners.set(member, set);
-    }
-    let rootsSingle = index._rootsSingle;
-    let rootsMulti = index._rootsMulti;
-    const ensureRootsIndex = () => {
-      if (rootsSingle || rootsMulti) return;
-      rootsSingle = singleRoute ? new Map() : null;
-      rootsMulti = singleRoute ? null : new Map();
-      for (let i = 0; i < roots.length; i++) {
-        const root = roots[i];
-        const key = typeof root.key === 'string' ? root.key.trim() : rowKey(root);
-        addRouteRow(singleRoute, rootsSingle, rootsMulti, routeOf(root), key, root);
-      }
-    };
-    const lookupRoot = (route, key) => lookupRouteEntry(singleRoute, onlyRoute, rootsSingle, rootsMulti, route, key);
-    let indexedOriginals = false;
-    let rootsByOrigSingle = null;
-    let rootsByOrigMulti = null;
-    const decodedSourceKey = value => sourceKey(value.includes('&') ? decodeHtmlEntities(value) : value);
-    const qualifiedReferences = new Map();
-    const ownerByLabel = new Map();
-    for (let posIdx = 0; posIdx < byPosition.length; posIdx++) {
-      const row = byPosition[posIdx];
+    const claims = new Map();
+    const membersByRoot = new Map();
+    const ownersByMember = new Map();
+    for (const row of index.byPosition) {
       if (!row) continue;
-      const raw = typeof row.context === 'string' ? row.context : text(row.context?.raw || row.rowContext);
-      if (!raw) continue;
-      const pos = raw.indexOf('所属模板');
-      if (pos < 0) continue;
-      if (index.topologyOwners.has(row)) {
-        const existing = exactCompactOwners.get(row);
-        if (existing?.size === 1) {
-          const only = existing.values().next().value;
-          const onlyKey = typeof only.key === 'string' ? only.key.trim() : rowKey(only);
-          if (raw.indexOf('所属模板', pos + 4) < 0) {
-            let end = raw.indexOf('\n', pos + 4);
-            if (end < 0) end = raw.length;
-            if (end > pos && raw.charCodeAt(end - 1) === 13) end--;
-            const sep = raw.indexOf('::', pos + 4);
-            if (sep >= 0 && sep < end) {
-              const keyStart = sep + 2;
-              const sep2 = raw.indexOf('::', keyStart);
-              const keyEnd = sep2 >= 0 && sep2 < end ? sep2 : end;
-              if ((keyEnd - keyStart === onlyKey.length && raw.startsWith(onlyKey, keyStart))
-                || raw.slice(keyStart, keyEnd).trim() === onlyKey) continue;
-            } else {
-              let colon = pos + 4;
-              while (colon < end && (raw.charCodeAt(colon) === 32 || raw.charCodeAt(colon) === 9)) colon++;
-              const ch = raw.charCodeAt(colon);
-              if (ch === 58 || ch === 65306) {
-                const labelStart = colon + 1;
-                const onlyOrig = rowOriginal(only);
-                if ((end - labelStart === onlyKey.length && raw.startsWith(onlyKey, labelStart))
-                  || (end - labelStart === onlyOrig.length && raw.startsWith(onlyOrig, labelStart))) continue;
-                const trimmed = raw.slice(labelStart, end).trim();
-                if (trimmed === onlyKey || trimmed === onlyOrig) continue;
-              }
-            }
-          }
-        }
-      }
-      const labels = extractOwnerLabels(raw);
-      if (!labels.length) continue;
-      ensureRootsIndex();
-      const route = routeOf(row);
-      let owners;
-      for (let li = 0; li < labels.length; li++) {
-        const label = labels[li];
-        let reference = qualifiedReferences.get(label);
-        if (reference === undefined) qualifiedReferences.set(label, reference = compactOwnerReference(label));
-        let matches;
-        if (reference) {
-          let indexed = ownerByLabel.get(route);
-          if (!indexed) ownerByLabel.set(route, indexed = new Map());
-          matches = indexed.get(label);
-          if (!matches) {
-            const ownerRoute = reference.route;
-            if (!ownerRoute || (route && route !== ownerRoute && !route.endsWith('/' + ownerRoute)
-              && !/^\d+$/.test(route))) {
-              matches = EMPTY_ROWS;
-            } else {
-              const found = lookupRoot(route, reference.key);
-              matches = Array.isArray(found) ? found : found ? [found] : EMPTY_ROWS;
-              if (reference.original !== null)
-                matches = matches.filter(root => decodedSourceKey(rowOriginal(root)) === reference.original);
-            }
-            indexed.set(label, matches);
-          }
-        } else {
-          const found = lookupRoot(route, label);
-          matches = Array.isArray(found) ? found : found ? [found] : EMPTY_ROWS;
-          if (!matches.length) {
-            const tokens = raw.includes('所属槽位')
-              ? Array.from(raw.matchAll(/所属槽位[^\S\r\n]*[:：][^\S\r\n]*(⟦[^⟦⟧\r\n]+⟧)/g), match => match[1]) : EMPTY_ROWS;
-            const skeleton = decodedSourceKey(label);
-            const skeletonTokens = tokenList(skeleton);
-            if (tokens.some(token => skeletonTokens.includes(token))) {
-              if (!indexedOriginals) {
-                rootsByOrigSingle = singleRoute ? new Map() : null;
-                rootsByOrigMulti = singleRoute ? null : new Map();
-                for (let ri = 0; ri < roots.length; ri++) {
-                  const root = roots[ri];
-                  addRouteRow(singleRoute, rootsByOrigSingle, rootsByOrigMulti,
-                    routeOf(root), sourceKey(rowOriginal(root)), root);
-                }
-                indexedOriginals = true;
-              }
-              const byOrig = lookupRouteEntry(singleRoute, onlyRoute, rootsByOrigSingle, rootsByOrigMulti, route, skeleton);
-              const list = Array.isArray(byOrig) ? byOrig : byOrig ? [byOrig] : EMPTY_ROWS;
-              matches = list.filter(root => compactOwnerContains(root, row));
-            }
-          }
-        }
-        if (matches?.length !== 1 || matches[0] === row || owners?.has(matches[0])) continue;
-        owners ??= new Set();
-        owners.add(matches[0]);
-        connect(matches[0], row);
-      }
-      if (owners) {
-        const existing = exactCompactOwners.get(row);
-        if (existing) {
-          for (const o of owners) existing.add(o);
-        } else {
-          exactCompactOwners.set(row, owners);
-        }
+      const owners = ownersForRow(index, row);
+      if (!owners) continue;
+      claims.set(row, owners);
+      for (const owner of owners) {
+        addFastRow(membersByRoot, owner, row);
+        addFastRow(ownersByMember, row, owner);
       }
     }
-    Object.defineProperty(index, 'exactCompactOwners', {
-      value: exactCompactOwners, writable: true, enumerable: true, configurable: true,
-    });
-    return exactCompactOwners;
+    index._membersByRoot = membersByRoot;
+    index._ownersByMember = ownersByMember;
+    index._claimsBuilt = true;
+    index._exactCompactOwners = claims;
+    return claims;
   }
 
   function ensureCompactGroups(index) {
@@ -1284,6 +1199,7 @@
   }
 
   function linkOneTopoTree(index, root, route, topoKeys, seen) {
+    const topology = currentTopology();
     const topoOwners = index.topologyOwners;
     const children = topoKeys.children;
     for (let i = 0; i < children.length; i++) {
@@ -1315,36 +1231,57 @@
   function ensureTopoBlock(index, block) {
     if (index._topoLinkedAll || index._linkedBlocks.has(block)) return;
     index._linkedBlocks.add(block);
-    if (!topology || !index._hasTopoCandidate) return;
+    if (!currentTopology() || !index._hasTopoCandidate) return;
     const bucket = ensureTopoBuckets(index).get(block);
     if (!bucket || !bucket.length) return;
     for (const root of bucket) {
-      const route = index.singleRoute ? index.onlyRoute : (index.routes[index.rowPos.get(root)] || '');
-      linkTopoRoot(index, root, route, rowKey(root));
+      linkTopoRoot(index, root, routeOf(index, root), rowKey(root));
     }
+  }
+
+  function topologyKeys(root, key) {
+    const topology = currentTopology();
+    const raw = rawContext(root);
+    if ((raw.includes('Source pointer') || raw.includes('Template members')) && DECLARED_ROOT.test(raw)) return;
+    const topoKeys = topology.keysOf ? topology.keysOf(key) : topology.get(key);
+    if (topoKeys && countTokens(rowOriginal(root)) === (topoKeys.slotCount ?? topoKeys.slots?.length)) return topoKeys;
   }
 
   function linkTopoRoot(index, root, route, key) {
     if (index.topologyRoots.has(root)) return;
-    const raw = typeof root.context === 'string' ? root.context : text(root.context?.raw || root.rowContext);
-    if (raw && (raw.indexOf('Source pointer') >= 0 || raw.indexOf('Template members') >= 0)
-      && /(?:^|[\r\n])[ \t]*(?:Source pointer|Template members)\s*:/i.test(raw)) return;
-    const topoKeys = topology.keysOf ? topology.keysOf(key) : topology.get(key);
-    if (topoKeys && countTokens(rowOriginal(root)) === (topoKeys.slotCount ?? topoKeys.slots?.length)) {
-      index.topologyRoots.add(root);
-      linkOneTopoTree(index, root, route, topoKeys, null);
+    const keys = topologyKeys(root, key);
+    if (!keys) return;
+    index.topologyRoots.add(root);
+    linkOneTopoTree(index, root, route, keys, null);
+  }
+
+  function needsDeclaredContext(index, row) {
+    if (!index.roots.length) return false;
+    if (!index._hasTopoCandidate || !currentTopology()) return true;
+    // An unowned literal in a compiled file does not require parsing its siblings.
+    if (!index.uncoveredRoutes) {
+      const uncovered = new Set();
+      for (const root of index.roots) {
+        if (index.topologyRoots.has(root)) continue;
+        const route = routeOf(index, root);
+        if (uncovered.has(route)) continue;
+        const key = rowKey(root);
+        if (!isTopoPrefix(key) || !topologyKeys(root, key)) uncovered.add(route);
+      }
+      index.uncoveredRoutes = uncovered;
     }
+    return index.uncoveredRoutes.has(routeOf(index, row));
   }
 
   function linkNativeOwners(index, row, key) {
-    const route = index.singleRoute ? index.onlyRoute : (index.routes[index.rowPos.get(row)] || '');
+    const route = routeOf(index, row);
     const seen = new Set([key]);
     const stack = [key];
     while (stack.length) {
       const current = stack.pop();
       const match = lookupTopoChildRoot(index, route, current);
       if (match && !Array.isArray(match)) linkTopoRoot(index, match, route, current);
-      for (const owner of topology.ownersOf(current) || EMPTY_ROWS) {
+      for (const owner of currentTopology().ownersOf(current) || EMPTY_ROWS) {
         if (seen.has(owner)) continue;
         seen.add(owner);
         stack.push(owner);
@@ -1354,7 +1291,7 @@
 
   function ensureAllTopologyLinked(index) {
     if (index._topoLinkedAll) return;
-    if (topology && index._hasTopoCandidate) {
+    if (currentTopology() && index._hasTopoCandidate) {
       const buckets = ensureTopoBuckets(index);
       for (const block of buckets.keys()) ensureTopoBlock(index, block);
     }
@@ -1365,66 +1302,16 @@
     const len = rows.length;
     let byPosition = file ? new Array(len) : rows;
     let copiedPos = Boolean(file);
-    let rowPosMap = null;
-    let posSmall = null;
-    let posMisses = 0;
+    const topology = currentTopology();
+    const revision = topology?.revision;
+    const rowPos = new Map();
     const byKey = new Map();
     const keylessByOccurrence = new Map();
-    const buildRowPosMap = () => {
-      if (rowPosMap) return rowPosMap;
-      rowPosMap = new Map();
-      for (let i = 0; i < byPosition.length; i++) {
-        const r = byPosition[i];
-        if (r) rowPosMap.set(r, i);
-      }
-      return rowPosMap;
-    };
     const index = {
       rows, byKey, _byKey: byKey, _byRouteAndKey: null,
       keylessByOccurrence, _keylessByOccurrence: keylessByOccurrence, _keysBuilt: true,
       singleRoute: true, onlyRoute: '',
-      rowPos: {
-        has(row) {
-          if (!row || typeof row !== 'object') return false;
-          const ri = row.__rowIndex;
-          if (typeof ri === 'number' && byPosition[ri] === row) return true;
-          if (rowPosMap) return rowPosMap.has(row);
-          const k = rowKey(row);
-          if (k) {
-            const hit = byKey.get(k);
-            return hit === row || (Array.isArray(hit) && hit.indexOf(row) >= 0);
-          }
-          if (posSmall && posSmall.has(row)) return true;
-          if (posMisses >= 16) return buildRowPosMap().has(row);
-          posMisses += 1;
-          const p = byPosition.indexOf(row);
-          if (p >= 0) {
-            (posSmall || (posSmall = new Map())).set(row, p);
-            return true;
-          }
-          return false;
-        },
-        get(row) {
-          if (!row || typeof row !== 'object') return undefined;
-          const ri = row.__rowIndex;
-          if (typeof ri === 'number' && byPosition[ri] === row) return ri;
-          if (rowPosMap) return rowPosMap.get(row);
-          if (posSmall && posSmall.has(row)) return posSmall.get(row);
-          const k = rowKey(row);
-          if (k) {
-            const hit = byKey.get(k);
-            if (hit !== row && (!Array.isArray(hit) || hit.indexOf(row) < 0)) return undefined;
-          }
-          if (posMisses >= 16) return buildRowPosMap().get(row);
-          posMisses += 1;
-          const p = byPosition.indexOf(row);
-          if (p >= 0) {
-            (posSmall || (posSmall = new Map())).set(row, p);
-            return p;
-          }
-          return undefined;
-        },
-      },
+      rowPos,
       topologyRoots: new Set(), topologyOwners: new Map(),
       roots: [],
       _topoLinkedAll: false, _linkedBlocks: new Set(), _topoBuckets: null,
@@ -1433,8 +1320,11 @@
       _rootsSingle: null, _rootsMulti: null,
       _membersByRoot: null, _ownersByMember: null,
       byPosition, routes: null,
-      rendered: new WeakMap(), versions: new WeakMap(), valid: true, count: 0, version: 0,
-      invalidate() { index.valid = false; },
+      rendered: new WeakMap(), versions: new WeakMap(), count: 0, version: 0,
+      get valid() {
+        return indexFiles.has(index) && rows.length === len && topology === currentTopology() && topology?.revision === revision;
+      },
+      invalidate() { indexFiles.delete(index); },
       get byId() {
         const map = new Map();
         for (let i = 0; i < byPosition.length; i++) {
@@ -1496,6 +1386,7 @@
           }
         }
       }
+      rowPos.set(row, position);
       if (routeState === 0) {
         onlyRoute = route;
         routeState = 1;
@@ -1517,14 +1408,10 @@
       } else if (routeState === 2) {
         index.routes[position] = route;
       }
-      const rawKey = row.key;
-      const key = typeof rawKey === 'string' ? trimAsciiFast(rawKey) : (rawKey == null ? '' : text(rawKey).trim());
+      const key = rowKey(row);
       if (key) {
-        const existing = byKey.get(key);
-        if (existing === undefined) byKey.set(key, row);
-        else if (Array.isArray(existing)) existing.push(row);
-        else byKey.set(key, [existing, row]);
-        if (routeState === 2) addRouteRow(false, null, byRouteAndKey, route, key, row);
+        addFastRow(byKey, key, row);
+        if (routeState === 2) addRouteRow(byRouteAndKey, route, key, row);
         if (isTemplateKeyFast(key)) {
           roots.push(row);
           if (isTopoPrefix(key)) {
@@ -1545,6 +1432,7 @@
     index.count = count;
     index._hasTopoCandidate = hasTopoCandidate;
     index._hasS1LocRoots = hasS1LocRoots;
+    indexFiles.set(index, file);
     return index;
   }
 
@@ -1554,10 +1442,33 @@
     return step.value;
   }
 
-  function buildFastIndex(rows) {
-    const index = indexRows(Array.isArray(rows) ? rows : normaliseRows(rows));
-    fastIndexes.set(index.rows, index);
+  function buildFastIndex(input) {
+    const rows = Array.isArray(input) ? input : normaliseRows(input);
+    const cached = fastIndexes.get(rows);
+    if (cached?.valid) return cached;
+    const index = indexRows(rows);
+    fastIndexes.set(rows, index);
     return index;
+  }
+
+  function fileIndex(rows, file) {
+    if (!file) return buildFastIndex(rows);
+    const route = canonicalLogicalRoute(file);
+    let files = fileIndexes.get(rows);
+    if (!files) fileIndexes.set(rows, files = new Map());
+    const cached = files.get(route);
+    if (cached?.valid) return cached;
+    const index = indexRows(rows, file);
+    files.set(route, index);
+    return index;
+  }
+
+  // A panel may keep the old handle across volume loads. Only explicit invalidation retires it.
+  function liveIndex(index, rows = index?.rows) {
+    if (!index || index.rows !== rows) return null;
+    if (index.valid) return index;
+    const file = indexFiles.get(index);
+    return file === undefined ? null : fileIndex(rows, file);
   }
 
   function activeRow(index, current) {
@@ -1567,8 +1478,13 @@
     const key = rowKey(current);
     const candidates = key ? fastRows(index.byKey, key)
       : id ? fastRows(index.byId, id) : fastRows(index.keylessByOccurrence, rowIndex(current));
-    const matches = candidates.filter(row => sameRow(row, current, candidates));
-    return matches.length === 1 ? matches[0] : null;
+    let match = null;
+    for (const row of candidates) {
+      if (!sameRow(row, current, candidates)) continue;
+      if (match) return null;
+      match = row;
+    }
+    return match;
   }
 
   const sequenceNode = (children, metadata) => ({ type: 'sequence', children, ...metadata });
@@ -1642,6 +1558,7 @@
   const sentenceMeta = new WeakMap();
 
   function findTopologyRoot(index, row) {
+    const topology = currentTopology();
     if (!topology || !index._hasTopoCandidate) return null;
     const topoRoots = index.topologyRoots;
     const key = rowKey(row);
@@ -1672,7 +1589,7 @@
           candidate = uniqueTopoOwner(topoRoots, index.topologyOwners.get(row));
         }
         if (!candidate && (index._claimsBuilt || hasLabel)) {
-          const claimed = index.exactCompactOwners.get(row);
+          const claimed = ownersForRow(index, row);
           if (claimed) {
             let hit = null, count = 0;
             for (const o of claimed) if (topoRoots.has(o)) { hit = o; if (++count > 1) { hit = null; break; } }
@@ -1695,56 +1612,9 @@
     return candidate;
   }
 
-  function rowHasMultiOwnerClaimFor(index, route, origR, ownerOrig, ownerKey) {
-    if (index._claimsBuilt) {
-      const claimed = index.exactCompactOwners.get(origR);
-      return Boolean(claimed && claimed.size > 1 && claimed.has(ownerOrig));
-    }
-    const raw = typeof origR.context === 'string' ? origR.context : '';
-    const labels = extractOwnerLabels(raw);
-    if (!labels.length) return false;
-    const foundOwners = new Set();
-    const topoOwned = index.topologyOwners.get(origR);
-    if (topoOwned) {
-      if (Array.isArray(topoOwned)) {
-        for (let i = 0; i < topoOwned.length; i++) foundOwners.add(topoOwned[i]);
-      } else foundOwners.add(topoOwned);
-    }
-    let matchedOwner = foundOwners.has(ownerOrig);
-    for (let i = 0; i < labels.length; i++) {
-      const label = labels[i];
-      const ref = compactOwnerReference(label);
-      if (ref) {
-        if (!ref.route || (route && route !== ref.route && !route.endsWith('/' + ref.route) && !/^\d+$/.test(route))) continue;
-        const found = lookupByRouteKey(index, route, ref.key);
-        const list = Array.isArray(found) ? found : found ? [found] : EMPTY_ROWS;
-        let hit = null, count = 0;
-        for (let j = 0; j < list.length; j++) {
-          const r = list[j];
-          if (!isTemplateRow(r) || r === origR) continue;
-          if (ref.original !== null) {
-            const origStr = rowOriginal(r);
-            const dec = sourceKey(origStr.indexOf('&') >= 0 ? decodeHtmlEntities(origStr) : origStr);
-            if (dec !== ref.original) continue;
-          }
-          hit = r; count++;
-        }
-        if (count === 1) {
-          foundOwners.add(hit);
-          if (hit === ownerOrig) matchedOwner = true;
-        }
-      } else if (label === ownerKey) {
-        const found = lookupByRouteKey(index, route, label);
-        if (found && !Array.isArray(found) && isTemplateRow(found) && found !== origR) {
-          foundOwners.add(found);
-          if (found === ownerOrig) matchedOwner = true;
-        }
-      } else {
-        const claimed = index.exactCompactOwners.get(origR);
-        return Boolean(claimed && claimed.size > 1 && claimed.has(ownerOrig));
-      }
-    }
-    return matchedOwner && foundOwners.size > 1;
+  function rowHasMultiOwnerClaimFor(index, row, owner) {
+    const claimed = ownersForRow(index, row);
+    return claimed && claimed.size > 1 && claimed.has(owner);
   }
 
   const rowOwnerHintCache = new WeakMap();
@@ -1801,14 +1671,13 @@
   }
 
   function declaredOwnership(index, row, localOnly) {
-    const routeOf = member => index.singleRoute ? index.onlyRoute : (index.routes[index.rowPos.get(member)] || '');
-    const route = routeOf(row);
+    const route = routeOf(index, row);
     const routes = index.declaredRoutes ??= new Map();
     if (!localOnly && routes.has(route)) return routes.get(route);
     const owners = new Map();
     const members = new Map();
     const entries = new Map();
-    const routeRows = localOnly ? new Set([row]) : index.byPosition.filter(member => member && routeOf(member) === route);
+    const routeRows = localOnly ? new Set([row]) : index.byPosition;
     const find = (reference, predicate) => {
       const found = lookupByRouteKey(index, route, reference?.key);
       const candidates = (Array.isArray(found) ? found : found ? [found] : []).filter(candidate =>
@@ -1835,16 +1704,19 @@
       owners.get(member).add(owner);
     };
     for (const member of routeRows) {
+      if (!member || (!localOnly && routeOf(index, member) !== route)) continue;
       const raw = rawContext(member);
-      if (!/(?:Template (?:members|owners):|所属模板)/.test(raw)) continue;
-      const context = parseRowContext(member);
-      for (const ref of context.templateMembers || []) {
-        if (isTemplateRow(member)) link(member, find(ref, () => true));
+      if (DECLARED_LINKS.test(raw)) {
+        const context = parseRowContext(member);
+        for (const ref of context.templateMembers || []) {
+          if (isTemplateRow(member)) link(member, find(ref, () => true));
+        }
+        for (const ref of context.templateOwners || []) link(find(ref, isTemplateRow), member);
       }
-      for (const ref of context.templateOwners || []) link(find(ref, isTemplateRow), member);
+      if (!raw.includes('所属模板')) continue;
       for (const label of extractOwnerLabels(raw)) {
         const ref = compactOwnerReference(label) ?? { key: label };
-        if (ref.route && route && ref.route !== route && !route.endsWith('/' + ref.route) && !/^\d+$/.test(route)) continue;
+        if (ref.route && !matchesOwnerRoute(route, ref.route)) continue;
         link(find(ref, isTemplateRow), member);
       }
     }
@@ -1968,8 +1840,8 @@
 
   function reconstructFromTopology(index, row, rootRow, declared) {
     if (!rootRow) return null;
-    if (!index._keysBuilt) ensureKeyIndex(index);
-    const route = index.singleRoute ? index.onlyRoute : (index.routes[index.rowPos.get(rootRow)] || '');
+    const topology = currentTopology();
+    const route = routeOf(index, rootRow);
     const routeKeyMap = index.singleRoute ? index._byKey : index._byRouteAndKey.get(route);
     if (!routeKeyMap) return null;
     const byPosition = index.byPosition;
@@ -2006,7 +1878,7 @@
       if (ownerRow) {
         let hit = null, count = 0;
         for (let i = 0; i < found.length; i++) {
-          if (index.exactCompactOwners.get(found[i])?.has(ownerRow)) { hit = found[i]; count++; }
+          if (ownersForRow(index, found[i])?.has(ownerRow)) { hit = found[i]; count++; }
         }
         if (count === 1) return getView(hit, withContext);
       }
@@ -2112,7 +1984,7 @@
               const origR = originals.get(r);
               const hint = getRowOwnerHint(origR);
               if ((hint === ownerKey || (hint === '\u0000MULTI' && origR.context.indexOf(ownerKey) >= 0))
-                && rowHasMultiOwnerClaimFor(index, route, origR, ownerOrig, ownerKey)) {
+                && rowHasMultiOwnerClaimFor(index, origR, ownerOrig)) {
                 acc.rowSet.add(r);
                 acc.rows.push(r);
               }
@@ -2592,7 +2464,7 @@
       const v = index.versions.get(originals.get(sentence.rows[i])) || 0;
       if (v > version) version = v;
     }
-    const entry = { sentence, owner, version };
+    const entry = renderEntry(sentence, owner, version);
     if (version) index.versions.set(owner, version);
     sentence.version = version;
     for (let i = 0; i < sentence.rows.length; i++) index.rendered.set(originals.get(sentence.rows[i]), entry);
@@ -2600,18 +2472,36 @@
     return sentence;
   }
 
+  // Keep identity while a caller owns the result. The index holds no copy of the target text.
+  function renderEntry(sentence, owner, version) {
+    const result = new WeakRef(sentence);
+    return { owner, version, get sentence() { return result.deref(); } };
+  }
+
+  function stillCurrent(sentence, owner) {
+    const originals = sentenceMeta.get(sentence)?.originals;
+    for (const view of sentence.rows) {
+      const live = originals ? originals.get(view) : owner;
+      if (live.stage !== view.stage || suppliedTranslation(live) !== suppliedTranslation(view)) return false;
+    }
+    return true;
+  }
+
   function sentenceForRow(index, row) {
     const cached = index.rendered.get(row);
-    if (cached && cached.version === (index.versions.get(cached.owner) || 0)) return cached.sentence;
-    const root = topology && index._hasTopoCandidate ? findTopologyRoot(index, row) : null;
-    if (/(?:Template (?:members|owners):)/.test(rawContext(row))
-      || (root && /Template members:/.test(rawContext(root)))) {
+    const sentence = cached?.sentence;
+    if (sentence && cached.version === (index.versions.get(cached.owner) || 0)
+      && stillCurrent(sentence, cached.owner)) return sentence;
+    const root = findTopologyRoot(index, row);
+    if (root) {
+      const fast = reconstructFromTopology(index, row, root);
+      if (fast) return fast;
+    }
+    if (DECLARED_LINKS.test(rawContext(row))) {
       const explicit = fromDeclaredContext(index, row, true);
       if (explicit) return explicit;
     }
-    const fast = root ? reconstructFromTopology(index, row, root) : null;
-    if (fast) return fast;
-    const explicit = index.roots.length ? fromDeclaredContext(index, row) : null;
+    const explicit = needsDeclaredContext(index, row) ? fromDeclaredContext(index, row) : null;
     if (explicit) return explicit;
     return fallbackSentence(index, row);
   }
@@ -2624,15 +2514,14 @@
       sentence.sentenceAST = standaloneAST(sentence);
       sentence.version = version;
       if (diagnosticOnly) sentence.__authorDiagnosticOnly = true;
+      index.rendered.set(row, renderEntry(sentence, row, version));
     }
-    index.rendered.set(row, { sentence, owner: row, version });
     return sentence;
   }
 
   function rebuildCurrent(fileOrRows, current, options = {}) {
     const rows = Array.isArray(fileOrRows) ? fileOrRows : normaliseRows(fileOrRows);
-    const index = [options.fastIndex, options.lookup, fastIndexes.get(rows)]
-      .find(candidate => candidate?.valid && candidate.rows === rows) || buildFastIndex(rows);
+    const index = liveIndex(options.fastIndex, rows) || liveIndex(options.lookup, rows) || buildFastIndex(rows);
     const active = activeRow(index, current);
     return active ? sentenceForRow(index, active) : null;
   }
@@ -2678,7 +2567,8 @@
   }
 
   function battleContext(index, current) {
-    const row = index?.valid && activeRow(index, current);
+    index = liveIndex(index);
+    const row = index && activeRow(index, current);
     if (!row || !isFightRow(row)) return null;
     const position = battleRounds(index).get(row);
     if (!position) return null;
@@ -2724,7 +2614,8 @@
   }
 
   function patchRowTranslation(index, row, newTranslation) {
-    const active = index?.valid && activeRow(index, row);
+    index = liveIndex(index);
+    const active = index && activeRow(index, row);
     if (!active) return false;
     const prev = typeof active.translation === 'string' ? active.translation : field(active, ['translation', 'translated'], '');
     if (prev === newTranslation) return true;
@@ -2738,23 +2629,28 @@
 
   function* createRebuildJob(fileOrRows, file) {
     const rows = Array.isArray(fileOrRows) ? fileOrRows : normaliseRows(fileOrRows);
-    const index = indexRows(rows, file);
-    index.authorDiagnostics = [];
+    const index = fileIndex(rows, file);
+    const authorDiagnostics = [];
     const seen = new Set();
     const result = [];
     for (const row of index.byPosition) {
       if (!row) continue;
-      const sentence = sentenceForRow(index, row);
+      const previous = index.rendered.get(row)?.sentence;
+      const sentence = seen.has(previous) ? previous : sentenceForRow(index, row);
       if (sentence && !seen.has(sentence)) {
         seen.add(sentence);
         if (!sentence.__authorDiagnosticOnly) result.push(sentence);
-        else if (sentence.authorTargetIssues.length) index.authorDiagnostics.push(sentence);
+        else if (sentence.authorTargetIssues.length) authorDiagnostics.push(sentence);
       }
       yield;
     }
     result.sort((left, right) => sentenceStart(left) - sentenceStart(right));
+    const diagnostics = new WeakRef(authorDiagnostics);
+    Object.defineProperty(index, 'authorDiagnostics', {
+      get: () => diagnostics.deref(), enumerable: true, configurable: true,
+    });
     Object.defineProperties(result, {
-      authorDiagnostics: { value: index.authorDiagnostics },
+      authorDiagnostics: { value: authorDiagnostics },
       file: { value: file, configurable: true },
       rowCount: { value: index.count, configurable: true },
       currentLookup: { value: index },
@@ -2846,179 +2742,11 @@
     });
   }
 
-  function rowMatchesQuery(row, query, universe = null) {
-    if (!row || query === undefined || query === null) return false;
-    if (typeof query === 'object') {
-      return sameRow(row, query, universe);
-    }
-    const wanted = text(query).trim();
-    if (!wanted) return false;
-    return rowKey(row) === wanted || (/^\d+$/.test(wanted) && rowIdentifier(row) === wanted);
-  }
-
-  function sentenceMatchesQuery(sentence, query) {
-    if (!sentence || query === undefined || query === null) return false;
-    if (sentence === query) return true;
-    const rows = sentenceRows(sentence);
-    return rows.some(row => rowMatchesQuery(row, query, rows));
-  }
-
   function sentenceStart(sentence) {
     const indexes = sentenceRows(sentence).map(rowIndex).filter(value => value !== null);
     if (indexes.length) return Math.min(...indexes);
     const own = Array.isArray(sentence && sentence.rowIndexes) ? sentence.rowIndexes.map(Number).filter(Number.isFinite) : [];
     return own.length ? Math.min(...own) : Number.MAX_SAFE_INTEGER;
-  }
-
-  const sentenceLookupStates = new WeakMap();
-
-  /**
-   * Index one published sentence snapshot. The caller owns its lifecycle:
-   * invalidate/recreate after changing sentence membership or row identity,
-   * including replacing a canonical row within the same arrays. Translation
-   * edits do not change membership; refreshed sentence objects need a new index.
-   * No array is cached implicitly, so ordinary callers retain live-array reads.
-   */
-  function createSentenceLookup(sentences) {
-    const values = Array.isArray(sentences) ? sentences.filter(Boolean) : [];
-    const byKey = new Map();
-    const byId = new Map();
-    const byOccurrence = new Map();
-    const bySentence = new Map();
-    const duplicateSentences = new Map();
-    const add = (index, key, entry) => {
-      if (key === '' || key === null) return;
-      const entries = index.get(key);
-      if (entries) entries.push(entry);
-      else index.set(key, [entry]);
-    };
-    const metadata = values.map((sentence, ordinal) => {
-      const meta = { sentence, ordinal, start: sentenceStart(sentence), rows: sentenceRows(sentence), multiplicities: null };
-      if (!bySentence.has(sentence)) bySentence.set(sentence, meta);
-      else {
-        const copies = duplicateSentences.get(sentence) || [bySentence.get(sentence)];
-        copies.push(meta);
-        duplicateSentences.set(sentence, copies);
-      }
-      for (const row of meta.rows) {
-        const key = rowKey(row);
-        const entry = { meta, row };
-        add(byKey, key, entry);
-        add(byId, rowIdentifier(row), entry);
-        if (!key) add(byOccurrence, rowIndex(row), entry);
-      }
-      return meta;
-    });
-    const state = { valid: true, sentences, values, metadata, bySentence };
-    const multiplicitiesFor = meta => {
-      if (meta.multiplicities) return meta.multiplicities;
-      const counts = new Map();
-      for (const row of meta.rows) {
-        const key = rowKey(row);
-        if (!key) continue;
-        let count = counts.get(key);
-        if (!count) { count = { total: 0, routes: new Map() }; counts.set(key, count); }
-        const route = rowFileIdentity(row);
-        count.total += 1;
-        count.routes.set(route, (count.routes.get(route) || 0) + 1);
-      }
-      meta.multiplicities = counts;
-      return counts;
-    };
-    const lookup = {
-      sentences,
-      get valid() { return state.valid; },
-      invalidate() { state.valid = false; },
-      indexOf(sentence) {
-        if (!state.valid) return (Array.isArray(sentences) ? sentences.filter(Boolean) : []).indexOf(sentence);
-        return bySentence.get(sentence)?.ordinal ?? -1;
-      },
-      find(current) {
-        if (!state.valid) return findSentenceCandidates(sentences, current);
-        if (current === undefined || current === null) {
-          return metadata.slice().sort((left, right) => left.start - right.start || left.ordinal - right.ordinal)
-            .map(meta => meta.sentence);
-        }
-        let entries = [];
-        if (typeof current === 'object') {
-          const key = rowKey(current);
-          const id = rowIdentifier(current);
-          entries = key ? (byKey.get(key) || []) : (id ? (byId.get(id) || []) : (byOccurrence.get(rowIndex(current)) || []));
-        } else {
-          const wanted = text(current).trim();
-          if (wanted) entries = [...(byKey.get(wanted) || []), ...(/^\d+$/.test(wanted) ? (byId.get(wanted) || []) : [])];
-        }
-        const related = new Set();
-        const own = bySentence.get(current);
-        if (own) {
-          // The same sentence object may occur more than once in the input.
-          for (const meta of duplicateSentences.get(current) || [own]) related.add(meta);
-        }
-        for (const { meta, row } of entries) {
-          if (related.has(meta)) continue;
-          const match = typeof current === 'object'
-            ? sameRow(row, current, meta.rows, multiplicitiesFor(meta))
-            : rowMatchesQuery(row, current, meta.rows);
-          if (match) related.add(meta);
-        }
-        return [...related].sort((left, right) => left.start - right.start || left.ordinal - right.ordinal)
-          .map(meta => meta.sentence);
-      },
-    };
-    sentenceLookupStates.set(lookup, state);
-    return lookup;
-  }
-
-  /** Return complete-sentence candidates in story/row proximity order. */
-  function findSentenceCandidates(sentences, current, options = {}) {
-    const lookup = options?.lookup;
-    const indexed = lookup && sentenceLookupStates.get(lookup);
-    if (indexed?.valid && indexed.sentences === sentences) return lookup.find(current);
-    const values = Array.isArray(sentences) ? sentences.filter(Boolean) : [];
-    const queryIndex = typeof current === 'object' ? rowIndex(current) : null;
-    // Matching and sentenceStart both walk every row in a sentence.  The old
-    // comparator recomputed them for every sort comparison (O(n log n) full
-    // sentence scans), which became noticeable on large files.  Materialise
-    // the two stable facts once per candidate; this keeps ordering identical
-    // while making the sort O(n log n) over constant-time metadata.
-    const metadata = values.map(sentence => ({
-      sentence,
-      match: sentenceMatchesQuery(sentence, current),
-      start: sentenceStart(sentence),
-    }));
-    const related = metadata.filter(item => item.match);
-    const pool = current === undefined || current === null ? metadata : related;
-    return pool.slice().sort((left, right) => {
-      const leftMatch = left.match ? 0 : 1;
-      const rightMatch = right.match ? 0 : 1;
-      if (leftMatch !== rightMatch) return leftMatch - rightMatch;
-      if (related.length && left.start !== right.start) return left.start - right.start;
-      if (queryIndex !== null) {
-        const distance = Math.abs(left.start - queryIndex) - Math.abs(right.start - queryIndex);
-        if (distance) return distance;
-      }
-      return left.start - right.start;
-    }).map(item => item.sentence);
-  }
-
-  /** Return a candidate plus the preceding/following sentences. */
-  function getSentenceContext(sentences, candidate, radius = 2, options = {}) {
-    const indexed = options?.lookup && sentenceLookupStates.get(options.lookup);
-    const useIndex = indexed?.valid && indexed.sentences === sentences;
-    const values = useIndex ? indexed.values : (Array.isArray(sentences) ? sentences.filter(Boolean) : []);
-    let index = useIndex ? (indexed.bySentence.get(candidate)?.ordinal ?? -1) : values.indexOf(candidate);
-    if (index < 0) {
-      index = values.findIndex(sentence => sentenceMatchesQuery(sentence, candidate));
-    }
-    if (index < 0) return { index: -1, total: values.length, before: [], current: null, after: [] };
-    const count = Math.max(0, Number(radius) || 0);
-    return {
-      index,
-      total: values.length,
-      before: values.slice(Math.max(0, index - count), index),
-      current: values[index],
-      after: values.slice(index + 1, index + 1 + count),
-    };
   }
 
   /**
@@ -3167,12 +2895,6 @@
     }
     if (!unique.length) add(sentence.row || sentenceRows(sentence)[0]);
     return unique;
-  }
-
-  function rowCandidatesForSentence(sentence, allRows = []) {
-    const rows = sentenceRows(sentence);
-    if (rows.length) return rows;
-    return Array.isArray(allRows) ? allRows.filter(row => sentenceMatchesQuery(sentence, row)) : [];
   }
 
   const flowSlotCache = new WeakMap();
@@ -3491,12 +3213,8 @@
     rebuildCurrent,
     battleContext,
     tokenList,
-    createSentenceLookup,
-    findSentenceCandidates,
-    getSentenceContext,
     mapSentenceSlots,
     rowsForFlowEntry,
-    rowCandidatesForSentence,
     flowTargetForRow,
     completeSentenceView,
     rowIdentityKey,
