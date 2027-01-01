@@ -335,8 +335,10 @@ class LocaleCompilerTests(unittest.TestCase):
     def test_compiler_selects_legacy_volumes_from_configured_containers(self):
         config = {
             "containers": ["common", "s3_stub"],
-            "documents": [[0, "story", 1, "Sorcery3.json"]],
-            "translation_paths": [ROUTE],
+            "ui_route": "common/native_ui.json",
+            "documents": [
+                {"container": "s3_stub", "member": "Sorcery3.json", "adapter": "story", "routes": [ROUTE]},
+            ],
             "native_volumes": {"1": {}, "3": {}},
         }
         result = ({}, [], [], [])
