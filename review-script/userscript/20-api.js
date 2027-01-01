@@ -38,14 +38,6 @@
     return number;
   }
 
-  function stageValue(value, label) {
-    var number = Number(value);
-    if (!Number.isInteger(number) || number < 0) {
-      throw new TypeError(label + ' must be a non-negative integer');
-    }
-    return number;
-  }
-
   function queryString(params) {
     var parts = [];
     Object.keys(params || {}).forEach(function (key) {
@@ -385,30 +377,6 @@
       }
     }
 
-    async function searchByKey(key, searchOptions) {
-      searchOptions = searchOptions || {};
-      var needle = String(key == null ? '' : key);
-      var caseSensitive = Boolean(searchOptions.caseSensitive);
-      var compareNeedle = caseSensitive ? needle : needle.toLowerCase();
-      var fileRows = searchOptions.fileId != null ? [{ id: positiveId(searchOptions.fileId, 'fileId') }] : await files(searchOptions.projectId);
-      var found = [];
-      for (var f = 0; f < fileRows.length; f += 1) {
-        var file = fileRows[f];
-        var fileId = file.id != null ? file.id : file.fileId;
-        if (fileId == null) continue;
-        var rows = await fileStrings(fileId);
-        for (var r = 0; r < rows.length; r += 1) {
-          var row = rows[r] || {};
-          var candidate = row.key != null ? row.key : (row.source != null ? row.source : (row.original != null ? row.original : row.id));
-          var text = String(candidate == null ? '' : candidate);
-          var comparable = caseSensitive ? text : text.toLowerCase();
-          if (comparable.indexOf(compareNeedle) !== -1) found.push(Object.assign({}, row, { file: file }));
-          if (searchOptions.limit && found.length >= positiveId(searchOptions.limit, 'limit')) return found;
-        }
-      }
-      return found;
-    }
-
     async function sessionRequest(requestAsCurrentUser, path, init) {
       try { return await requestAsCurrentUser(path, init); }
       catch (error) {
@@ -470,7 +438,7 @@
       return { ...response, writebackReceipt: { user: account, accountName: accountName } };
     }
 
-    function stringUpdateParts(stringOrId, translation, stage) {
+    function stringUpdateParts(stringOrId, translation) {
       var isRow = stringOrId && typeof stringOrId === 'object';
       var source = isRow ? stringOrId : {};
       var id = isRow ? rowIdentity(source).id : stringOrId;
@@ -481,109 +449,7 @@
       // ordinary edit history entry to this exact string.
       var body = {};
       if (value !== undefined) body.translation = value;
-      // The public OpenAPI example models this as a StringItem update.  The
-      // fields are optional for callers that only have an id, but preserving
-      // them when the UI has them avoids a server accepting the request while
-      // dropping the edit because the row identity is incomplete.
-      ['key', 'original', 'context'].forEach(function (field) {
-        if (source[field] !== undefined && source[field] !== null) body[field] = String(source[field]);
-      });
-      if (stage !== undefined && stage !== null && stage !== '') body.stage = stageValue(stage, 'stage');
       return { id: id, body: body };
-    }
-
-    async function saveStringParts(parts) {
-      var response;
-      var path = '/projects/' + currentProject() + '/strings/' + parts.id;
-      try {
-        response = await request(path, { method: 'PUT', body: parts.body });
-      } catch (error) {
-        if (error && error.status != null) throw error;
-        throw new ParaTranzWritebackError('写回结果不确定：网络请求未取得有效响应，可能已经保存。请刷新核对后再操作。', {
-          code: 'uncertain-result', successfulIds: [], failedIds: [parts.id], uncertain: true, cause: error,
-        });
-      } finally {
-        fileCache.clear();
-      }
-      if (!response || Array.isArray(response) || typeof response !== 'object'
-        || Number(response.id) !== parts.id) {
-        throw new ParaTranzWritebackError('写回结果不确定：服务器未返回有效的词条对象。请刷新核对后再操作。', {
-          code: 'invalid-response', successfulIds: [], failedIds: [parts.id], uncertain: true,
-        });
-      }
-      if (parts.body.translation !== undefined && response.translation !== undefined
-        && String(response.translation) !== String(parts.body.translation)) {
-        throw new ParaTranzWritebackError('写回结果不一致：服务器返回的译文不是本次提交内容。请刷新核对后再操作。', {
-          code: 'translation-mismatch', successfulIds: [], failedIds: [parts.id], uncertain: true,
-        });
-      }
-      return response;
-    }
-
-    async function saveString(stringOrId, translation) {
-      var parts = stringUpdateParts(stringOrId, translation);
-      if (parts.body.translation === undefined) throw new TypeError('translation must be a string');
-      return saveStringParts(parts);
-    }
-
-    // Explicit review writes use the same per-string endpoint with a stage
-    // field. Keep this separate from updateString so an ordinary translation
-    // save never changes review state.
-    async function reviewString(stringOrId, stage, translation) {
-      return saveStringParts(stringUpdateParts(stringOrId, translation, stage));
-    }
-
-    // Keep the project-scoped batch operation available for explicit API
-    // callers. The review UI deliberately prefers the per-string path so a
-    // partial result identifies the exact occurrence that was accepted.
-    async function updateStrings(items) {
-      if (!Array.isArray(items) || !items.length) throw new TypeError('items must be a non-empty array');
-      var payloadItems = items.map(function (item, index) {
-        var source = item && typeof item === 'object' ? item : { id: item };
-        var value = source.translation !== undefined ? source.translation : source.value;
-        var result = { id: positiveId(rowIdentity(source).id, 'items[' + index + '].id') };
-        if (value !== undefined && value !== null) {
-          if (typeof value !== 'string') throw new TypeError('items[' + index + '].translation must be a string');
-          result.translation = value;
-        }
-        if (source.stage !== undefined && source.stage !== null && source.stage !== '') {
-          result.stage = stageValue(source.stage, 'items[' + index + '].stage');
-        }
-        return result;
-      });
-      var requestedIds = payloadItems.map(function (item) { return item.id; });
-      if (new Set(requestedIds).size !== requestedIds.length) {
-        throw new TypeError('items must not contain duplicate string IDs');
-      }
-      var response;
-      var path = '/projects/' + currentProject() + '/strings';
-      try {
-        response = await request(path, {
-          method: 'PUT', body: { op: 'edit', items: payloadItems },
-        });
-      } catch (error) {
-        if (error && error.status != null) throw error;
-        throw new ParaTranzWritebackError('写回结果不确定：网络请求未取得有效响应，可能已经保存。请刷新核对后再操作。', {
-          code: 'uncertain-result', successfulIds: [], failedIds: requestedIds, uncertain: true, cause: error,
-        });
-      } finally {
-        fileCache.clear();
-      }
-      if (!Array.isArray(response) || response.some(function (id) {
-        return !Number.isInteger(id) || requestedIds.indexOf(id) === -1;
-      }) || new Set(response).size !== response.length) {
-        throw new ParaTranzWritebackError('写回结果不确定：服务器未返回有效的成功 ID 数组。请刷新核对后再操作。', {
-          code: 'invalid-response', successfulIds: [], failedIds: requestedIds, uncertain: true,
-        });
-      }
-      var failedIds = requestedIds.filter(function (id) { return response.indexOf(id) === -1; });
-      if (failedIds.length) {
-        throw new ParaTranzWritebackError('写回未全部成功：已成功 ' + response.length + ' 条，未成功 ' + failedIds.length
-          + ' 条（ID：' + failedIds.join(', ') + '）。请刷新核对后再操作。', {
-          code: 'partial-success', successfulIds: response.slice(), failedIds: failedIds, uncertain: false,
-        });
-      }
-      return response;
     }
 
     var api = {
@@ -597,11 +463,7 @@
       fileStrings: fileStrings,
       listStrings: listStrings,
       iterStrings: iterStrings,
-      searchByKey: searchByKey,
       saveStringAsCurrentUser: saveStringAsCurrentUser,
-      updateString: saveString,
-      reviewString: reviewString,
-      updateStrings: updateStrings,
     };
     return api;
   }
