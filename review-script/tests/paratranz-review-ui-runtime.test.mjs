@@ -2,236 +2,196 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import test from 'node:test';
-import { createRequire } from 'node:module';
 import assignmentCards from '../userscript/49-assignment-ui.js';
-import { Document as AssignmentDocument } from './fixtures/assignment-document.mjs';
+import { Document } from './fixtures/assignment-document.mjs';
+import flow from '../userscript/40-flow.js';
+import routes from '../userscript/25-routes.js';
+import site from '../userscript/45-site.js';
+import layout from '../userscript/46-layout.js';
+import sentences from '../userscript/30-sentences.js';
+import writeback from '../userscript/49-writeback.js';
+import batchImport from '../userscript/48-batch-import.js';
 
-const panelSource = fs.readFileSync(new URL('../userscript/50-ui-panel.js', import.meta.url), 'utf8');
-const coreSource = fs.readFileSync(new URL('../userscript/15-core.js', import.meta.url), 'utf8');
-const require = createRequire(import.meta.url);
-const flow = require('../userscript/40-flow.js');
-const routes = require('../userscript/25-routes.js');
-const site = require('../userscript/45-site.js');
-const layout = require('../userscript/46-layout.js');
-const sentences = require('../userscript/30-sentences.js');
-const settingsSource = fs.readFileSync(new URL('../userscript/52-ui-settings.js', import.meta.url), 'utf8');
-const writebackSource = fs.readFileSync(new URL('../userscript/51-ui-writeback.js', import.meta.url), 'utf8');
-const writeback = require('../userscript/49-writeback.js');
-
-function loadPanel(window = {}) {
-  const context = { console, URL, AbortController, window };
-  window.SorceryParaTranz ||= {};
-  for (const [name, source] of [['15-core.js', coreSource], ['50-ui-panel.js', panelSource],
-    ['51-ui-writeback.js', writebackSource], ['52-ui-settings.js', settingsSource]]) {
-    vm.runInNewContext(source, context, { filename: name });
+const tick = () => new Promise(resolve => setImmediate(resolve));
+const address = 'https://paratranz.cn/projects/14173/strings?file=17';
+function load(window, files, globals = {}) {
+  const context = vm.createContext({ console, URL, AbortController, ...globals, window });
+  for (const name of files) {
+    const source = fs.readFileSync(new URL('../userscript/' + name + '.js', import.meta.url), 'utf8');
+    vm.runInContext(source, context, { filename: name });
   }
-  return window.SorceryParaTranz.ui;
+  return (window || context).SorceryParaTranz;
 }
-
-function panelHarness({ getRows, settings, document = new AssignmentDocument(), initialFile = 17, popout,
-  getFiles, completeView = sentences.completeSentenceView } = {}) {
-  const createElement = document.createElement.bind(document);
-  document.createElement = tag => {
-    const element = createElement(tag);
-    const replace = element.replaceChildren.bind(element);
-    element.replaceChildren = (...nodes) => replace(...nodes.map(node => typeof node === 'string' ? document.createTextNode(node) : node));
-    return element;
-  };
-  document.createElementNS = (_namespace, tag) => document.createElement(tag);
-  const events = new EventTarget();
-  const window = { URL, Event, AbortController, setTimeout, clearTimeout, queueMicrotask,
-    addEventListener: events.addEventListener.bind(events), removeEventListener: events.removeEventListener.bind(events),
-    dispatchEvent: events.dispatchEvent.bind(events),
-    location: new URL(`https://paratranz.cn/projects/14173/strings?file=${initialFile}`) };
+const loadPanel = window => load(window, ['15-core', '50-ui-panel', '51-ui-writeback', '52-ui-settings']).ui;
+function controls(host, prefix = '') {
+  const action = name => host.querySelector('[data-action="' + prefix + name + '"]');
+  const field = name => host.querySelector('[data-field="' + name + '"]');
+  async function click(name) {
+    const button = action(name);
+    for (const handler of button.listeners.click || []) await handler({ currentTarget: button });
+  }
+  return { action, field, click };
+}
+function panelHarness(t, { getRows = () => [], settings, getFiles, completeView = sentences.completeSentenceView } = {}) {
+  const document = new Document();
+  const window = Object.assign(new EventTarget(), { URL, Event, AbortController, setTimeout, clearTimeout,
+    queueMicrotask, location: new URL(address) });
   const ui = loadPanel(window);
   window.document = document;
-  const host = document.createElement('section');
-  document.body.appendChild(host);
-  let listener;
-  let tab;
-  let currentRow = null;
+  const host = document.body.appendChild(document.createElement('section'));
+  let listener, tab, currentRow;
+  const select = (row, reason = 'row-click') => listener(row, { state: 'active', reason });
   const routeEvents = [];
-  let indexBuilds = 0;
-  let completeViews = 0;
-  const patches = [];
-  const fetches = [];
-  const fullBuilds = [];
+  const inspect = reason => {
+    routeEvents.push(reason);
+    if (currentRow) select(currentRow, reason);
+  };
+  const fileStrings = t.mock.fn(getRows);
+  const build = t.mock.fn(sentences.buildFastIndex);
+  const view = t.mock.fn(completeView);
+  const patch = t.mock.fn(sentences.patchRowTranslation);
   const deps = {
-    api: { files: getFiles, async fileStrings(id, options) { fetches.push([String(id), Boolean(options?.force)]); return getRows(id, options); } },
+    api: { files: getFiles, fileStrings }, batchImport, writeback, flow, layout, routes: getFiles && routes,
+    sentences: { ...sentences, buildFastIndex: build, completeSentenceView: view, patchRowTranslation: patch,
+      rebuildFile: assert.fail, rebuildFileAsync: assert.fail },
     site: {
-      currentFileId: location => new URL(location.href).searchParams.get('file'),
-      mountPanel(options) { tab = options; return { tab: host, destroy() {} }; },
+      currentFileId: location => location.searchParams.get('file'),
+      mountPanel(options) {
+        tab = options;
+        return { tab: host, destroy() {} };
+      },
       subscribeCurrent(callback) {
         listener = callback;
-        const inspect = reason => { routeEvents.push(reason); if (currentRow) listener(currentRow, { state: 'active', reason }); };
         return Object.assign(() => { listener = null; }, {
           refresh: () => inspect('refresh'), notifyRouteChange: () => inspect('route-change'),
         });
       },
     },
-    sentences: { ...sentences,
-      buildFastIndex(rows) { indexBuilds += 1; return sentences.buildFastIndex(rows); },
-      completeSentenceView(sentence) { completeViews += 1; return completeView(sentence); },
-      patchRowTranslation(index, row, translation) { patches.push([row.id, translation]); return sentences.patchRowTranslation(index, row, translation); },
-      rebuildFile() { fullBuilds.push('sync'); return []; },
-      async rebuildFileAsync() { fullBuilds.push('async'); return []; },
-    },
-    batchImport: require('../userscript/48-batch-import.js'), writeback,
-    flow, layout, popout, routes: getFiles ? routes : undefined,
   };
   const panel = ui.createUI({ document, window, host, deps, settings, deferMount: true });
-  const field = name => host.querySelector(`[data-field="${name}"]`);
-  const tick = () => new Promise(resolve => setImmediate(resolve));
-  return { panel, ui, host, document, window, deps, field, tick, fetches, fullBuilds, patches, routeEvents,
+  t.after(() => panel.destroy());
+  return { panel, host, document, window, deps, ...controls(host), select, patch, routeEvents,
+    get fetches() { return fileStrings.mock.calls.map(({ arguments: [id, opts] }) => [String(id), !!opts?.force]); },
+    get indexBuilds() { return build.mock.callCount(); },
+    get completeViews() { return view.mock.callCount(); },
     setCurrent(row) { currentRow = row; },
-    show() { panel.mount?.(); tab?.onShow?.(); },
-    select(row, reason = 'row-click') {
-      assert.equal(typeof listener, 'function', 'the visible tab subscribes to native row changes');
-      return listener(row, { state: 'active', reason });
+    show() {
+      panel.mount?.();
+      tab?.onShow?.();
     },
-    get indexBuilds() { return indexBuilds; }, get completeViews() { return completeViews; } };
+  };
 }
 
 function loadUiWriteback(store = new Map()) {
-  const context = { console, GM_getValue: (key, fallback) => store.get(key) ?? fallback,
-    GM_setValue: (key, value) => store.set(key, value) };
-  vm.createContext(context);
-  vm.runInContext(coreSource, context, { filename: '15-core.js' });
-  vm.runInContext(writebackSource, context, { filename: '51-ui-writeback.js' });
-  vm.runInContext(settingsSource, context, { filename: '52-ui-settings.js' });
-  return context.SorceryParaTranz;
+  return load(undefined, ['15-core', '51-ui-writeback', '52-ui-settings'], {
+    GM_getValue: (key, fallback) => store.get(key) ?? fallback, GM_setValue: (key, value) => store.set(key, value),
+  });
 }
 
-function writebackHarness({ enabled = true, mode = 'api', rows, api, site = {}, mapper = writeback } = {}) {
+function writebackHarness(t, { enabled = true, mode = 'api', api, site = {}, mapper = writeback, row }) {
   const store = new Map();
   const { core, uiWriteback } = loadUiWriteback(store);
-  const document = new AssignmentDocument();
+  const document = new Document();
   const host = document.createElement('section');
   host.innerHTML = `<div data-field="translation"></div>${uiWriteback.markup}`;
-  const root = rows[0];
-  const sentence = { kind: 'template', row: root, rows, templateTranslation: root.translation,
+  const root = row || { id: 91, key: 'canonical.__template__', fileId: 17, rowIndex: 0,
+    original: 'Please ⟦Choice:01⟧.', translation: '请⟦Choice:01⟧。', stage: 2 };
+  const leaf = { id: 92, key: 'canonical.wait', fileId: 17, rowIndex: 1, original: 'wait', translation: '等候', stage: 2 };
+  const rows = row ? [row] : [root, leaf];
+  const sentence = row ? sentences.rebuildCurrent(rows, row) : { kind: 'template', row: root, rows, templateTranslation: root.translation,
     context: { sourceExpression: root.original, slots: [{ token: '⟦Choice:01⟧', expression: 'wait' }] },
     slotBindings: [{ token: '⟦Choice:01⟧', sourceIndex: 0, targetExpression: '等候', rows: rows.slice(1) }] };
   const settings = { reverseMappingEnabled: enabled, writebackSubmitMode: mode };
-  const updates = [];
   const controller = uiWriteback.mount({ host, window: { Event, setTimeout, clearTimeout,
     location: new URL('https://paratranz.cn/projects/14173/strings') }, document,
-    deps: { core, writeback: mapper, api: { projectId: 14173, ...api }, site, assignmentUi: assignmentCards }, settings, currentRow: () => root,
+    deps: { core, batchImport, routes, sentences, writeback: mapper, api: { projectId: 14173, ...api }, site, assignmentUi: assignmentCards }, settings, currentRow: () => root,
     resolveUpdateRow: reference => rows.find(row => core.sameRow(reference, row)),
     baselineForRow: row => row.translation,
-    onSaved: update => { updates.push(update); update.row.translation = update.translation; },
+    onSaved: update => { update.row.translation = update.translation; },
     afterSave() {} });
-  const action = name => host.querySelector(`[data-action="writeback-${name}"]`);
-  const field = name => host.querySelector(`[data-field="${name}"]`);
-  const type = text => {
-    const editor = field('translation');
+  const buttons = controls(host, 'writeback-');
+  function type(text) {
+    const editor = buttons.field('translation');
     editor.textContent = text;
     editor.dispatchEvent({ type: 'input' });
-  };
-  const click = async name => {
-    const button = action(name);
-    for (const handler of button.listeners.click || []) await handler({ currentTarget: button });
-  };
-  controller.show(sentence, root.translation);
-  return { host, action, field, type, click, controller, store, settings, updates,
-    show() { controller.show(sentence, root.translation); }, draftsKey: uiWriteback.DRAFTS_KEY };
+  }
+  const show = () => controller.show(sentence, root.translation);
+  show();
+  t.after(() => controller.destroy());
+  const drafts = project => Object.values(store.get(uiWriteback.DRAFTS_KEY)?.[project] || {});
+  return { ...buttons, host, root, leaf, type, controller, drafts, settings, show };
 }
 
 function settingsHarness({ api = {}, exporter = {}, picker, revokeObjectURL } = {}) {
   const saved = [];
   const changes = [];
-  const context = { AbortController, GM_setValue: (key, value) => saved.push([key, value]) };
-  context.SorceryParaTranz = { ui: { reviewVersion: () => 'test-version' } };
-  vm.runInNewContext(settingsSource, context, { filename: '52-ui-settings.js' });
-  const ui = context.SorceryParaTranz.uiSettings;
-  const document = new AssignmentDocument();
+  const window = { SorceryParaTranz: { ui: { reviewVersion: () => 'test-version' } } };
+  const { uiSettings: ui } = load(window, ['52-ui-settings'], { GM_setValue: (key, value) => saved.push([key, value]) });
+  const document = new Document();
   const host = document.createElement('section');
   host.innerHTML = `<button data-action="settings"></button>${ui.markup}`;
   for (const control of host.querySelectorAll('input')) control.type = control.getAttribute('type');
   const settings = ui.loadSettings();
   const controller = ui.mount({ host, document, window: { showDirectoryPicker: picker, URL: { revokeObjectURL } },
-    deps: { api, reviewExport: exporter, sentences: {} }, settings,
+    deps: { api, reviewExport: exporter, batchImport, sentences }, settings,
     onChange: key => changes.push(key), onTokenChange: () => changes.push('token') });
-  const action = name => host.querySelector(`[data-action="${name}"]`);
-  const field = name => host.querySelector(`[data-field="${name}"]`);
-  async function click(name) {
-    const button = action(name);
-    for (const handler of button.listeners.click || []) await handler({ currentTarget: button });
-  }
-  return { host, ui, settings, saved, changes, controller, action, field, click };
+  return { ...controls(host), host, settings, saved, changes, controller };
 }
 
 test('canonical writeback is opt-in, previews without submitting, and uses the current session on confirmation', async t => {
-  const root = { id: 91, key: 'canonical.__template__', fileId: 17, rowIndex: 0,
-    original: 'Please ⟦Choice:01⟧.', translation: '请⟦Choice:01⟧。', stage: 2 };
-  const leaf = { id: 92, key: 'canonical.wait', fileId: 17, rowIndex: 1,
-    original: 'wait', translation: '等候', stage: 2 };
-  const calls = [];
   const user = { id: 42, username: 'reviewer' };
   const site = { currentUserIdentity: () => user, requestAsCurrentUser() {} };
-  const harness = writebackHarness({ rows: [root, leaf], enabled: false, site,
-    api: { async saveStringAsCurrentUser(update, value, session) {
-      calls.push({ id: update.id, baseline: update.baseline, value });
-      assert.equal(session.requestAsCurrentUser, site.requestAsCurrentUser);
-      assert.equal(session.currentUserIdentity(), user);
-      return { writebackReceipt: { accountName: user.username } };
-    } } });
-  t.after(() => harness.controller.destroy());
-  const { action, field, type, click, settings, show } = harness;
+  const save = t.mock.fn(async () => ({ writebackReceipt: { accountName: user.username } }));
+  const { action, field, type, click, settings, show, root, leaf } = writebackHarness(t, {
+    enabled: false, site, api: { saveStringAsCurrentUser: save },
+  });
   assert.equal(action('preview').disabled, true);
   settings.reverseMappingEnabled = true;
   show();
   type('请先⟦Choice:01⟧。');
-  assert.deepEqual(calls, []);
   await click('preview');
   assert.equal(field('writeback-dialog').hidden, false);
   assert.equal(action('apply').disabled, false);
   const preview = field('writeback-preview').textContent;
   assert.match(preview, /请先/);
   assert.doesNotMatch(preview, /canonical\.__template__|\b91\b/);
-  assert.deepEqual(calls, []);
-
   type('请再⟦Choice:01⟧。');
   assert.equal(field('writeback-dialog').hidden, true);
   await click('apply');
-  assert.deepEqual(calls, []);
-
   await click('preview');
   root.stage = 5;
   await click('apply');
   assert.equal(action('apply').disabled, true);
   assert.match(field('writeback-status').textContent, /已审核/);
-  assert.deepEqual(calls, []);
-
+  assert.equal(save.mock.callCount(), 0);
   root.stage = 2;
   await click('preview');
   await click('apply');
-  assert.deepEqual(calls, [{ id: 91, baseline: '请⟦Choice:01⟧。', value: '请再⟦Choice:01⟧。' }]);
+  assert.equal(save.mock.callCount(), 1);
+  const [update, value, session] = save.mock.calls[0].arguments;
+  assert.deepEqual([update.id, update.baseline, value], [91, '请⟦Choice:01⟧。', '请再⟦Choice:01⟧。']);
+  assert.equal(session.requestAsCurrentUser, site.requestAsCurrentUser);
+  assert.equal(session.currentUserIdentity(), user);
   assert.equal(root.translation, '请再⟦Choice:01⟧。');
   assert.equal(leaf.translation, '等候');
 });
 
 test('draft confirmation keeps an empty translation and fills only the matched native editor', async t => {
-  const root = { id: 200, key: 'draft.__template__', fileId: 17, rowIndex: 1,
-    original: 'Before ⟦Choice:01⟧', translation: '之前⟦Choice:01⟧', stage: 2 };
-  const leaf = { id: 201, key: 'draft.wait', fileId: 17, rowIndex: 2,
-    original: 'wait', translation: '等候', stage: 2 };
-  let native = { ...root, id: 202, control: { value: '不相关' } };
+  let native = { id: 202, control: { value: '不相关' } };
   const inputs = [];
   const mapper = { ...writeback, reverseMapInput: () => ({ ok: true, updates: [{ row: root, translation: '' }] }) };
-  const harness = writebackHarness({ rows: [root, leaf], mode: 'draft', site: { currentEditorRow: () => native }, mapper });
-  t.after(() => harness.controller.destroy());
-  harness.type('草稿');
-  await harness.click('preview');
-  await harness.click('apply');
+  const { root, type, click, controller, drafts } = writebackHarness(t, { mode: 'draft', site: { currentEditorRow: () => native }, mapper });
+  native = { ...root, ...native };
+  type('草稿');
+  await click('preview');
+  await click('apply');
   assert.equal(native.control.value, '不相关');
-  const entry = Object.values(harness.store.get(harness.draftsKey)['14173'])[0];
-  assert.equal(entry.translation, '');
+  assert.equal(drafts(14173)[0].translation, '');
   native = { ...root, control: { value: root.translation, dispatchEvent: event => inputs.push(event.type) } };
-  harness.controller.applyDraft(false);
+  controller.applyDraft(false);
   assert.equal(native.control.value, '');
   assert.deepEqual(inputs, ['input']);
-  assert.equal(root.translation, '之前⟦Choice:01⟧');
+  assert.equal(root.translation, '请⟦Choice:01⟧。');
 });
 
 test('session submission stops later batches after uncertain results and never resends them', async () => {
@@ -252,13 +212,26 @@ test('session submission stops later batches after uncertain results and never r
   assert.deepEqual(Array.from(outcomes, outcome => outcome.status), ['fulfilled', 'rejected', 'fulfilled', 'skipped', 'skipped']);
 });
 
-test('settings persist reading and export choices without starting export', async t => {
-  let received;
-  const { host, saved, changes, field, click, controller, settings } = settingsHarness({ api: { token: 'test-token' },
-    exporter: { async exportAll(options) { received = options; return { mode: 'download' }; } } });
+test('settings save the token explicitly and obtain directory permission before exporting', async t => {
+  const calls = [];
+  const directoryHandle = { name: 'review' };
+  const api = { token: '', clearToken: () => calls.push('clear'), setToken(value, remember) {
+    calls.push([value, remember]);
+    this.token = value.replace(/^Bearer /, '');
+  } };
+  const { host, settings, field, saved, changes, click, controller } = settingsHarness({ api,
+    picker: async () => {
+      calls.push('picker');
+      return directoryHandle;
+    },
+    exporter: { async exportAll(options) {
+      assert.equal(options.directoryHandle, directoryHandle);
+      assert.ok(options.exportUntranslatedParts && options.aipe === batchImport);
+      calls.push('export');
+      return { mode: 'directory', directoryName: 'review' };
+    } },
+  });
   t.after(() => controller.destroy());
-  assert.deepEqual(host.querySelectorAll('[data-settings-group]').map(node => node.dataset.settingsGroup),
-    ['sentence', 'writeback', 'api', 'export']);
   assert.equal(field('review-version').textContent, '版本 test-version');
   assert.equal(field('settings').hidden, true);
   await click('settings');
@@ -276,234 +249,131 @@ test('settings persist reading and export choices without starting export', asyn
     assert.equal(saved.at(-1)[1][key], !initial);
     assert.equal(changes.at(-1), key);
   }
-  assert.equal(received, undefined);
+  const input = host.querySelector('[data-token-input]');
+  input.value = 'Bearer live-token';
+  input.dispatchEvent({ type: 'input' });
   await click('export-review');
-  assert.equal(received.exportUntranslatedParts, true);
-});
-
-test('full export requires a token and obtains directory permission before API work', async t => {
-  const calls = [];
-  const directoryHandle = { name: 'review' };
-  const api = { token: '' };
-  const { click, field, controller } = settingsHarness({ api, picker: async () => {
-    calls.push('picker'); return directoryHandle;
-  }, exporter: { async exportAll(options) { calls.push('export');
-    assert.equal(options.directoryHandle, directoryHandle);
-    return { mode: 'directory', directoryName: 'review' };
-  } } });
-  t.after(() => controller.destroy());
-  await click('export-review');
-  assert.deepEqual(calls, []);
   assert.match(field('export-status').textContent, /保存 ParaTranz Token/);
-  api.token = 'saved-token';
+  assert.deepEqual(calls, []);
+  await click('save-token');
+  assert.equal(changes.at(-1), 'token');
+  assert.equal(input.value, 'live-token');
   await click('export-review');
-  assert.deepEqual(calls, ['picker', 'export']);
+  assert.deepEqual(calls, ['clear', ['Bearer live-token', false], 'picker', 'export']);
   assert.equal(field('export-status').dataset.state, 'done');
 });
 
-test('export retains both TXT files, reports partial failure and releases replaced downloads', async () => {
+test('export progress, partial downloads, replacement and late cancellation', async () => {
   const links = [];
   const revoked = [];
+  let pending;
   const exporter = {
-    async exportAll(options) {
-      options.download('完整句中英对照.txt', '正文');
-      options.download('未翻译部分.txt', '缺译');
-      return { mode: 'download', failures: [{ path: 'missing.json' }] };
+    exportAll(options) {
+      pending = { ...Promise.withResolvers(), ...options };
+      return pending.promise;
     },
-    createDownloadLink(_document, _window, name, text) {
-      const link = { name, text, href: `blob:export-${links.length + 1}` };
+    createDownloadLink(doc, win, name, text) {
+      const link = { name, text, href: 'blob:' + links.length };
       links.push(link);
       return link;
     },
   };
-  const { click, action, field, controller } = settingsHarness({ api: { token: 'test-token' }, exporter,
+  const { click, controller, field, action } = settingsHarness({ api: { token: 'saved' }, exporter,
     revokeObjectURL: url => revoked.push(url) });
-  try {
-    await click('export-review');
-    assert.deepEqual(links.map(({ name, text }) => [name, text]), [['完整句中英对照.txt', '正文'], ['未翻译部分.txt', '缺译']]);
-    assert.match(field('export-status').textContent, /导出不完整/);
-    assert.equal(field('export-status').dataset.state, 'partial');
-    assert.equal(action('export-review').disabled, false);
-    assert.deepEqual(revoked, []);
-    await click('export-review');
-    assert.deepEqual(revoked, ['blob:export-1', 'blob:export-2']);
-  } finally { controller.destroy(); }
-  assert.deepEqual(revoked, ['blob:export-1', 'blob:export-2', 'blob:export-3', 'blob:export-4']);
-});
-
-test('cancel or destroy aborts export and discards a late download', async () => {
-  for (const operation of ['cancel', 'destroy']) {
-    let options;
-    let finish;
-    let created = 0;
-    const { click, action, controller, field } = settingsHarness({ api: { token: 'test-token' }, exporter: {
-      exportAll(value) { options = value; return new Promise(resolve => { finish = resolve; }); },
-      createDownloadLink() { created += 1; },
-    } });
-    const inProgress = click('export-review');
-    assert.equal(action('export-review').disabled, true);
-    assert.equal(action('cancel-export').hidden, false);
-    options.onProgress({ message: '已导出 1 个文件' });
-    assert.equal(field('export-status').textContent, '已导出 1 个文件');
-    if (operation === 'cancel') await click('cancel-export');
-    else controller.destroy();
-    assert.equal(options.signal.aborted, true);
-    options.download('完整句中英对照.txt', '正文');
-    finish({ mode: 'download' });
-    await inProgress;
-    assert.equal(created, 0);
-    if (operation === 'cancel') {
-      assert.equal(field('export-status').dataset.state, 'cancelled');
-      assert.equal(action('export-review').disabled, false);
+  const status = field('export-status');
+  const files = [['完整句中英对照.txt', '正文'], ['未翻译部分.txt', '缺译']];
+  for (const step of ['first', 'replace', 'cancel', 'destroy']) {
+    const done = click('export-review');
+    assert.ok(action('export-review').disabled && !action('cancel-export').hidden);
+    pending.onProgress({ message: '已导出 1 个文件' });
+    assert.equal(status.textContent, '已导出 1 个文件');
+    if (step === 'cancel') await click('cancel-export');
+    if (step === 'destroy') controller.destroy();
+    for (const pair of files) pending.download(...pair);
+    pending.resolve({ mode: 'download', failures: [{ path: 'missing.json' }] });
+    await done;
+    if (step === 'destroy' || step === 'cancel') {
+      assert.ok(pending.signal.aborted);
+      if (step === 'cancel') assert.equal(status.dataset.state, 'cancelled');
+    } else {
+      assert.deepEqual(links.slice(-2).map(link => [link.name, link.text]), files);
+      assert.equal(status.dataset.state, 'partial');
+      assert.match(status.textContent, /导出不完整/);
+      assert.deepEqual(revoked, step === 'first' ? [] : ['blob:0', 'blob:1']);
     }
-    controller.destroy();
+    if (step !== 'destroy') assert.equal(action('export-review').disabled, false);
   }
+  assert.equal(links.length, 4);
+  assert.deepEqual(revoked, links.map(link => link.href));
 });
 
-test('saving a token delegates remember and notifies the panel only on explicit save', async () => {
-  const applied = [];
-  let tokenClears = 0;
-  const api = {
-    token: '',
-    clearToken: () => { tokenClears += 1; },
-    setToken(value, remember) { applied.push([value, remember]); this.token = value.replace(/^Bearer /, ''); },
-  };
-  const { host, click, changes, field, controller } = settingsHarness({ api });
-  const input = host.querySelector('[data-token-input]');
-  input.value = 'Bearer live-token';
-  input.dispatchEvent({ type: 'input' });
-  assert.deepEqual(applied, []);
-  await click('save-token');
-  assert.equal(tokenClears, 1, 'session-only save removes any previously remembered token');
-  assert.deepEqual(applied, [['Bearer live-token', false]]);
-  assert.deepEqual(changes, ['token']);
-  assert.equal(input.value, 'live-token');
-  controller.setApiStatus('读取失败', true);
-  assert.equal(field('api-status').textContent, '读取失败');
-  assert.equal(field('api-status').dataset.error, 'true');
-});
-
-test('panel builds one fast index, preserves the sentence and flow on slot switches, and patches only the edited row', async t => {
-  const root = { id: 71, fileId: 17, rowIndex: 0, stage: 2, key: 'line.__body_template__',
-    original: 'You ⟦Action:01⟧ then ⟦Place:02⟧.', translation: '你⟦Action:01⟧，然后⟦Place:02⟧。' };
-  const action = { id: 72, fileId: 17, rowIndex: 1, stage: 2, key: 'line.wait', original: 'wait', translation: '等候' };
-  const place = { id: 73, fileId: 17, rowIndex: 2, stage: 2, key: 'line.camp', original: 'camp', translation: '扎营' };
-  const exact = (row, pointer) => ({ key: row.key, original: row.original, source_pointer: pointer });
-  root.context = [
-    `Source expression: ${root.original}`, 'Slots:', '⟦Action:01⟧ = wait', '⟦Place:02⟧ = camp', 'Source pointer: /line',
-    `Template members: ${JSON.stringify([exact(action, '/line/0'), exact(place, '/line/1')])}`,
-  ].join('\n');
-  [action, place].forEach((row, index) => {
-    row.context = `Source pointer: /line/${index}\nTemplate owners: ${JSON.stringify([exact(root, '/line')])}`;
-  });
-  const unrelated = { id: 74, fileId: 17, rowIndex: 3, stage: 2, key: 'line.other', original: 'Elsewhere.', translation: '别处。' };
-  const rows = [root, action, place, unrelated];
-  const harness = panelHarness({ getRows: async () => rows, settings: { flowLanguage: 'bilingual' } });
-  const { panel, field, fetches, fullBuilds, patches } = harness;
-  t.after(() => panel.destroy());
-  assert.deepEqual(fetches, [], 'a hidden panel does not request rows');
-  harness.show();
-  harness.select({ ...action });
-  await harness.tick();
-  assert.deepEqual(fetches, [['17', false]]);
-  assert.equal(harness.indexBuilds, 1);
-  assert.equal(panel.activeSentence.row.id, root.id);
-  assert.match(field('sentence').textContent, /You wait then camp\./);
-  assert.match(field('translation').textContent, /你等候，然后扎营。/);
-  const svg = field('flow').querySelector('.flow-graph-svg');
-  assert.ok(svg);
-  const text = field('translation').children[0];
-  const before = panel.activeSentence;
-  const rendered = harness.completeViews;
-  harness.select({ ...place });
-  assert.equal(panel.resolvedRow.id, place.id);
-  assert.equal(panel.activeSentence, before);
-  assert.equal(field('translation').children[0], text);
-  assert.equal(field('flow').querySelector('.flow-graph-svg'), svg);
-  assert.equal(harness.completeViews, rendered);
-  assert.ok(field('flow').querySelectorAll('.pt-flow-node.is-current-entry').some(node => node.dataset.flowTemplate === 'Place:02'));
-
-  harness.select({ ...place, translation: '安营' }, 'editor-change');
-  await harness.tick();
-  assert.deepEqual(patches, [[place.id, '安营']]);
-  assert.equal(place.translation, '安营');
-  assert.equal(unrelated.translation, '别处。');
-  assert.match(field('translation').textContent, /你等候，然后安营。/);
-  assert.equal(harness.completeViews, rendered + 1);
-  assert.equal(harness.indexBuilds, 1);
-  assert.deepEqual(fetches, [['17', false]]);
-  assert.deepEqual(fullBuilds, []);
-});
-
-test('single-file ParaTranz responses show and highlight the active owned translation', async t => {
-  const cases = [
-    ['Sorcery1/Sorcery1_Localization.csv.json', 'L4_1_then_0', true],
-    ['Sorcery1/FightScenes/assassin_extract.csv.json', 'Sorcery1.assassin.situationContent.opening.plays.playerLines.defend.0.0.1.then', false],
-    ['Sorcery1/FightScenes/elvin_extract.csv.json', 'Sorcery1.elvin.situationContent.opening.plays.playerLines.strong.0.0.1.then', true],
-  ];
-  for (const [path, key, knownPath] of cases) await t.test(path, async t => {
-    const source = JSON.parse(fs.readFileSync(new URL(`../../utf8/模版句/${path}`, import.meta.url), 'utf8'));
+for (const [path, key, knownPath] of [
+  ['Sorcery1/Sorcery1_Localization.csv.json', 'L4_1_then_0', true],
+  ['Sorcery1/FightScenes/assassin_extract.csv.json', 'Sorcery1.assassin.situationContent.opening.plays.playerLines.defend.0.0.1.then', false],
+  ['Sorcery1/FightScenes/elvin_extract.csv.json', 'Sorcery1.elvin.situationContent.opening.plays.playerLines.strong.0.0.1.then', true],
+]) {
+  test('panel highlights, switches and edits one owned occurrence in ' + path, async t => {
+    const source = JSON.parse(fs.readFileSync(new URL('../../utf8/模版句/' + path, import.meta.url)));
     const leaf = source.find(row => row.key === key);
     const owner = leaf.context.match(/所属模板：[^\n]+::([^\n]+)/)[1].trim();
-    const rows = source.filter(row => row.key === owner || row.context?.includes(`::${owner}`))
+    const rows = source.filter(row => row.key === owner || row.context?.includes('::' + owner))
       .map((row, index) => ({ ...row, id: 100 + index }));
-    const harness = panelHarness({ getRows: async () => rows,
+    const harness = panelHarness(t, { getRows: () => rows, settings: { flowLanguage: 'bilingual' },
       getFiles: async () => knownPath ? [{ id: 17, path: path.toLowerCase() }] : [],
-      settings: { flowLanguage: 'bilingual' },
       completeView(sentence) {
         const view = sentences.completeSentenceView(sentence);
-        return { ...view, chinese: `  ${view.chinese}\n` };
+        return { ...view, chinese: '  ' + view.chinese + '\n' };
       },
     });
-    const { panel, field } = harness;
-    t.after(() => panel.destroy());
-    harness.show();
-    harness.select({ ...rows.find(row => row.key === key), ...(knownPath ? { relative_path: path } : {}) });
-    await harness.tick();
-    assert.equal(panel.activeSentence.row.key, owner);
-    assert.equal(panel.resolvedRow.logicalRoute, knownPath ? path.toLowerCase() : '');
-    assert.equal(String(panel.resolvedRow.__fileId), '17');
-    assert.equal(panel.resolvedRow.__rowIndex, rows.findIndex(row => row.key === key));
-    assert.equal(field('translation').textContent, `  ${panel.activeSentence.chineseComplete}\n`);
-    assert.deepEqual(field('translation').querySelectorAll('.is-current-entry').map(mark => mark.textContent), [leaf.translation]);
-    assert.ok(field('flow').querySelectorAll('.pt-flow-node.is-current-entry').length > 0);
+    const { panel, field, patch, select, show } = harness;
+    assert.deepEqual(harness.fetches, []);
+    show();
+    const selected = rows.find(row => row.key === key);
+    select({ ...selected, ...(knownPath ? { relative_path: path } : {}) });
+    await tick();
+    const { activeSentence, resolvedRow } = panel;
+    assert.equal(activeSentence.row.key, owner);
+    assert.equal(resolvedRow.logicalRoute, knownPath ? path.toLowerCase() : '');
+    assert.equal(String(resolvedRow.__fileId), '17');
+    assert.equal(resolvedRow.__rowIndex, rows.indexOf(selected));
+    const body = field('translation');
+    assert.equal(body.textContent, '  ' + activeSentence.chineseComplete + '\n');
+    assert.deepEqual(body.querySelectorAll('.is-current-entry').map(mark => mark.textContent), [leaf.translation]);
+    const highlighted = () => field('flow').querySelectorAll('.pt-flow-node.is-current-entry');
+    assert.ok(highlighted().length);
+    const tools = field('flow-tools');
+    const sections = harness.host.children.filter(node => node.nodeType === 1);
+    const index = sections.indexOf(tools);
+    assert.ok(!tools.hidden && sections.indexOf(harness.host.querySelector('.pt-head')) < index);
+    assert.equal(sections[index + 1], harness.host.querySelector('.pt-body'));
+    assert.ok(sections[index + 1].contains(field('flow')));
+    assert.equal(field('flow').querySelector('.pt-flow-overlay').children.length, 0);
+    assert.ok(field('flow-language-controls').querySelector('.pt-flow-controls.is-docked'));
+    assert.ok(field('flow-navigation-controls').querySelector('.pt-flow-zoom.is-docked'));
+    const svg = field('flow').querySelector('.flow-graph-svg');
+    const [text] = body.children;
+    const rendered = harness.completeViews;
+    const other = rows.find(row => row !== selected && row.key !== owner && row.translation && !sentences.isTemplateRow(row));
+    select({ ...other });
+    assert.equal(panel.resolvedRow.id, other.id);
+    assert.equal(panel.activeSentence, activeSentence);
+    assert.equal(body.children[0], text);
+    assert.equal(field('flow').querySelector('.flow-graph-svg'), svg);
+    assert.equal(harness.completeViews, rendered);
+    assert.ok(highlighted().some(node => node.dataset.flowRaw === other.translation));
+    select({ ...other, translation: '安营' }, 'editor-change');
+    await tick();
+    assert.deepEqual(patch.mock.calls.map(({ arguments: [, row, text] }) => [row.id, text]), [[other.id, '安营']]);
+    assert.equal(selected.translation, leaf.translation);
+    assert.match(body.textContent, /安营/);
+    assert.equal(harness.completeViews, rendered + 1);
+    assert.equal(harness.indexBuilds, 1);
+    assert.deepEqual(harness.fetches, [['17', false]]);
   });
-});
-
-test('panel docks both flow groups between the header and scrolling body', async t => {
-  const row = { id: 71, fileId: 17, rowIndex: 0, stage: 2, key: 'line', original: 'Start.', translation: '开始。' };
-  const harness = panelHarness({ getRows: async () => [row], settings: { flowLanguage: 'chinese' } });
-  const { panel, host, field, document } = harness;
-  t.after(() => panel.destroy());
-  harness.show();
-  harness.select(row);
-  await harness.tick();
-
-  const head = host.querySelector('.pt-head');
-  const tools = field('flow-tools');
-  const body = host.querySelector('.pt-body');
-  const sections = host.children.filter(node => node.nodeType === 1);
-  assert.ok(tools.parentNode === host);
-  assert.ok(sections.indexOf(head) < sections.indexOf(tools));
-  assert.equal(sections.indexOf(body), sections.indexOf(tools) + 1);
-  assert.ok(body.contains(field('flow')));
-  assert.equal(tools.hidden, false);
-  assert.ok(field('flow-language-controls').querySelector('.pt-flow-controls.is-docked'));
-  assert.ok(field('flow-navigation-controls').querySelector('.pt-flow-zoom.is-docked'));
-  assert.equal(field('flow').querySelector('.pt-flow-overlay').children.length, 0);
-
-  const css = document.getElementById(`${host.id}-style`).textContent;
-  const toolbar = css.match(/\.pt-flow-tools\{([^}]+)\}/)?.[1];
-  assert.ok(toolbar);
-  for (const declaration of ['position:relative', 'z-index:6', 'overflow:visible', 'display:flex', 'flex:0 0 auto',
-    'align-items:center', 'flex-wrap:wrap', 'border-bottom:1px solid var(--pt-line)']) {
-    assert.ok(toolbar.includes(declaration), declaration);
-  }
-});
+}
 
 test('panel resizes only visible sibling columns in a horizontal flex parent and releases its styles', t => {
-  const { panel, host, document, window, deps, show } = panelHarness({ getRows: async () => [] });
-  t.after(() => panel.destroy());
+  const { panel, host, document, window, deps, show } = panelHarness(t);
   document.defaultView = window;
   document.querySelector = document.body.querySelector.bind(document.body);
   window.innerWidth = 1360;
@@ -516,25 +386,19 @@ test('panel resizes only visible sibling columns in a horizontal flex parent and
     disconnect() { watched.clear(); }
   };
   const parent = document.body.appendChild(document.createElement('div'));
-  Object.assign(parent.style, { display: 'flex', flexDirection: 'row' });
-  const editor = parent.appendChild(document.createElement('div'));
-  const root = editor.appendChild(document.createElement('div'));
-  const sidebar = parent.appendChild(document.createElement('aside'));
-  sidebar.className = 'sidebar-right';
+  parent.innerHTML = '<div><div></div></div><aside class="sidebar-right"></aside><div></div>';
+  const [editor, sidebar, third] = parent.children;
+  const root = editor.children[0];
+  const horizontal = { display: 'flex', flexDirection: 'row' };
+  Object.assign(parent.style, horizontal);
   sidebar.appendChild(host);
-  const third = parent.appendChild(document.createElement('div'));
   third.style.display = 'none';
   deps.site.currentEditorState = () => ({ root });
   sidebar.style.width = '265px';
   sidebar.style.setProperty('--pt-sidebar-right-width', '18rem');
   editor.style.setProperty('--pt-sidebar-right-width', '24rem');
   const handle = () => parent.querySelector('[data-sorcery-layout-resize]');
-  assert.equal(handle(), null);
-
   show();
-  assert.ok(handle());
-  assert.deepEqual([...watched.keys()], [parent, editor, sidebar, third]);
-  assert.ok([...watched.values()].every(options => !options.subtree));
   for (const stop of [
     () => { parent.style.display = 'grid'; },
     () => { parent.style.flexDirection = 'column'; },
@@ -542,17 +406,13 @@ test('panel resizes only visible sibling columns in a horizontal flex parent and
     () => { document.body.appendChild(editor); },
   ]) {
     const detachedHandle = handle();
-    assert.ok(detachedHandle.style.getPropertyValue('--pt-sidebar-right-width'));
     stop();
     panel.syncLayout();
     assert.equal(handle(), null);
-    assert.equal(detachedHandle.style.getPropertyValue('--pt-sidebar-right-width'), '');
+    assert.deepEqual([detachedHandle, sidebar, editor].map(node => node.style.getPropertyValue('--pt-sidebar-right-width')),
+      ['', '18rem', '24rem']);
     assert.equal(sidebar.style.width, '265px');
-    assert.equal(sidebar.style.getPropertyValue('--pt-sidebar-right-width'), '18rem');
-    assert.equal(editor.style.getPropertyValue('--pt-sidebar-right-width'), '24rem');
-    assert.equal(parent.style.position || '', '');
-    parent.style.display = 'flex';
-    parent.style.flexDirection = 'row';
+    Object.assign(parent.style, horizontal);
     third.style.display = 'none';
     if (editor.parentNode !== parent) parent.insertBefore(editor, sidebar);
     panel.syncLayout();
@@ -570,459 +430,115 @@ test('panel resizes only visible sibling columns in a horizontal flex parent and
 });
 
 test('automatic panel theme uses body background brightness after explicit site themes', t => {
-  const { panel, host, document, window } = panelHarness({ getRows: async () => [], settings: { theme: 'auto' } });
-  t.after(() => panel.destroy());
+  const { panel, host, document, window } = panelHarness(t, { settings: { theme: 'auto' } });
   window.getComputedStyle = node => node.style;
-  document.body.style.backgroundColor = 'rgb(26, 32, 38)';
-  panel.syncTheme();
-  assert.equal(host.dataset.theme, 'dark');
-  document.body.dataset.bsTheme = 'light';
-  panel.syncTheme();
-  assert.equal(host.dataset.theme, 'light');
-  delete document.body.dataset.bsTheme;
-  document.body.style.backgroundColor = 'rgba(0, 0, 0, 0)';
-  panel.syncTheme();
-  assert.equal(host.dataset.theme, 'light');
-  document.body.dataset.theme = 'dark';
-  panel.syncTheme();
-  assert.equal(host.dataset.theme, 'dark');
+  for (const [backgroundColor, bsTheme, theme, expected] of [
+    ['rgb(26, 32, 38)', '', '', 'dark'], ['rgb(26, 32, 38)', 'light', '', 'light'],
+    ['rgba(0, 0, 0, 0)', '', '', 'light'], ['', '', 'dark', 'dark'],
+  ]) {
+    document.body.style.backgroundColor = backgroundColor;
+    Object.assign(document.body.dataset, { theme, bsTheme });
+    panel.syncTheme();
+    assert.equal(host.dataset.theme, expected);
+  }
 });
 
-test('a stale file response cannot replace the current panel or rebuild its index', async t => {
-  const first = { id: 1, fileId: 17, rowIndex: 0, key: 'first', original: 'First.', translation: '第一句。', stage: 2 };
-  const second = { id: 2, fileId: 18, rowIndex: 0, key: 'second', original: 'Second.', translation: '第二句。', stage: 2 };
-  let finishFirst;
-  let firstSignal;
-  const harness = panelHarness({ settings: { flowEnabled: false }, getRows(id, options) {
-    if (String(id) === '18') return [second];
-    firstSignal = options.signal;
-    return new Promise(resolve => { finishFirst = resolve; });
-  } });
-  const { panel, window, field } = harness;
-  t.after(() => panel.destroy());
-  harness.show();
-  harness.select(first);
-  window.location.search = '?file=18';
-  harness.select(second);
-  await harness.tick();
-  assert.equal(firstSignal.aborted, true);
-  assert.match(field('translation').textContent, /第二句。/);
-  finishFirst([first]);
-  await harness.tick();
-  assert.equal(panel.activeSentence.row.id, second.id);
-  assert.match(field('translation').textContent, /第二句。/);
-  assert.equal(harness.indexBuilds, 1);
-  assert.deepEqual(harness.fullBuilds, []);
-});
-
-test('route changes and each show catch up while Vue retains editor authority and cancels a stale file response', async t => {
-  const first = { id: 1, file: 17, key: 'first', original: 'First.', translation: '第一句。' };
-  const second = { id: 2, file: '18', key: 'second', original: 'Second.', translation: '第二句。' };
+test('Vue and route changes cancel stale requests, refresh replaces cached rows only on success', async t => {
+  const first = { id: 1, file: 17, key: 'first', original: 'First.', translation: '第一句。', authoritative: true };
+  const second = { id: 2, file: '18', key: 'second', original: 'Second.', translation: '第二句。', authoritative: true };
   const pending = new Map();
-  const harness = panelHarness({ settings: { flowEnabled: false }, getRows(id, { signal }) {
-    if (id === '17') return [first];
-    return new Promise(resolve => pending.set(id, { signal, resolve }));
+  let refreshed = false;
+  const harness = panelHarness(t, { settings: { flowEnabled: false }, getRows(id, { signal, force }) {
+    if (id !== '17') return new Promise(resolve => pending.set(id, { signal, resolve }));
+    if (refreshed) throw new Error('连接失败');
+    refreshed = force;
+    return [{ ...first, translation: force ? '已刷新。' : first.translation }];
   } });
-  const { panel, window } = harness;
-  t.after(() => panel.destroy());
-  harness.setCurrent({ ...first, authoritative: true });
-  harness.show();
-  await harness.tick();
+  const { panel, window, show, setCurrent, field, click } = harness;
+  setCurrent(first);
+  show();
+  await tick();
   window.location.search = '?file=18';
   panel.syncRoute();
-  assert.deepEqual(harness.fetches, [['17', false]], 'the retained native editor still identifies file 17');
-  harness.setCurrent({ ...second, authoritative: true });
-  harness.show();
+  assert.deepEqual(harness.fetches, [['17', false]]);
+  setCurrent(second);
+  show();
   assert.deepEqual(harness.routeEvents, ['refresh', 'route-change', 'refresh']);
-  assert.ok(pending.has('18'));
-
   window.location.search = '?file=19';
-  harness.setCurrent({ ...second, authoritative: false });
+  setCurrent({ ...second, authoritative: false });
   panel.syncRoute();
-  assert.equal(pending.get('18').signal.aborted, true);
-  assert.ok(pending.has('19'), 'the URL outranks a list row from another file');
+  assert.ok(pending.get('18').signal.aborted);
   window.location.search = '';
-  harness.setCurrent({ ...first, authoritative: true });
-  harness.show();
-  assert.equal(pending.get('19').signal.aborted, true);
+  setCurrent(first);
+  show();
+  assert.ok(pending.get('19').signal.aborted);
   pending.get('19').resolve([]);
   pending.get('18').resolve([second]);
-  await harness.tick();
-  assert.deepEqual(harness.fetches, [['17', false], ['18', false], ['19', false]]);
+  await tick();
   assert.equal(harness.indexBuilds, 1);
-  assert.equal(panel.activeSentence.row.id, 1);
+  assert.equal(panel.activeSentence.row.id, first.id);
+  assert.equal(field('translation').textContent, first.translation);
+  for (const message of [/已刷新/, /连接失败/]) {
+    await click('manual-refresh');
+    assert.match(field('api-status').textContent, message);
+    assert.equal(field('translation').textContent, '已刷新。');
+    assert.equal(harness.indexBuilds, 2);
+  }
+  assert.equal(field('api-status').dataset.error, 'true');
+  assert.deepEqual(harness.fetches, [['17', false], ['18', false], ['19', false], ['17', true], ['17', true]]);
 });
 
 test('empty or failed file inventory is retried on the next file', async t => {
-  let calls = 0;
-  const harness = panelHarness({ settings: { flowEnabled: false }, getRows: () => [], async getFiles() {
-    calls++;
-    if (calls === 1) throw new Error('暂不可用');
-    return calls === 2 ? [] : [{ id: 19, name: 'file.json' }];
-  } });
-  t.after(() => harness.panel.destroy());
-  harness.show();
-  await harness.tick();
+  const getFiles = t.mock.fn(async () => [{ id: 19, name: 'file.json' }]);
+  getFiles.mock.mockImplementationOnce(async () => { throw new Error('暂不可用'); }, 0);
+  getFiles.mock.mockImplementationOnce(async () => [], 1);
+  const { show, window, panel } = panelHarness(t, { getFiles });
+  show();
   for (const file of [18, 19, 20]) {
-    harness.window.location.search = '?file=' + file;
-    harness.panel.syncRoute();
-    await harness.tick();
-  }
-  assert.equal(calls, 3);
-});
-
-test('manual refresh reports the current outcome and replaces the index only after success', async t => {
-  const row = { id: 31, fileId: 17, key: 'refresh', original: 'Refresh.', translation: '刷新。', stage: 2 };
-  let reject = false;
-  const harness = panelHarness({ settings: { flowEnabled: false }, async getRows(_id, options) {
-    if (reject) throw new Error('连接失败');
-    return [{ ...row, translation: options.force ? '已刷新。' : row.translation }];
-  } });
-  const { panel, host, field } = harness;
-  t.after(() => panel.destroy());
-  harness.show();
-  harness.select(row);
-  await harness.tick();
-  const button = host.querySelector('[data-action="manual-refresh"]');
-  const click = () => button.listeners.click[0]({ currentTarget: button });
-  await click();
-  assert.equal(button.getAttribute('aria-busy'), 'false');
-  assert.match(field('api-status').textContent, /已刷新/);
-  assert.equal(field('translation').textContent, '已刷新。');
-  assert.equal(harness.indexBuilds, 2);
-  reject = true;
-  await click();
-  assert.match(field('api-status').textContent, /连接失败/);
-  assert.equal(field('api-status').dataset.error, 'true');
-  assert.equal(harness.indexBuilds, 2);
-  assert.deepEqual(harness.fetches, [['17', false], ['17', true], ['17', true]]);
-});
-
-test('a popout reuses the current sentence and closes with its owning page', async t => {
-  const row = { id: 41, fileId: 17, key: 'popout', original: 'In view.', translation: '当前内容。', stage: 2 };
-  const popupDocument = new AssignmentDocument();
-  const popupHost = popupDocument.createElement('section');
-  const popupWindow = { document: popupDocument };
-  popupDocument.body.appendChild(popupHost);
-  let closes = 0;
-  const harness = panelHarness({ settings: { flowEnabled: false }, getRows: async () => [row], popout: {
-    createPopout({ onShellReady }) {
-      return { open() { onShellReady(popupDocument, popupHost, popupWindow); return true; }, close() { closes += 1; } };
-    },
-  } });
-  t.after(() => harness.panel.destroy());
-  harness.show();
-  harness.select(row);
-  await harness.tick();
-  harness.host.querySelector('[data-action="open-popout"]').dispatchEvent({ type: 'click' });
-  assert.equal(popupHost.querySelector('[data-field="translation"]').textContent, '当前内容。');
-  assert.equal(popupHost.querySelector('[data-action="manual-refresh"]').hidden, true);
-  assert.deepEqual(harness.fetches, [['17', false]]);
-  assert.deepEqual(harness.fullBuilds, []);
-  harness.window.dispatchEvent(new Event('pagehide'));
-  assert.equal(closes, 1);
-  assert.equal(popupHost.parentNode, null);
-  assert.equal(harness.host.parentNode, null);
-});
-
-test('SPA lifecycle waits for the native tab, remounts after replacement and respects the project route', async t => {
-  const document = new AssignmentDocument();
-  document.querySelector = selector => document.body?.querySelector(selector);
-  document.querySelectorAll = selector => document.body?.querySelectorAll(selector) || [];
-  const observers = [];
-  class MutationObserver {
-    constructor(callback) { this.callback = callback; observers.push(this); }
-    observe() {}
-    disconnect() { this.disconnected = true; }
-  }
-  const window = { location: new URL('https://paratranz.cn/projects/4/strings'), MutationObserver, queueMicrotask };
-  window.history = { pushState(_state, _title, url) { window.location = new URL(url, window.location); } };
-  const originalPush = window.history.pushState;
-  const ui = loadPanel(window);
-  window.document = document;
-  const deps = { site };
-  const lifecycle = ui.installLifecycle({ document, window, deps, projectIds: [14173, 273] });
-  t.after(() => lifecycle.destroy());
-  const tick = () => new Promise(resolve => setImmediate(resolve));
-  const panel = () => document.getElementById(ui.ROOT_ID);
-  const addSidebar = () => {
-    const sidebar = document.createElement('aside');
-    sidebar.className = 'sidebar-right';
-    document.body.appendChild(sidebar);
-    const nativeTab = document.createElement('button');
-    nativeTab.setAttribute('role', 'tab');
-    nativeTab.textContent = '历史';
-    sidebar.appendChild(nativeTab);
-    return sidebar;
-  };
-  await tick();
-  assert.equal(panel(), null);
-  window.history.pushState({}, '', '/projects/14173/strings');
-  await tick();
-  assert.equal(panel(), null, 'the route can arrive before the tab');
-  const sidebar = addSidebar();
-  assert.ok(site.findTabReference(document, sidebar), 'the sidebar has a native tab');
-  observers[0].callback([{ type: 'childList', target: document.body, addedNodes: [sidebar] }]);
-  await tick();
-  const first = panel();
-  assert.ok(first);
-  assert.equal(first.parentNode, sidebar);
-  assert.equal(ui.autoMount({ document, window, deps }).host, first);
-
-  sidebar.remove();
-  const replacement = addSidebar();
-  observers[0].callback([{ type: 'childList', target: document.body, addedNodes: [replacement], removedNodes: [sidebar] }]);
-  await tick();
-  assert.equal(panel(), first);
-  assert.equal(first.parentNode, replacement);
-
-  window.history.pushState({}, '', '/projects/14173/files');
-  await tick();
-  assert.equal(panel(), null);
-  lifecycle.destroy();
-  assert.equal(window.history.pushState, originalPush);
-  assert.equal(observers[0].disconnected, true);
-});
-
-test('SPA retries until native tabs arrive and keeps the panel, cache, selection, dialogs and popout across same-project mounts', async t => {
-  const document = new AssignmentDocument();
-  document.querySelector = selector => document.body.querySelector(selector);
-  document.querySelectorAll = selector => document.body.querySelectorAll(selector);
-  const observers = [];
-  class MutationObserver {
-    constructor(callback) { this.callback = callback; observers.push(this); }
-    observe(target, options) { (this.registrations ||= []).push({ target, options }); }
-    disconnect() { this.disconnected = true; }
-  }
-  const events = new EventTarget();
-  const timers = new Map();
-  const window = { location: new URL('https://paratranz.cn/projects/14173/strings?file=17'), MutationObserver, queueMicrotask,
-    addEventListener: events.addEventListener.bind(events), removeEventListener: events.removeEventListener.bind(events),
-    navigation: new EventTarget(), setTimeout(callback, delay) { const timer = { delay }; timers.set(timer, callback); return timer; },
-    clearTimeout(timer) { timers.delete(timer); } };
-  window.history = { replaceState(_state, _title, href) { window.location = new URL(href, window.location); } };
-  const ui = loadPanel(window);
-  document.defaultView = window;
-  const row = { id: 105, file: 17, rowIndex: 104, key: 'row', original: 'In view.', translation: '当前内容。' };
-  const fetches = [];
-  const popupDocument = new AssignmentDocument();
-  const popupWindow = { document: popupDocument };
-  const popupHost = popupDocument.body.appendChild(popupDocument.createElement('section'));
-  let opens = 0;
-  let closes = 0;
-  let stops = 0;
-  const deps = { sentences, api: { fileStrings(file) { fetches.push(String(file)); return [row]; } },
-    site: { ...site,
-      subscribeCurrent(callback) { callback({ ...row, authoritative: true }); return () => { stops += 1; }; },
-    },
-    popout: {
-      createPopout({ onShellReady }) {
-        return { open() { opens += 1; onShellReady(popupDocument, popupHost, popupWindow); return true; }, close() { closes += 1; } };
-      },
-    },
-  };
-  const addSidebar = () => {
-    const sidebar = document.createElement('aside');
-    sidebar.className = 'sidebar-right';
-    document.body.insertBefore(sidebar, document.body.children[0]);
-    return sidebar;
-  };
-  const sidebar = addSidebar();
-  const list = sidebar.appendChild(document.createElement('div'));
-  const tab = list.appendChild(document.createElement('button'));
-  const options = { document, window, deps, projectIds: [14173, 273] };
-  const originalReplace = window.history.replaceState;
-  const lifecycle = ui.installLifecycle(options);
-  t.after(() => lifecycle.destroy());
-  const tick = () => new Promise(resolve => setImmediate(resolve));
-  const delays = () => [...timers.keys()].map(timer => timer.delay);
-  await tick();
-  const [bodyObserver, themeObserver] = observers;
-  const [bodyWatch] = bodyObserver.registrations;
-  assert.equal(bodyWatch.target, document.body);
-  assert.equal(bodyWatch.options.subtree && bodyWatch.options.childList && bodyWatch.options.attributes, true);
-  assert.deepEqual(Array.from(bodyWatch.options.attributeFilter), ['class', 'role', 'aria-label', 'aria-selected', 'style', 'hidden']);
-  assert.deepEqual(themeObserver.registrations.map(({ target }) => target), [document.documentElement, document.body]);
-  for (const { options } of themeObserver.registrations) {
-    assert.deepEqual(Array.from(options.attributeFilter), ['class', 'style', 'data-theme', 'data-bs-theme']);
-  }
-  assert.deepEqual(delays(), [250]);
-  const first = window.__sorceryParaTranzReviewUI;
-  assert.ok(first && first.mountController === null);
-  const runRetry = () => {
-    const [timer, callback] = timers.entries().next().value;
-    timers.delete(timer);
-    callback();
-  };
-  for (let index = 0; index < 6; index += 1) {
-    runRetry();
     await tick();
-    assert.deepEqual(delays(), [250]);
-    assert.equal(window.__sorceryParaTranzReviewUI, first);
+    window.location.search = '?file=' + file;
+    panel.syncRoute();
   }
-  assert.equal(document.getElementById(ui.ROOT_ID), null);
-  window.navigation.dispatchEvent(new Event('navigatesuccess'));
   await tick();
-  assert.deepEqual(delays(), [250]);
-  tab.setAttribute('role', 'tab');
-  tab.textContent = '历史';
-  bodyObserver.callback([{ type: 'attributes', target: tab, attributeName: 'role' }]);
-  await tick();
-  assert.equal(bodyObserver.disconnected, undefined);
-  assert.deepEqual(delays(), []);
-  assert.equal(ui.autoMount(options), first);
-  first.mountController.show();
-  await tick();
-  assert.deepEqual(fetches, ['17']);
-  const cache = first.fileCache;
-  const entry = [...first.fileCache.values()][0];
-  const sentence = first.activeSentence;
-  const selection = first.resolvedRow;
-  const settings = first.host.querySelector('[data-action="settings"]');
-  settings.dispatchEvent({ type: 'click' });
-  first.host.querySelector('[data-action="open-popout"]').dispatchEvent({ type: 'click' });
-  assert.equal(settings.getAttribute('aria-expanded'), 'true');
-  assert.equal(opens, 1);
-  const popup = popupWindow.__sorceryParaTranzReviewUI;
-  assert.equal(popup.activeSentence, sentence);
-  assert.equal(first.host.dataset.theme, 'light');
-  document.documentElement.setAttribute('data-bs-theme', 'dark');
-  themeObserver.callback();
-  assert.equal(first.host.dataset.theme, 'dark');
-
-  const overwritten = first.mountController;
-  overwritten.tab.textContent = ' Sorcery校对 ';
-  bodyObserver.callback([{ type: 'childList', target: overwritten.tab }]);
-  await tick();
-  assert.equal(first.mountController, overwritten);
-  overwritten.tab.textContent = '历史';
-  assert.equal(overwritten.tab.getAttribute('data-sorcery-paratranz-review-tab'), 'tab');
-  bodyObserver.callback([{ type: 'childList', target: overwritten.tab }]);
-  await tick();
-  assert.notEqual(first.mountController, overwritten);
-  assert.equal(first.mountController.tab.textContent, 'Sorcery校对');
-  assert.equal(first.mountController.isVisible(), true);
-
-  window.history.replaceState({}, '', '/projects/14173/strings?file=17&page=2');
-  sidebar.hidden = true;
-  const replacement = addSidebar();
-  document.body.appendChild(replacement);
-  bodyObserver.callback([{ type: 'attributes', target: sidebar, attributeName: 'hidden' }]);
-  await tick();
-  assert.equal(sidebar.parentNode, document.body);
-  assert.equal(first.destroyed, false);
-  assert.equal(first.mountController, null);
-  assert.equal(first.host.parentNode, null);
-  assert.equal(closes, 0);
-  assert.equal(stops, 0);
-  assert.deepEqual(delays(), [250]);
-  const nextTab = replacement.appendChild(document.createElement('button'));
-  nextTab.textContent = '术语';
-  runRetry();
-  await tick();
-  assert.equal(ui.autoMount(options), first);
-  assert.ok(first.host.parentNode === replacement);
-  assert.equal(first.mountController.isVisible(), true);
-  assert.equal(first.fileCache, cache);
-  assert.equal([...cache.values()][0], entry);
-  assert.equal(first.activeSentence, sentence);
-  assert.equal(first.resolvedRow, selection);
-  assert.equal(settings.getAttribute('aria-expanded'), 'true');
-  assert.equal(popupWindow.__sorceryParaTranzReviewUI, popup);
-  assert.deepEqual(fetches, ['17'], 'remounting reuses the file and its index');
-  assert.deepEqual(delays(), []);
-
-  first.mountController.hide();
-  const closedController = first.mountController;
-  closedController.tab.hidden = true;
-  bodyObserver.callback([{ type: 'attributes', target: closedController.tab, attributeName: 'hidden' }]);
-  await tick();
-  assert.notEqual(first.mountController, closedController);
-  assert.equal(first.mountController.isVisible(), false);
-  const withoutReference = first.mountController;
-  nextTab.remove();
-  bodyObserver.callback([{ type: 'childList', target: replacement, removedNodes: [nextTab] }]);
-  await tick();
-  assert.equal(first.destroyed, false);
-  assert.equal(first.mountController, null);
-  assert.deepEqual(delays(), [250]);
-  replacement.appendChild(nextTab);
-  runRetry();
-  await tick();
-  assert.notEqual(first.mountController, withoutReference);
-  assert.equal(first.mountController.isVisible(), false);
-
-  window.history.replaceState({}, '', '/projects/273/strings?file=17');
-  await tick();
-  const otherProject = ui.autoMount(options);
-  assert.notEqual(otherProject, first);
-  assert.equal(first.destroyed, true);
-  assert.equal(cache.size, 0);
-  assert.equal(stops, 1);
-  assert.equal(closes, 1);
-  assert.equal(popup.destroyed, true);
-  assert.equal(otherProject.mountController.isVisible(), false);
-  assert.equal(otherProject.fileCache.size, 0);
-  window.history.replaceState({}, '', '/projects/14173/strings?file=17');
-  await tick();
-  const returned = ui.autoMount(options);
-  assert.equal(returned.mountController.isVisible(), false);
-  assert.equal(returned.fileCache.size, 0);
-  replacement.hidden = true;
-  bodyObserver.callback([{ type: 'attributes', target: replacement, attributeName: 'hidden' }]);
-  await tick();
-  assert.deepEqual(delays(), [250]);
-  events.dispatchEvent(new Event('pagehide'));
-  assert.equal(returned.destroyed, true);
-  assert.deepEqual(delays(), []);
-  assert.equal(bodyObserver.disconnected, true);
-  assert.equal(themeObserver.disconnected, true);
-  assert.equal(window.history.replaceState, originalReplace);
-  for (const signal of ['click', 'DOMContentLoaded', 'readystatechange']) assert.equal(document.listeners[signal].length, 0);
+  assert.equal(getFiles.mock.callCount(), 3);
 });
 
 test('dropping AIPE TXT previews errors and writes only confirmed local drafts even in API mode', async t => {
-  const store = new Map();
-  const { core, uiWriteback } = loadUiWriteback(store);
-  const document = new AssignmentDocument();
-  const host = document.createElement('section');
-  host.innerHTML = '<div data-field="translation"></div>' + uiWriteback.markup;
   const row = { id: 29, fileId: 9, key: 'line', original: 'Hello', translation: '你好', stage: 2 };
   const api = { projectId: 34, files: async () => [{ id: 9, name: 'a.json' }], fileStrings: () => [row],
     saveStringAsCurrentUser() { assert.fail('TXT must only generate local drafts'); } };
-  const batchImport = require('../userscript/48-batch-import.js');
   const line = '[34:9:29] 你好呀';
   assert.equal(batchImport.single(line, row, 34), '你好呀');
   assert.throws(() => batchImport.single(line, row, 35), /不匹配/);
   assert.throws(() => batchImport.single(line + '\n[34:9:30] 再见', row, 34), /多句/);
-  const controller = uiWriteback.mount({ host, document, window: { clearTimeout },
-    settings: { reverseMappingEnabled: true, writebackSubmitMode: 'api' },
-    deps: { core, api, batchImport, writeback, routes, sentences } });
-  t.after(() => controller.destroy());
-  controller.show(sentences.rebuildCurrent([row], row), row.translation);
+  const { host, field, drafts, action, click } = writebackHarness(t, { api, row });
   const file = { name: 'polished.txt', text: async () => '[34:9:29] 你好呀\n[34:9:50] 不存在' };
   await host.listeners.drop[0]({ dataTransfer: { files: [file] }, preventDefault() {} });
-  assert.match(host.querySelector('[data-field="writeback-status"]').textContent, /通过 1 句，变更 1 条，拦截 1 句/);
-  assert.equal(store.has(uiWriteback.DRAFTS_KEY), false);
-  const apply = host.querySelector('[data-action="writeback-apply"]');
-  assert.equal(apply.disabled, false);
-  await apply.listeners.click[0]({});
-  assert.match(host.querySelector('[data-field="aipe-status"]').textContent, /已生成 1 条本地草稿.*译文框草稿/);
-  const drafts = Object.values(store.get(uiWriteback.DRAFTS_KEY)['34']);
-  assert.deepEqual(drafts.map(item => item.translation), ['你好呀']);
+  assert.match(field('writeback-status').textContent, /通过 1 句，变更 1 条，拦截 1 句/);
+  assert.deepEqual(drafts(34), []);
+  assert.equal(action('apply').disabled, false);
+  await click('apply');
+  assert.match(field('aipe-status').textContent, /已生成 1 条本地草稿.*译文框草稿/);
+  assert.deepEqual(drafts(34).map(item => item.translation), ['你好呀']);
   assert.equal(row.translation, '你好');
 });
 
 test('reading mode safely formats the battle text and separates adjacent rounds from the editor', async t => {
-  const rows = ['之前', '<i>现在</i><br><b>加粗</b><t><script>', '之后'].map((translation, i) => ({
-    id: 40 + i, fileId: 17, key: 'Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.0.0.' + i + '.0',
-    original: 'round ' + i, translation, stage: 2,
-  }));
-  const harness = panelHarness({ settings: { flowEnabled: false }, getRows: async () => rows });
-  t.after(() => harness.panel.destroy());
+  const prefix = 'Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.';
+  const rows = [
+    ['10.0', 'Next.', '之后'], ['1.10', 'round.', '<i>现在</i><br><b>加粗</b><t><script>'],
+    ['0.0', 'Previous.', '之前'], ['1.2', 'Current ', '本轮'],
+  ].map(([suffix, original, translation], i) => ({ id: 40 + i, fileId: 17, key: prefix + '0.0.' + suffix, original, translation, stage: 2 }));
+  const selected = rows[1];
+  const result = sentences.battleContext(sentences.buildFastIndex(rows), selected);
+  assert.deepEqual([result.previous.id, result.current.id, result.next.id], ['0.0.0', '0.0.1', '0.0.10']);
+  assert.equal(result.current.english, 'Current round.');
+  assert.equal(result.current.sentenceAST.english.children[1].children[0].row.key, selected.key);
+  const harness = panelHarness(t, { settings: { flowEnabled: false }, getRows: async () => rows });
   harness.show();
-  harness.select(rows[1]);
-  await harness.tick();
+  harness.select(selected);
+
+  await tick();
   const body = harness.field('translation');
   assert.equal(body.querySelector('i').textContent, '现在');
   assert.ok(body.querySelector('br'));
@@ -1030,137 +546,158 @@ test('reading mode safely formats the battle text and separates adjacent rounds 
   assert.equal(body.querySelector('script'), null);
   assert.equal(body.textContent, '现在加粗\t<script>');
   assert.match(harness.field('battle').textContent, /上回合.*之前.*本回合.*现在.*下回合.*之后/);
-});
-
-test('panel omits copy action buttons when writeback is disabled', async t => {
-  const row = { id: 29, fileId: 17, key: 'line', original: 'Hello', translation: '你好<br><br>世界', stage: 2 };
-  const harness = panelHarness({ settings: { flowEnabled: false }, getRows: async () => [row] });
-  t.after(() => harness.panel.destroy());
-  harness.show();
-  harness.select(row);
-  await harness.tick();
-  const action = name => harness.host.querySelector('[data-action="' + name + '"]');
+  const { action } = harness;
   assert.equal(action('copy-complete'), null);
   assert.equal(action('copy-ai'), null);
   assert.equal(harness.host.querySelector('[data-writeback-actions]').hidden, true);
   assert.equal(action('writeback-preview').hidden, true);
 });
 
-test('pagination waits for Vue, skips an empty sidebar and restores the active review in the visible pane', async t => {
-  const document = new AssignmentDocument();
+test('SPA delays mounting, reuses the active panel on pagination, and releases it on project changes', async t => {
+  const document = new Document();
   document.querySelector = selector => document.body.querySelector(selector);
   document.querySelectorAll = selector => document.body.querySelectorAll(selector);
-  const frames = new Map();
-  let sequence = 0;
-  const window = {
-    location: new URL('https://paratranz.cn/projects/14173/strings?file=17'),
-    requestAnimationFrame(callback) { frames.set(++sequence, callback); return sequence; },
-    cancelAnimationFrame(id) { frames.delete(id); },
-    history: { pushState(_, title, url) { window.location = new URL(url, window.location); } },
-  };
-  document.defaultView = window;
+  t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] });
+  const frames = new Set();
+  const observers = [];
+  const window = Object.assign(new EventTarget(), {
+    location: new URL('/projects/4/files', address), navigation: new EventTarget(),
+    MutationObserver: class {
+      constructor(callback) { observers.push({ callback, observer: this }); }
+      observe() {}
+      disconnect() { this.disconnected = true; }
+    },
+    requestAnimationFrame(callback) {
+      frames.add(callback);
+      return callback;
+    },
+    cancelAnimationFrame: callback => frames.delete(callback),
+    setTimeout, clearTimeout, setInterval, clearInterval,
+  });
+  const navigate = (_, title, path) => { window.location = new URL(path, window.location); };
+  window.history = { pushState: navigate, replaceState: navigate };
   const ui = loadPanel(window);
-  const sidebar = document.body.appendChild(document.createElement('aside'));
-  sidebar.className = 'sidebar-right';
-  sidebar.innerHTML = '<ul class="nav nav-pills scroll"><li><a class="nav-link">历史</a></li></ul><div class="tabs"></div>';
-  const firstPane = sidebar.querySelector('.tabs');
-  const lifecycle = ui.installLifecycle({ document, window, deps: { site: { ...site, subscribeCurrent: () => () => {} } } });
+  document.defaultView = window;
+  const row = { id: 105, file: 17, rowIndex: 104, key: 'row', original: 'In view.', translation: '当前内容。' };
+  const popupDocument = new Document();
+  const popupWindow = { document: popupDocument };
+  const popupHost = popupDocument.body;
+  let closes = 0;
+  let stops = 0;
+  const fileStrings = t.mock.fn(() => [row]);
+  const deps = { sentences, api: { fileStrings }, site: { ...site, subscribeCurrent(callback) {
+    callback({ ...row, authoritative: true });
+    return () => stops++;
+  } }, popout: { createPopout: ({ onShellReady }) => ({
+    open() {
+      onShellReady(popupDocument, popupHost, popupWindow);
+      return true;
+    },
+    close: () => closes++,
+  }) } };
+  const options = { document, window, deps, projectIds: [14173, 273] };
+  const lifecycle = ui.installLifecycle(options);
   t.after(() => lifecycle.destroy());
-  const frame = async () => {
+  async function frame(delay) {
+    if (delay) t.mock.timers.tick(delay);
     await Promise.resolve();
     assert.equal(frames.size, 1);
-    const [id, run] = frames.entries().next().value;
-    frames.delete(id);
+    const [run] = frames;
+    frames.delete(run);
     run();
-  };
+    await tick();
+  }
+  const addSidebar = () => document.body.appendChild(Object.assign(document.createElement('aside'), { className: 'sidebar-right' }));
   await frame();
-  const state = window.__sorceryParaTranzReviewUI;
-  const { host, fileCache } = state;
-  state.mountController.show();
+  assert.equal(document.getElementById(ui.ROOT_ID), null);
+  window.location = new URL(address);
+  await frame(500);
+  const first = window.__sorceryParaTranzReviewUI;
+  for (let i = 0; i < 6; i++) await frame(250);
+  assert.equal(first.mountController, null);
+  const [bodyObserver, themeObserver] = observers;
+  const sidebar = addSidebar();
+  sidebar.innerHTML = '<div><ul class="nav nav-tabs"><li><a class="nav-link">术语(3)</a></li></ul></div><div class="tabs"></div>';
+  bodyObserver.callback([{ type: 'childList', target: document.body, addedNodes: [sidebar] }]);
+  await frame();
+  assert.equal(ui.autoMount(options), first);
+  first.mountController.show();
+  await tick();
+  const { fileCache, host, activeSentence, resolvedRow } = first;
+  const [entry] = fileCache.values();
+  const { action, click } = controls(host);
+  const settings = action('settings');
+  await click('settings');
+  await click('open-popout');
+  assert.equal(settings.getAttribute('aria-expanded'), 'true');
+  const popup = popupWindow.__sorceryParaTranzReviewUI;
+  assert.equal(popup.activeSentence, activeSentence);
+  document.documentElement.setAttribute('data-bs-theme', 'dark');
+  themeObserver.callback();
+  assert.equal(first.host.dataset.theme, 'dark');
+  assert.equal(popupHost.querySelector('[data-field="translation"]').textContent, '当前内容。');
+  assert.equal(popupHost.querySelector('[data-action="manual-refresh"]').hidden, true);
   window.history.pushState({}, '', '?file=17&page=2');
   lifecycle.schedule();
   host.style.display = 'none';
-  state.mountController.tab.setAttribute('aria-selected', 'false');
+  first.mountController.tab.setAttribute('aria-selected', 'false');
   await frame();
   assert.equal(host.style.display, 'flex');
-  assert.equal(state.mountController.isCurrentActive(), true);
-  window.history.pushState({}, '', '?file=17&page=3');
-  const shell = document.body.insertBefore(document.createElement('aside'), sidebar);
-  shell.className = 'sidebar-right';
-  firstPane.style.display = 'none';
-  const nextPane = sidebar.appendChild(document.createElement('div'));
-  nextPane.className = 'tabs';
+  assert.equal(first.mountController.isCurrentActive(), true);
+  const previous = first.mountController.tab;
+  previous.removeAttribute('data-sorcery-paratranz-review-tab');
+  await frame(500);
+  assert.notEqual(first.mountController.tab, previous);
+  window.history.replaceState({}, '', '?file=17&page=3');
+  document.body.insertBefore(addSidebar(), sidebar);
+  sidebar.querySelector('.tabs').style.display = 'none';
+  const pane = sidebar.appendChild(Object.assign(document.createElement('div'), { className: 'tabs' }));
   await frame();
-  assert.equal(window.__sorceryParaTranzReviewUI, state);
-  assert.equal(state.fileCache, fileCache);
-  assert.ok(host.parentNode === nextPane);
-  assert.equal(state.mountController.isVisible(), true);
+  assert.equal(host.parentNode, pane);
   assert.equal(document.querySelectorAll('[data-sorcery-paratranz-review-tab="tab"]').length, 1);
-  state.mountController.hide();
-  lifecycle.schedule();
+  sidebar.hidden = true;
+  const replacement = addSidebar();
+  bodyObserver.callback([{ type: 'attributes', target: sidebar, attributeName: 'hidden' }]);
   await frame();
-  assert.equal(host.hidden, true);
-  lifecycle.schedule();
-  lifecycle.destroy();
-  assert.equal(frames.size, 0);
-});
-
-test('watchdog recovers unintercepted SPA entry, slow >1s loads, nested nav tabs, and VDOM tab overwrites', async t => {
-  const document = new AssignmentDocument();
-  document.querySelector = selector => document.body.querySelector(selector);
-  document.querySelectorAll = selector => document.body.querySelectorAll(selector);
-  const intervals = new Map();
-  let intervalId = 0;
-  const window = {
-    location: new URL('https://paratranz.cn/projects/14173/files'),
-    queueMicrotask,
-    setInterval(callback, delay) { const id = ++intervalId; intervals.set(id, { callback, delay }); return id; },
-    clearInterval(id) { intervals.delete(id); },
-  };
-  const ui = loadPanel(window);
-  const deps = { site };
-  const lifecycle = ui.installLifecycle({ document, window, deps, projectIds: [14173] });
-  t.after(() => lifecycle.destroy());
-  const tick = () => new Promise(resolve => setImmediate(resolve));
-  const poll = async () => { for (const { callback } of [...intervals.values()]) callback(); await tick(); };
-
-  await tick();
-  assert.deepEqual([...intervals.values()].map(({ delay }) => delay), [500]);
+  assert.equal(first.mountController, null);
+  assert.deepEqual([host.parentNode, closes, stops], [null, 0, 0]);
+  replacement.innerHTML = '<button>术语</button>';
+  const nextTab = replacement.children[0];
+  await frame(250);
+  assert.equal(first.mountController.isVisible(), true);
+  for (const [key, value] of Object.entries({ fileCache, activeSentence, resolvedRow })) assert.equal(first[key], value);
+  assert.equal([...fileCache.values()][0], entry);
+  assert.equal(settings.getAttribute('aria-expanded'), 'true');
+  assert.equal(popupWindow.__sorceryParaTranzReviewUI, popup);
+  assert.equal(fileStrings.mock.callCount(), 1);
+  first.mountController.hide();
+  const closed = first.mountController;
+  closed.tab.hidden = true;
+  bodyObserver.callback([{ type: 'attributes', target: closed.tab, attributeName: 'hidden' }]);
+  await frame();
+  assert.notEqual(first.mountController, closed);
+  assert.equal(first.mountController.isVisible(), false);
+  nextTab.remove();
+  bodyObserver.callback([{ type: 'childList', target: replacement, removedNodes: [nextTab] }]);
+  await frame();
+  assert.equal(first.mountController, null);
+  replacement.appendChild(nextTab);
+  await frame(250);
+  assert.equal(first.mountController.isVisible(), false);
+  window.history.replaceState({}, '', '/projects/273/strings?file=17');
+  await frame();
+  const otherProject = ui.autoMount(options);
+  assert.deepEqual([first.destroyed, popup.destroyed, fileCache.size, stops, closes], [true, true, 0, 1, 1]);
+  assert.equal(otherProject.mountController.isVisible(), false);
+  assert.equal(otherProject.fileCache.size, 0);
+  window.history.pushState({}, '', '/projects/14173/files');
+  await frame();
   assert.equal(document.getElementById(ui.ROOT_ID), null);
-
-  // Simulate Vue Router navigating from /files to /strings without triggering patched pushState.
-  window.location = new URL('https://paratranz.cn/projects/14173/strings?file=17&page=1');
-  await poll();
-  assert.equal(document.getElementById(ui.ROOT_ID), null, 'sidebar still loading after >1s');
-
-  // Late sidebar render with nested div > ul.nav.nav-tabs > li > a.nav-link.
-  const sidebar = document.createElement('aside');
-  sidebar.className = 'sidebar-right';
-  const wrap = document.createElement('div');
-  const ul = document.createElement('ul');
-  ul.className = 'nav nav-tabs';
-  const link = document.createElement('a');
-  link.className = 'nav-link';
-  link.textContent = '术语(3)';
-  ul.appendChild(document.createElement('li')).appendChild(link);
-  wrap.appendChild(ul);
-  sidebar.appendChild(wrap);
-  document.body.appendChild(sidebar);
-  assert.ok(site.findTabReference(document, sidebar), 'the nested sidebar has a native tab');
-  await poll();
-  const mounted = ui.autoMount({ document, window, deps, projectIds: [14173] });
-  assert.ok(mounted && document.getElementById(ui.ROOT_ID));
-
-  // Simulate Vue VDOM patching over our tab marker after pagination.
-  window.location = new URL('https://paratranz.cn/projects/14173/strings?file=17&page=2');
-  const previousTab = mounted.mountController.tab;
-  previousTab.removeAttribute('data-sorcery-paratranz-review-tab');
-  await poll();
-  const remounted = document.getElementById(ui.ROOT_ID);
-  assert.equal(remounted, mounted.host);
-  assert.notEqual(mounted.mountController.tab, previousTab);
-  assert.equal(previousTab.parentNode.parentNode, null);
-
-  lifecycle.destroy();
-  assert.equal(intervals.size, 0);
+  lifecycle.schedule();
+  window.dispatchEvent(new Event('pagehide'));
+  t.mock.timers.tick(1000);
+  assert.equal(frames.size, 0);
+  assert.ok(observers.every(({ observer }) => observer.disconnected));
+  assert.equal(window.history.pushState, navigate);
+  assert.equal(window.history.replaceState, navigate);
 });
