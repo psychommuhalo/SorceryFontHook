@@ -10,34 +10,9 @@
 #include <iterator>
 #include <string>
 #include <string_view>
+#include <utility>
 
 namespace {
-class TempDirectory {
-public:
-    TempDirectory() {
-        std::array<wchar_t, MAX_PATH> temp_path{};
-        std::array<wchar_t, MAX_PATH> temp_name{};
-        SFH_REQUIRE(GetTempPathW(static_cast<DWORD>(temp_path.size()), temp_path.data()) != 0);
-        SFH_REQUIRE(GetTempFileNameW(temp_path.data(), L"sfh", 0, temp_name.data()) != 0);
-        std::error_code error;
-        SFH_REQUIRE(std::filesystem::remove(temp_name.data(), error));
-        SFH_REQUIRE(!error);
-        SFH_REQUIRE(std::filesystem::create_directory(temp_name.data(), error));
-        SFH_REQUIRE(!error);
-        path_ = temp_name.data();
-    }
-
-    ~TempDirectory() {
-        std::error_code error;
-        std::filesystem::remove_all(path_, error);
-    }
-
-    const std::filesystem::path& path() const noexcept { return path_; }
-
-private:
-    std::filesystem::path path_;
-};
-
 constexpr std::string_view valid_ini =
     "[general]\n"
     "font_root=mods/fonts\n"
@@ -48,22 +23,53 @@ constexpr std::string_view valid_ini =
     "Journal=zh_Journal\n";
 
 void write_file(const std::filesystem::path& path, std::string_view contents) {
-    std::ofstream output(path, std::ios::binary | std::ios::trunc);
-    SFH_REQUIRE(output.good());
-    output.write(contents.data(), static_cast<std::streamsize>(contents.size()));
-    SFH_REQUIRE(output.good());
-}
-
-std::filesystem::path prepare_root(TempDirectory& temp) {
-    std::error_code error;
-    SFH_REQUIRE(std::filesystem::create_directories(temp.path() / L"mods" / L"fonts", error));
-    SFH_REQUIRE(!error);
-    return temp.path();
+    std::ofstream output(path, std::ios::binary);
+    SFH_REQUIRE(output.write(contents.data(), static_cast<std::streamsize>(contents.size())));
 }
 
 void write_config(const std::filesystem::path& root, std::string_view contents) {
     write_file(root / L"mods" / L"SorceryFontHook.ini", contents);
 }
+
+class TempDirectory {
+public:
+    explicit TempDirectory(bool prepare_fonts = true) {
+        std::array<wchar_t, MAX_PATH> temp_path{};
+        std::array<wchar_t, MAX_PATH> temp_name{};
+        SFH_REQUIRE(GetTempPathW(static_cast<DWORD>(temp_path.size()), temp_path.data()) != 0);
+        SFH_REQUIRE(GetTempFileNameW(temp_path.data(), L"sfh", 0, temp_name.data()) != 0);
+        std::error_code error;
+        SFH_REQUIRE(std::filesystem::remove(temp_name.data(), error));
+        SFH_REQUIRE(!error);
+        SFH_REQUIRE(std::filesystem::create_directory(temp_name.data(), error));
+        SFH_REQUIRE(!error);
+        path_ = temp_name.data();
+        if (prepare_fonts) SFH_REQUIRE(std::filesystem::create_directories(path_ / L"mods/fonts"));
+    }
+
+    ~TempDirectory() {
+        std::error_code error;
+        std::filesystem::remove_all(path_, error);
+    }
+
+    const std::filesystem::path& path() const noexcept { return path_; }
+
+    sfh::Config load(std::string_view contents) const {
+        write_config(path_, contents);
+        auto result = sfh::load_config(path_);
+        SFH_REQUIRE(result.status == sfh::ConfigLoadStatus::loaded && result.config);
+        return std::move(*result.config);
+    }
+
+    void reject(std::string_view contents) const {
+        write_config(path_, contents);
+        const auto result = sfh::load_config(path_);
+        SFH_REQUIRE(result.status == sfh::ConfigLoadStatus::invalid && !result.config);
+    }
+
+private:
+    std::filesystem::path path_;
+};
 
 std::string with_spirit_names(std::string_view spirit_names) {
     return std::string(valid_ini) + "\n[spirit_names]\n" + std::string(spirit_names);
@@ -87,7 +93,7 @@ std::string with_release_chinese_features() {
 
 SFH_TEST(config_load_outcomes_are_distinct) {
     TempDirectory temp;
-    const auto root = prepare_root(temp);
+    const auto& root = temp.path();
 
     const auto missing = sfh::load_config(root);
     SFH_REQUIRE(missing.status == sfh::ConfigLoadStatus::missing);
@@ -120,19 +126,14 @@ SFH_TEST(config_load_outcomes_are_distinct) {
 
 SFH_TEST(config_accepts_log_level_without_font_root) {
     TempDirectory temp;
-    const auto root = prepare_root(temp);
     const auto ini = std::string(valid_ini.substr(valid_ini.find("max_resource_bytes")));
-    write_config(root, "[general]\nlog_level=info\n" + ini);
-    const auto loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-    SFH_REQUIRE(loaded.config->log_level() == sfh::LogSeverity::info);
-    write_config(root, "[general]\nlog_level=unknown\n" + ini);
-    SFH_REQUIRE(sfh::load_config(root).status == sfh::ConfigLoadStatus::invalid);
+    const auto loaded = temp.load("[general]\nlog_level=info\n" + ini);
+    SFH_REQUIRE(loaded.log_level() == sfh::LogSeverity::info);
+    temp.reject("[general]\nlog_level=unknown\n" + ini);
 }
 
 SFH_TEST(config_language_hotkey_accepts_virtual_keys_without_loose_locale_root) {
     TempDirectory temp;
-    const auto root = prepare_root(temp);
     SFH_REQUIRE(sfh::parse_toggle_key("F1") == VK_F1);
     SFH_REQUIRE(sfh::parse_toggle_key("f24") == VK_F24);
     SFH_REQUIRE(sfh::parse_toggle_key("121") == VK_F10);
@@ -142,12 +143,11 @@ SFH_TEST(config_language_hotkey_accepts_virtual_keys_without_loose_locale_root) 
         SFH_REQUIRE(sfh::parse_toggle_key(key) == 0);
     }
 
-    write_config(root, std::string(valid_ini) +
+    auto loaded = temp.load(std::string(valid_ini) +
         "\n[language]\nprofile=original\ntoggle_key=121\ntoggle_enabled=off\n");
-    auto loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.config && loaded.config->locale());
-    SFH_REQUIRE(!loaded.config->locale_root());
-    sfh::LocaleState disabled(*loaded.config->locale());
+    SFH_REQUIRE(loaded.locale());
+    SFH_REQUIRE(!loaded.locale_root());
+    sfh::LocaleState disabled(*loaded.locale());
     SFH_REQUIRE(disabled.mode() == sfh::LocaleMode::en);
     SFH_REQUIRE(disabled.toggle_virtual_key() == VK_F10);
     SFH_REQUIRE(!disabled.toggle_enabled());
@@ -155,34 +155,43 @@ SFH_TEST(config_language_hotkey_accepts_virtual_keys_without_loose_locale_root) 
     SFH_REQUIRE(!poller.start(disabled, GetCurrentProcessId()));
     SFH_REQUIRE(!poller.running());
 
-    write_config(root, std::string(valid_ini) + "\n[language]\ntoggle_key=F25\ntoggle_enabled=on\n");
-    loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.config && loaded.config->locale());
-    SFH_REQUIRE(loaded.config->locale()->toggle_virtual_key == 'Q');
-    SFH_REQUIRE(loaded.config->locale()->toggle_enabled);
+    loaded = temp.load(std::string(valid_ini) + "\n[language]\ntoggle_key=F25\ntoggle_enabled=on\n");
+    SFH_REQUIRE(loaded.locale());
+    SFH_REQUIRE(loaded.locale()->toggle_virtual_key == 'Q');
+    SFH_REQUIRE(loaded.locale()->toggle_enabled);
+
+    sfh::LocaleState active(*loaded.locale());
+    SFH_REQUIRE(active.toggle_virtual_key() == 'Q' && active.mode() == sfh::LocaleMode::zh);
+    auto displayed = active.mode();
+    SFH_REQUIRE(active.register_refresh_listener(&displayed, [](void* context, sfh::LocaleMode mode) noexcept {
+        *static_cast<sfh::LocaleMode*>(context) = mode;
+    }));
+    for (const auto mode : {sfh::LocaleMode::en, sfh::LocaleMode::zh}) {
+        active.toggle();
+        active.poll_refresh_on_main_thread();
+        SFH_REQUIRE(active.mode() == mode && displayed == mode);
+    }
+    active.unregister_refresh_listener(&displayed);
 }
 
 SFH_TEST(config_language_hotkey_overrides_legacy_settings) {
     TempDirectory temp;
-    const auto root = prepare_root(temp);
     auto ini = with_release_chinese_features();
     ini.insert(ini.find("locale_root="), "locale_toggle=3\n");
-    write_config(root, ini);
-    auto loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.config && loaded.config->locale());
-    SFH_REQUIRE(loaded.config->locale()->toggle_virtual_key == '3');
+    auto loaded = temp.load(ini);
+    SFH_REQUIRE(loaded.locale());
+    SFH_REQUIRE(loaded.locale()->toggle_virtual_key == '3');
 
-    write_config(root, ini + "\n[language]\ntoggle_key=F24\n");
-    loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.config && loaded.config->locale());
-    SFH_REQUIRE(loaded.config->locale()->toggle_virtual_key == VK_F24);
-    SFH_REQUIRE(loaded.config->locale()->toggle_enabled);
+    loaded = temp.load(ini + "\n[language]\ntoggle_key=F24\n");
+    SFH_REQUIRE(loaded.locale());
+    SFH_REQUIRE(loaded.locale()->toggle_virtual_key == VK_F24);
+    SFH_REQUIRE(loaded.locale()->toggle_enabled);
 }
 
 SFH_TEST(config_vector_font_bindings_round_trip_through_manager) {
     namespace fs = std::filesystem;
     using namespace sfh::launcher;
-    TempDirectory temp;
+    TempDirectory temp(false);
     const auto hook = temp.path() / L"SorceryFontHook";
     SFH_REQUIRE(fs::create_directories(hook / L"mods" / L"fonts"));
     const auto player = hook / L"mods" / L"SorceryFontHook.ini";
@@ -269,18 +278,16 @@ SFH_TEST(config_vector_font_bindings_round_trip_through_manager) {
 
 SFH_TEST(config_vector_font_bindings_reject_invalid_entries) {
     TempDirectory temp;
-    const auto root = prepare_root(temp);
     for (const auto entry : {"Baskerville=file:#2\n", "Baskerville=system:Book#\n",
                              "Baskerville=Book#-1\n", "Baskerville=Book#4294967296\n",
                              "NotAProfile=Book\n", "Journal=\nJournal=Book\n",
                              "Journal=Book\n[vector_fonts]\nBaskerville=Book\n"}) {
-        write_config(root, std::string(valid_ini) + "[vector_fonts]\n" + entry);
-        SFH_REQUIRE(sfh::load_config(root).status == sfh::ConfigLoadStatus::invalid);
+        temp.reject(std::string(valid_ini) + "[vector_fonts]\n" + entry);
     }
 }
 
 SFH_TEST(config_absent_mods_directory_is_missing) {
-    TempDirectory temp;
+    TempDirectory temp(false);
     const auto loaded = sfh::load_config(temp.path());
     SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::missing);
     SFH_REQUIRE(!loaded.config.has_value());
@@ -288,25 +295,21 @@ SFH_TEST(config_absent_mods_directory_is_missing) {
 
 SFH_TEST(config_player_font_scale_does_not_disable_font_loading) {
     TempDirectory temp;
-    const auto root = prepare_root(temp);
     for (const auto value : {"1.25", "0.5", "2.0", "nan", "0", "-1", "3", "oops"}) {
         auto ini = std::string(valid_ini);
         ini.insert(ini.find("font_root="), std::string("font_scale=") + value + "\n");
-        write_config(root, ini);
-        const auto loaded = sfh::load_config(root);
-        SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-        SFH_REQUIRE(loaded.config->mapping_for("Baskerville") != nullptr);
+        const auto loaded = temp.load(ini);
+        SFH_REQUIRE(loaded.mapping_for("Baskerville") != nullptr);
         const auto expected = std::string_view(value) == "1.25" ? 1.25f :
             std::string_view(value) == "0.5" ? 0.5f :
             std::string_view(value) == "2.0" ? 2.0f : 1.0f;
-        SFH_REQUIRE(loaded.config->font_scale() == expected);
+        SFH_REQUIRE(loaded.font_scale() == expected);
     }
-    write_config(root, valid_ini);
-    SFH_REQUIRE(sfh::load_config(root).config->font_scale() == 1.0f);
+    SFH_REQUIRE(temp.load(valid_ini).font_scale() == 1.0f);
 }
 
 SFH_TEST(config_packaged_defaults_are_fallbacks_and_user_files_win) {
-    TempDirectory temp;
+    TempDirectory temp(false);
     const auto& root = temp.path();
     std::error_code error;
     SFH_REQUIRE(std::filesystem::create_directories(root / L"defaults" / L"mods", error));
@@ -335,7 +338,7 @@ SFH_TEST(config_packaged_defaults_are_fallbacks_and_user_files_win) {
 
 SFH_TEST(config_existing_dangling_ini_is_invalid) {
     TempDirectory temp;
-    const auto root = prepare_root(temp);
+    const auto& root = temp.path();
     const auto config_path = root / L"mods" / L"SorceryFontHook.ini";
 
     std::error_code error;
@@ -352,7 +355,7 @@ SFH_TEST(config_existing_dangling_ini_is_invalid) {
 }
 
 SFH_TEST(config_non_directory_mods_path_is_invalid) {
-    TempDirectory temp;
+    TempDirectory temp(false);
     write_file(temp.path() / L"mods", "not a directory");
 
     const auto loaded = sfh::load_config(temp.path());
@@ -362,30 +365,22 @@ SFH_TEST(config_non_directory_mods_path_is_invalid) {
 
 SFH_TEST(config_loads_strict_dll_relative_font_mappings) {
     TempDirectory temp;
-    const auto root = prepare_root(temp);
-    write_config(root, "  # comment\r\n; comment\r\n\r\n" + std::string(valid_ini));
-
-    const auto loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-    SFH_REQUIRE(loaded.config.has_value());
-    const auto* mapping = loaded.config->mapping_for("Baskerville");
+    const auto loaded = temp.load("  # comment\r\n; comment\r\n\r\n" + std::string(valid_ini));
+    const auto* mapping = loaded.mapping_for("Baskerville");
     SFH_REQUIRE(mapping != nullptr);
     SFH_REQUIRE(mapping->replacement_name == "zh_Baskerville");
 
-    SFH_REQUIRE(loaded.config->mapping_for("baskerville") == nullptr);
-    SFH_REQUIRE(loaded.config->mappings().size() == 2);
-    SFH_REQUIRE(loaded.config->mappings()[0].original_name == "Baskerville");
+    SFH_REQUIRE(loaded.mapping_for("baskerville") == nullptr);
+    SFH_REQUIRE(loaded.mappings().size() == 2);
+    SFH_REQUIRE(loaded.mappings()[0].original_name == "Baskerville");
 }
 
 SFH_TEST(config_body_italic_style_defaults_to_bold_and_accepts_mixed_case) {
     using sfh::BodyItalicStyle;
     TempDirectory temp;
-    const auto root = prepare_root(temp);
 
-    write_config(root, valid_ini);
-    const auto defaults = sfh::load_config(root);
-    SFH_REQUIRE(defaults.config.has_value());
-    SFH_REQUIRE(defaults.config->body_italic_style() == BodyItalicStyle::bold);
+    const auto defaults = temp.load(valid_ini);
+    SFH_REQUIRE(defaults.body_italic_style() == BodyItalicStyle::bold);
 
     for (const auto [value, expected] : std::array{
              std::pair{"BOLD", BodyItalicStyle::bold},
@@ -394,19 +389,16 @@ SFH_TEST(config_body_italic_style_defaults_to_bold_and_accepts_mixed_case) {
              std::pair{"italics", BodyItalicStyle::bold},
              std::pair{"", BodyItalicStyle::bold},
          }) {
-        write_config(root, std::string("[general]\nbody_italic_style=") + value +
+        const auto loaded = temp.load(std::string("[general]\nbody_italic_style=") + value +
             "\nfont_root=mods/fonts\nmax_resource_bytes=67108864\n[fonts]\n"
             "Baskerville=zh_Baskerville\n");
-        const auto loaded = sfh::load_config(root);
-        SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-        SFH_REQUIRE(loaded.config.has_value());
-        SFH_REQUIRE(loaded.config->body_italic_style() == expected);
+        SFH_REQUIRE(loaded.body_italic_style() == expected);
     }
 }
 
 SFH_TEST(config_high_dpi_defaults_on_and_rejects_invalid_or_duplicate_values) {
     TempDirectory temp;
-    const auto root = prepare_root(temp);
+    const auto& root = temp.path();
     const auto load = [&](std::string_view settings) {
         write_config(root, std::string(settings) + std::string(valid_ini));
         return sfh::load_config(root);
@@ -429,93 +421,68 @@ SFH_TEST(config_high_dpi_defaults_on_and_rejects_invalid_or_duplicate_values) {
 
 SFH_TEST(config_font_subpixel_accepts_only_coverage_orders) {
     TempDirectory temp;
-    const auto root = prepare_root(temp);
     for (const auto& [entry, expected] : {
             std::pair{"", sfh::FontSubpixel::off}, {"font_subpixel=off", sfh::FontSubpixel::off},
             {"font_subpixel=rgb", sfh::FontSubpixel::rgb}, {"font_subpixel=BGR", sfh::FontSubpixel::bgr}}) {
-        write_config(root, std::string("[general]\n") + entry + "\n" + std::string(valid_ini));
-        const auto loaded = sfh::load_config(root);
-        SFH_REQUIRE(loaded.config && loaded.config->font_subpixel() == expected);
+        const auto loaded = temp.load(std::string("[general]\n") + entry + "\n" + std::string(valid_ini));
+        SFH_REQUIRE(loaded.font_subpixel() == expected);
     }
     for (auto invalid : {"", "on", "grb", "rgb\nfont_subpixel=off"}) {
-        write_config(root, std::string("[general]\nfont_subpixel=") + invalid + "\n" + std::string(valid_ini));
-        SFH_REQUIRE(sfh::load_config(root).status == sfh::ConfigLoadStatus::invalid);
+        temp.reject(std::string("[general]\nfont_subpixel=") + invalid + "\n" + std::string(valid_ini));
     }
 }
 
 SFH_TEST(config_combat_zh_punctuation_cleanup_accepts_booleans_and_defaults_on) {
     TempDirectory temp;
-    const auto root = prepare_root(temp);
 
-    write_config(root, valid_ini);
-    auto loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-    SFH_REQUIRE(loaded.config.has_value());
-    SFH_REQUIRE(loaded.config->combat_zh_punctuation_cleanup_enabled());
+    auto loaded = temp.load(valid_ini);
+    SFH_REQUIRE(loaded.combat_zh_punctuation_cleanup_enabled());
 
     for (const auto [value, expected] : std::array{
              std::pair{"on", true}, std::pair{"ON", true}, std::pair{"On", true},
              std::pair{"true", true}, std::pair{"1", true}, std::pair{"off", false},
          }) {
-        write_config(root, with_combat_punctuation_cleanup(value));
-        loaded = sfh::load_config(root);
-        SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-        SFH_REQUIRE(loaded.config.has_value());
-        SFH_REQUIRE(loaded.config->combat_zh_punctuation_cleanup_enabled() == expected);
+        loaded = temp.load(with_combat_punctuation_cleanup(value));
+        SFH_REQUIRE(loaded.combat_zh_punctuation_cleanup_enabled() == expected);
     }
 
-    write_config(root, with_combat_punctuation_cleanup("enabled"));
-    loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::invalid);
-    SFH_REQUIRE(!loaded.config.has_value());
-
-    write_config(root,
-        "[general]\nfont_root=mods/fonts\ncombat_zh_punctuation_cleanup=on\n"
+    temp.reject(with_combat_punctuation_cleanup("enabled"));
+    temp.reject("[general]\nfont_root=mods/fonts\ncombat_zh_punctuation_cleanup=on\n"
         "combat_zh_punctuation_cleanup=off\nmax_resource_bytes=67108864\n"
         "[fonts]\nBaskerville=zh_Baskerville\n");
-    loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::invalid);
-    SFH_REQUIRE(!loaded.config.has_value());
 }
 
 SFH_TEST(config_release_chinese_features_coexist_with_explicit_font_mappings) {
     TempDirectory temp;
-    const auto root = prepare_root(temp);
+    const auto& root = temp.path();
     std::error_code error;
     SFH_REQUIRE(std::filesystem::create_directory(root / L"Localization", error));
     SFH_REQUIRE(!error);
-    write_config(root, with_release_chinese_features());
-
-    const auto loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-    SFH_REQUIRE(loaded.config.has_value());
-    SFH_REQUIRE(loaded.config->combat_zh_punctuation_cleanup_enabled());
-    SFH_REQUIRE(loaded.config->mapping_for("Baskerville") != nullptr);
-    SFH_REQUIRE(loaded.config->mapping_for("Baskerville")->replacement_name == "zh_Baskerville");
-    SFH_REQUIRE(loaded.config->mapping_for("Journal") != nullptr);
-    SFH_REQUIRE(loaded.config->mapping_for("Journal")->replacement_name == "zh_Journal");
-    SFH_REQUIRE(loaded.config->locale_root().has_value());
-    SFH_REQUIRE(loaded.config->locale().has_value());
+    const auto loaded = temp.load(with_release_chinese_features());
+    SFH_REQUIRE(loaded.combat_zh_punctuation_cleanup_enabled());
+    SFH_REQUIRE(loaded.mapping_for("Baskerville") != nullptr);
+    SFH_REQUIRE(loaded.mapping_for("Baskerville")->replacement_name == "zh_Baskerville");
+    SFH_REQUIRE(loaded.mapping_for("Journal") != nullptr);
+    SFH_REQUIRE(loaded.mapping_for("Journal")->replacement_name == "zh_Journal");
+    SFH_REQUIRE(loaded.locale_root().has_value());
+    SFH_REQUIRE(loaded.locale().has_value());
     const auto expected_locale_root = std::filesystem::weakly_canonical(
         root / L"Localization", error);
     SFH_REQUIRE(!error);
-    SFH_REQUIRE(*loaded.config->locale_root() == expected_locale_root);
+    SFH_REQUIRE(*loaded.locale_root() == expected_locale_root);
 }
 
 SFH_TEST(config_developer_punctuation_ini_is_strict_and_defaults_on_failure) {
     TempDirectory temp;
-    const auto root = prepare_root(temp);
-    write_config(root, valid_ini);
-    auto loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-    SFH_REQUIRE(loaded.config.has_value());
-    SFH_REQUIRE(!loaded.config->developer_punctuation_rules().replacements.empty());
-    SFH_REQUIRE(loaded.config->developer_punctuation_rules().max_passes == 64);
+    auto loaded = temp.load(valid_ini);
+    SFH_REQUIRE(!loaded.developer_punctuation_rules().replacements.empty());
+    SFH_REQUIRE(loaded.developer_punctuation_rules().max_passes == 64);
 
-    const auto write_rules = [&](std::string_view rules) {
-        write_config(root, "\xEF\xBB\xBF" + std::string(valid_ini) + '\n' + std::string(rules));
+    const auto load_rules = [&](std::string_view rules) {
+        const auto config = temp.load("\xEF\xBB\xBF" + std::string(valid_ini) + '\n' + std::string(rules));
+        return config.developer_punctuation_rules();
     };
-    write_rules(
+    const auto rules = load_rules(
         "# \xE4\xB8\xAD\xE6\x96\x87\xE6\xB3\xA8\xE9\x87\x8A\n"
         "[punctuation]\n"
         "// \xE4\xB8\xAD\xE6\x96\x87\xE6\xB3\xA8\xE9\x87\x8A\n"
@@ -531,10 +498,6 @@ SFH_TEST(config_developer_punctuation_ini_is_strict_and_defaults_on_failure) {
         "\xEF\xBC\x8C\xE3\x80\x82=\xE3\x80\x82\n"
         "\xE2\x80\xA6\xE2\x80\x94=\xE2\x80\xA6\n"
         "\\;;=;\n");
-    loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-    SFH_REQUIRE(loaded.config.has_value());
-    const auto& rules = loaded.config->developer_punctuation_rules();
     SFH_REQUIRE(rules.enabled);
     SFH_REQUIRE(rules.max_passes == 7);
     SFH_REQUIRE(rules.cjk_only);
@@ -550,61 +513,39 @@ SFH_TEST(config_developer_punctuation_ini_is_strict_and_defaults_on_failure) {
     SFH_REQUIRE(rules.replacements[3].from == u";;");
     SFH_REQUIRE(rules.replacements[3].to == u";");
 
-    write_rules("[punctuation]\nenabled=on\nmax_passes=7\ncjk_only=on\n"
+    const auto defaults = load_rules("[punctuation]\nenabled=on\nmax_passes=7\ncjk_only=on\n"
                "ignore_spaces_between=on\nrepeat_until_stable=on\n\n[punctuation_replace]\n"
                ".,=\xEF\xBC\x8C\n.,=\xEF\xBC\x8C\n");
-    loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-    SFH_REQUIRE(loaded.config.has_value());
-    const auto& defaults = loaded.config->developer_punctuation_rules();
     SFH_REQUIRE(defaults.enabled);
     SFH_REQUIRE(defaults.max_passes == 64);
     SFH_REQUIRE(!defaults.replacements.empty());
 
-    write_rules("[punctuation]\nenabled=on\nmax_passes=7\ncjk_only=off\n"
+    const auto configured = load_rules("[punctuation]\nenabled=on\nmax_passes=7\ncjk_only=off\n"
         "ignore_spaces_between=off\nrepeat_until_stable=off\n\n[punctuation_replace]\n.,=\xEF\xBC\x8C\n");
-    loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-    SFH_REQUIRE(loaded.config.has_value());
-    const auto& configured = loaded.config->developer_punctuation_rules();
     SFH_REQUIRE(!configured.cjk_only);
     SFH_REQUIRE(!configured.ignore_spaces_between);
     SFH_REQUIRE(!configured.repeat_until_stable);
-
-    write_rules("[punctuation]\nenabled=on\nmax_passes=7\ncjk_only=on\n"
-        "ignore_spaces_between=on\nrepeat_until_stable=on\n\n[punctuation_replace]\n,=,,,,,,,,\n");
-    loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-    SFH_REQUIRE(loaded.config.has_value());
-    SFH_REQUIRE(loaded.config->developer_punctuation_rules().max_passes == 64);
-
-    write_rules("[punctuation]\nenabled=on\nmax_passes=7\ncjk_only=on\n"
-        "ignore_spaces_between=on\nrepeat_until_stable=on\n\n[punctuation_replace]\n,=.\n");
-    loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-    SFH_REQUIRE(loaded.config.has_value());
-    SFH_REQUIRE(loaded.config->developer_punctuation_rules().max_passes == 64);
+    for (const auto* invalid : {",=,,,,,,,,\n", ",=.\n"}) {
+        const auto fallback = load_rules(std::string("[punctuation]\nenabled=on\nmax_passes=7\ncjk_only=on\n") +
+            "ignore_spaces_between=on\nrepeat_until_stable=on\n\n[punctuation_replace]\n" + invalid);
+        SFH_REQUIRE(fallback.max_passes == 64);
+    }
 }
 
 SFH_TEST(config_main_ini_allows_language_and_punctuation_sections) {
     TempDirectory temp;
-    const auto root = prepare_root(temp);
     const auto main = std::string("\xEF\xBB\xBF") + std::string(valid_ini) +
         "\n[language]\nshow_selector=off\nprofile=zh-CN\nselector_default=zh-CN\n"
         "[punctuation]\nenabled=off\nmax_passes=3\ncjk_only=on\n"
         "ignore_spaces_between=on\nrepeat_until_stable=on\n"
         "[punctuation_replace]\n,,=,\n";
-    write_config(root, main);
-    const auto loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.config.has_value());
-    const auto& rules = loaded.config->developer_punctuation_rules();
+    const auto loaded = temp.load(main);
+    const auto& rules = loaded.developer_punctuation_rules();
     SFH_REQUIRE(!rules.enabled);
     SFH_REQUIRE(rules.max_passes == 3);
     SFH_REQUIRE(rules.replacements.size() == 1);
-    write_config(root, main + ",,=,\n");
-    const auto invalid_rules = sfh::load_config(root);
-    SFH_REQUIRE(invalid_rules.config.has_value());
-    SFH_REQUIRE(invalid_rules.config->developer_punctuation_rules().max_passes == 64);
+    const auto invalid_rules = temp.load(main + ",,=,\n");
+    SFH_REQUIRE(invalid_rules.developer_punctuation_rules().max_passes == 64);
 }
 
 SFH_TEST(config_release_punctuation_rules_match_compiled_order_and_share_cache) {
@@ -624,9 +565,9 @@ SFH_TEST(config_release_punctuation_rules_match_compiled_order_and_share_cache) 
     tail.replace(pass_limit, sizeof("max_passes=64") - 1, "max_passes=63");
 
     TempDirectory temp;
-    const auto root = prepare_root(temp);
+    const auto& root = temp.path();
     write_config(root, std::string(valid_ini) + '\n' + tail);
-    auto altered = sfh::load_config(root);
+    const auto altered = sfh::load_config(root);
     SFH_REQUIRE(altered.config);
     const auto& loaded = altered.config->developer_punctuation_rules();
     SFH_REQUIRE(loaded.max_passes == 63);
@@ -647,18 +588,14 @@ SFH_TEST(config_release_punctuation_rules_match_compiled_order_and_share_cache) 
 
 SFH_TEST(config_punctuation_rule_limit_keeps_first_192_replacements) {
     TempDirectory temp;
-    const auto root = prepare_root(temp);
     std::string ini = std::string(valid_ini) + "\n[punctuation]\nenabled=on\nmax_passes=7\n"
         "cjk_only=on\nignore_spaces_between=on\nrepeat_until_stable=on\n[punctuation_replace]\n";
     for (int i = 100; i < 292; ++i) ini += std::to_string(i) + "=。\n";
-    write_config(root, ini);
-    const auto loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.config && loaded.config->developer_punctuation_rules().replacements.size() == 192);
-    write_config(root, ini + "292=。\n");
-    const auto truncated = sfh::load_config(root);
-    SFH_REQUIRE(truncated.config);
-    const auto& expected = loaded.config->developer_punctuation_rules().replacements;
-    const auto& actual = truncated.config->developer_punctuation_rules().replacements;
+    const auto loaded = temp.load(ini);
+    SFH_REQUIRE(loaded.developer_punctuation_rules().replacements.size() == 192);
+    const auto truncated = temp.load(ini + "292=。\n");
+    const auto& expected = loaded.developer_punctuation_rules().replacements;
+    const auto& actual = truncated.developer_punctuation_rules().replacements;
     SFH_REQUIRE(actual.size() == expected.size());
     for (size_t i = 0; i < expected.size(); ++i) {
         SFH_REQUIRE(actual[i].from == expected[i].from && actual[i].to == expected[i].to);
@@ -667,54 +604,44 @@ SFH_TEST(config_punctuation_rule_limit_keeps_first_192_replacements) {
 
 SFH_TEST(config_map_label_scale_is_bounded_and_independent_of_body_scale) {
     TempDirectory temp;
-    const auto root = prepare_root(temp);
     for (const auto& [text, expected] : std::array{
         std::pair{"1.5", 1.5f}, std::pair{"0.5", 0.5f}, std::pair{"3.0", 3.0f},
         std::pair{"0.49", 1.0f}, std::pair{"3.01", 1.0f}, std::pair{"nan", 1.0f},
         std::pair{"inf", 1.0f}, std::pair{"invalid", 1.0f}}) {
         auto ini = std::string(valid_ini);
         ini.insert(ini.find('\n') + 1, std::string("map_label_scale=") + text + "\nfont_scale=1.2\n");
-        write_config(root, ini);
-        const auto loaded = sfh::load_config(root);
-        SFH_REQUIRE(loaded.config.has_value());
-        SFH_REQUIRE(loaded.config->map_label_scale() == expected);
-        SFH_REQUIRE(loaded.config->font_scale() == 1.2f);
+        const auto loaded = temp.load(ini);
+        SFH_REQUIRE(loaded.map_label_scale() == expected);
+        SFH_REQUIRE(loaded.font_scale() == 1.2f);
     }
 }
 
 SFH_TEST(config_parses_optional_utf8_chinese_spirit_names_with_exact_lookup) {
     TempDirectory temp;
-    const auto root = prepare_root(temp);
 
-    write_config(root, valid_ini);
-    auto loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-    SFH_REQUIRE(loaded.config->spirit_name_for("Panther") == nullptr);
-    SFH_REQUIRE(loaded.config->spirit_names().empty());
+    auto loaded = temp.load(valid_ini);
+    SFH_REQUIRE(loaded.spirit_name_for("Panther") == nullptr);
+    SFH_REQUIRE(loaded.spirit_names().empty());
 
-    write_config(root, with_spirit_names(
+    loaded = temp.load(with_spirit_names(
         "Panther=\xE9\xBB\x91\xE8\xB1\xB9\n"
         "Yb'ran=\xE4\xBC\x8A\xE5\xB8\x83\xE5\x85\xB0\n"
         "Sea Lion=\xE6\xB5\xB7\xE7\x8B\xAE\n"
         "Long-horn=\xE9\x95\xBF\xE8\xA7\x92\xE5\x85\xBD\n"));
-    loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-    SFH_REQUIRE(loaded.config.has_value());
-    SFH_REQUIRE(loaded.config->spirit_names().size() == 4);
-    SFH_REQUIRE(*loaded.config->spirit_name_for("Panther") ==
+    SFH_REQUIRE(loaded.spirit_names().size() == 4);
+    SFH_REQUIRE(*loaded.spirit_name_for("Panther") ==
                 "\xE9\xBB\x91\xE8\xB1\xB9");
-    SFH_REQUIRE(*loaded.config->spirit_name_for("Yb'ran") ==
+    SFH_REQUIRE(*loaded.spirit_name_for("Yb'ran") ==
                 "\xE4\xBC\x8A\xE5\xB8\x83\xE5\x85\xB0");
-    SFH_REQUIRE(*loaded.config->spirit_name_for("Sea Lion") ==
+    SFH_REQUIRE(*loaded.spirit_name_for("Sea Lion") ==
                 "\xE6\xB5\xB7\xE7\x8B\xAE");
-    SFH_REQUIRE(*loaded.config->spirit_name_for("Long-horn") ==
+    SFH_REQUIRE(*loaded.spirit_name_for("Long-horn") ==
                 "\xE9\x95\xBF\xE8\xA7\x92\xE5\x85\xBD");
-    SFH_REQUIRE(loaded.config->spirit_name_for("panther") == nullptr);
+    SFH_REQUIRE(loaded.spirit_name_for("panther") == nullptr);
 }
 
 SFH_TEST(config_rejects_invalid_spirit_name_sections_keys_and_values) {
     TempDirectory temp;
-    const auto root = prepare_root(temp);
     const std::array invalid_entries{
         "",
         "Panther=\n",
@@ -728,21 +655,15 @@ SFH_TEST(config_rejects_invalid_spirit_name_sections_keys_and_values) {
         "Panther=\xE9\xBB\x91\xE8\xB1\xB9\nPanther=\xE8\xB1\xB9\n",
     };
     for (const auto entry : invalid_entries) {
-        write_config(root, with_spirit_names(entry));
-        const auto loaded = sfh::load_config(root);
-        SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::invalid);
-        SFH_REQUIRE(!loaded.config.has_value());
+        temp.reject(with_spirit_names(entry));
     }
 
-    write_config(root, with_spirit_names("Panther=\xE9\xBB\x91\xE8\xB1\xB9\n") +
+    temp.reject(with_spirit_names("Panther=\xE9\xBB\x91\xE8\xB1\xB9\n") +
         "[spirit_names]\nFox=\xE7\x8B\x90\xE7\x8B\xB8\n");
-    const auto duplicate_section = sfh::load_config(root);
-    SFH_REQUIRE(duplicate_section.status == sfh::ConfigLoadStatus::invalid);
 }
 
 SFH_TEST(config_rejects_invalid_ini_values) {
     TempDirectory temp;
-    const auto root = prepare_root(temp);
     const std::array invalid_inputs{
         std::string("[general]\nfont_root=mods/fonts\nmax_resource_bytes=67108864\n[fonts]\nBaskerville=zh_Baskerville\nBaskerville=zh_Journal\n"),
         std::string("[general]\nfont_root=mods/fonts\nmax_resource_bytes=67108864\n[fonts]\nBaskerville=zh_Common\nJournal=zh_Common\n"),
@@ -753,38 +674,30 @@ SFH_TEST(config_rejects_invalid_ini_values) {
     };
 
     for (const auto& input : invalid_inputs) {
-        write_config(root, input);
-        const auto loaded = sfh::load_config(root);
-        SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::invalid);
-        SFH_REQUIRE(!loaded.config.has_value());
+        temp.reject(input);
     }
 }
 
 SFH_TEST(config_ui_textures_root_is_optional_and_rejects_unsafe_paths) {
     TempDirectory temp;
-    const auto root = prepare_root(temp);
-    write_config(root, valid_ini);
-    auto loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.config.has_value());
-    SFH_REQUIRE(!loaded.config->ui_textures_root());
+    const auto& root = temp.path();
+    auto loaded = temp.load(valid_ini);
+    SFH_REQUIRE(!loaded.ui_textures_root());
 
     const auto config_with_root = [](std::string_view value) {
         return std::string("[general]\nui_textures_root=") + std::string(value) +
             "\nfont_root=mods/fonts\nmax_resource_bytes=67108864\n"
             "[fonts]\nBaskerville=zh_Baskerville\n";
     };
-    write_config(root, config_with_root("mods/textures/zh"));
-    loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.config.has_value());
-    SFH_REQUIRE(loaded.config->ui_textures_root() ==
+    loaded = temp.load(config_with_root("mods/textures/zh"));
+    SFH_REQUIRE(loaded.ui_textures_root() ==
                 std::filesystem::weakly_canonical(root / L"mods/textures/zh"));
-    const sfh::ExternalResourceStore store(*loaded.config);
+    const sfh::ExternalResourceStore store(loaded);
     SFH_REQUIRE(!store.load_ui_texture("title", "ktx", sfh::LocaleMode::zh).bytes);
 
     for (const auto* unsafe : {"../textures", "mods/../textures", "C:/textures",
                                "C:textures", "mods/textures:stream"}) {
-        write_config(root, config_with_root(unsafe));
-        SFH_REQUIRE(sfh::load_config(root).status == sfh::ConfigLoadStatus::invalid);
+        temp.reject(config_with_root(unsafe));
     }
 }
 
@@ -792,7 +705,6 @@ SFH_TEST(config_typography_defaults_and_independent_spacing_override) {
     using sfh::KinsokuMode;
     using sfh::TypographyMode;
     TempDirectory temp;
-    const auto root = prepare_root(temp);
     struct Case {
         std::string_view settings;
         KinsokuMode kinsoku;
@@ -812,88 +724,65 @@ SFH_TEST(config_typography_defaults_and_independent_spacing_override) {
         }) {
         auto ini = std::string(valid_ini);
         ini.insert(ini.find("font_root="), entry.settings);
-        write_config(root, ini);
-        const auto loaded = sfh::load_config(root);
-        SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded && loaded.config);
-        SFH_REQUIRE(loaded.config->kinsoku_mode() == entry.kinsoku);
-        SFH_REQUIRE(loaded.config->typography_mode() == entry.typography);
-        SFH_REQUIRE(loaded.config->cjk_latin_spacing() == entry.spacing);
+        const auto loaded = temp.load(ini);
+        SFH_REQUIRE(loaded.kinsoku_mode() == entry.kinsoku);
+        SFH_REQUIRE(loaded.typography_mode() == entry.typography);
+        SFH_REQUIRE(loaded.cjk_latin_spacing() == entry.spacing);
     }
 }
 
 SFH_TEST(config_loads_legacy_ini_with_retired_settings) {
     TempDirectory temp;
-    const auto root = prepare_root(temp);
     auto ini = std::string(valid_ini);
     ini.insert(ini.find("font_root="),
         "font_rendering=sdf\nfont_rendering=\nfont_scale=1.25\n"
         "dynamic_sentence_layout=on\nbranch_flush_record=off\nspellbook_root=mods/spellbook\n"
         "[diagnostics]\nreplace_next_range=Baskerville:4E00:2:3\n[general]\n");
-    write_config(root, ini);
-
-    const auto loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded && loaded.config);
-    SFH_REQUIRE(loaded.config->font_scale() == 1.25f);
-    SFH_REQUIRE(loaded.config->mapping_for("Baskerville") != nullptr);
+    const auto loaded = temp.load(ini);
+    SFH_REQUIRE(loaded.font_scale() == 1.25f);
+    SFH_REQUIRE(loaded.mapping_for("Baskerville") != nullptr);
 }
 
 SFH_TEST(config_accepts_update_section_and_shipped_ini_templates) {
     TempDirectory temp;
-    const auto root = prepare_root(temp);
-    const std::string with_update = std::string(valid_ini) +
-        "\n[update]\n; mirror\nmirror_url=\n";
-    write_config(root, with_update);
-    auto loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-    SFH_REQUIRE(loaded.config.has_value());
-
-    const std::string with_mirror = std::string(valid_ini) +
-        "\n[update]\nmirror_url=https://mirror.example/locale-update.json\n";
-    write_config(root, with_mirror);
-    loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-    SFH_REQUIRE(loaded.config.has_value());
+    for (const auto* mirror : {"", "https://mirror.example/locale-update.json"}) {
+        temp.load(std::string(valid_ini) + "\n[update]\n; mirror\nmirror_url=" + mirror + "\n");
+    }
 
     const auto repo_config = std::filesystem::path(__FILE__).parent_path().parent_path() / L"config";
     std::ifstream input(repo_config / L"SorceryFontHook.release.ini", std::ios::binary);
     SFH_REQUIRE(input.good());
     const std::string contents((std::istreambuf_iterator<char>(input)), std::istreambuf_iterator<char>());
     SFH_REQUIRE(!contents.empty());
-    write_config(root, contents);
-    loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-    SFH_REQUIRE(loaded.config.has_value());
-    const auto* baskerville = loaded.config->mapping_for("Baskerville");
+    const auto loaded = temp.load(contents);
+    const auto* baskerville = loaded.mapping_for("Baskerville");
     SFH_REQUIRE(baskerville != nullptr);
-    SFH_REQUIRE(loaded.config->high_dpi());
-    SFH_REQUIRE(loaded.config->kinsoku_mode() == sfh::KinsokuMode::strict);
-    SFH_REQUIRE(loaded.config->typography_mode() == sfh::TypographyMode::standard);
-    SFH_REQUIRE(loaded.config->cjk_latin_spacing());
+    SFH_REQUIRE(loaded.high_dpi());
+    SFH_REQUIRE(loaded.kinsoku_mode() == sfh::KinsokuMode::strict);
+    SFH_REQUIRE(loaded.typography_mode() == sfh::TypographyMode::standard);
+    SFH_REQUIRE(loaded.cjk_latin_spacing());
 }
 
 SFH_TEST(config_accepts_player_booleans_and_optional_fonts) {
     TempDirectory temp;
-    const auto root = prepare_root(temp);
     for (const auto& [value, expected] : std::array{
              std::pair{"true", true}, std::pair{"1", true}, std::pair{"ON", true},
              std::pair{"False", false}, std::pair{"0", false}, std::pair{"OFF", false}}) {
-        write_config(root, with_combat_punctuation_cleanup(value));
-        const auto loaded = sfh::load_config(root);
-        SFH_REQUIRE(loaded.config && loaded.config->combat_zh_punctuation_cleanup_enabled() == expected);
+        const auto loaded = temp.load(with_combat_punctuation_cleanup(value));
+        SFH_REQUIRE(loaded.combat_zh_punctuation_cleanup_enabled() == expected);
     }
-    write_config(root, "\xEF\xBB\xBF[GENERAL]\nMAX_RESOURCE_BYTES=67108864\nFONT_ROOT=../fonts\n"
+    const auto loaded = temp.load("\xEF\xBB\xBF[GENERAL]\nMAX_RESOURCE_BYTES=67108864\nFONT_ROOT=../fonts\n"
         "show_selector=off\nselector_default=original\nUI_TEXT_LOCALIZATION=0\nUI_TEXT_CAPTURE=1\n"
         "[Language]\nToggle_Key=Q\nToggle_Enabled=TRUE\n");
-    const auto loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.config && loaded.config->combat_zh_punctuation_cleanup_enabled());
-    SFH_REQUIRE(!loaded.config->ui_text_localization_enabled() && loaded.config->ui_text_capture_enabled());
-    SFH_REQUIRE(loaded.config->locale() && loaded.config->locale()->toggle_enabled);
-    SFH_REQUIRE(loaded.config->locale()->toggle_virtual_key == 'Q');
+    SFH_REQUIRE(loaded.combat_zh_punctuation_cleanup_enabled());
+    SFH_REQUIRE(!loaded.ui_text_localization_enabled() && loaded.ui_text_capture_enabled());
+    SFH_REQUIRE(loaded.locale() && loaded.locale()->toggle_enabled);
+    SFH_REQUIRE(loaded.locale()->toggle_virtual_key == 'Q');
 }
 
 SFH_TEST(config_high_dpi_early_and_main_read_through_64_kib) {
     TempDirectory temp;
-    const auto root = prepare_root(temp);
+    const auto& root = temp.path();
     const auto hook = root / L"SorceryFontHook.dll";
     for (const auto* value : {"off", "FaLsE", "0"}) {
         const auto tail = std::string("\n[general]\nmax_resource_bytes=67108864\nHIGH_DPI=") + value;
