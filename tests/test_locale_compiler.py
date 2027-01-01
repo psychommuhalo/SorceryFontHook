@@ -62,11 +62,6 @@ class LocaleCompilerTests(unittest.TestCase):
                          [{"tag": ["中午"]}, "见", {"cycle": [["你"]]}])
         self.assertEqual(result.ui_strings_tsv.decode(),
                          "exact\tLine\\nTwo\t行\\r\\n二\\t\\\\\nformat\tItem %d\t物品 %d\n")
-        self.assertEqual(json.loads(result.ui_strings_json), {
-            "schema": "sorcery-ui-strings/v1",
-            "exact": {"Line\nTwo": "行\r\n二\t\\"},
-            "format": {"Item %d": "物品 %d"},
-        })
         self.assertEqual(result.qa_report, {"schema": "sorcery-locale-qa/v1", "issues": []})
 
     def test_qa_reports_independent_findings_without_rewriting_invalid_slots(self):
@@ -340,8 +335,10 @@ class LocaleCompilerTests(unittest.TestCase):
     def test_compiler_selects_legacy_volumes_from_configured_containers(self):
         config = {
             "containers": ["common", "s3_stub"],
-            "documents": [[0, "story", 1, "Sorcery3.json"]],
-            "translation_paths": [ROUTE],
+            "ui_route": "common/native_ui.json",
+            "documents": [
+                {"container": "s3_stub", "member": "Sorcery3.json", "adapter": "story", "routes": [ROUTE]},
+            ],
             "native_volumes": {"1": {}, "3": {}},
         }
         result = ({}, [], [], [])

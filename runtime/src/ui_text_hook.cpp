@@ -1,8 +1,8 @@
 #include "sfh/ui_text_hook.h"
 #include "dice_hook.h"
-#include "pak_route_hook.h"
 
-#include "sfh/hook_slot.h"
+#include "sfh/locale_pak.h"
+#include "sfh/runtime_util.h"
 #include "sfh/locale.h"
 #include "sfh/utf8.h"
 #include "sfh/objc_objects.h"
@@ -13,16 +13,17 @@
 #include <cstdarg>
 #include <cstdint>
 #include <cstring>
+#include <deque>
 #include <fstream>
 #include <mutex>
 #include <optional>
 #include <set>
-#include <type_traits>
 #include <unordered_map>
 #include <utility>
 #include <vector>
 
 namespace sfh {
+using detail::objc_send;
 namespace {
 
 constexpr std::string_view format_encoding = "@20@0:4@8@12*16";
@@ -191,13 +192,6 @@ FormatLayout ui_composition_layout(std::string_view text) noexcept {
     return result.slots >= 2 || padded ? result : FormatLayout{};
 }
 
-struct TextHash {
-    using is_transparent = void;
-    std::size_t operator()(std::string_view text) const noexcept {
-        return std::hash<std::string_view>{}(text);
-    }
-};
-
 struct BilingualPair {
     ObjcId english{};
     ObjcId chinese{};
@@ -209,116 +203,89 @@ public:
     void remember(std::string_view english, std::string_view chinese) {
         if (english.empty() || chinese.empty() || english == chinese) return;
         std::lock_guard lock{mutex_};
-        const auto left = index_[0].find(english);
-        const auto right = index_[1].find(chinese);
-        if (left != index_[0].end() && right != index_[1].end() && left->second == right->second) return;
+        const auto left = find(0, english);
+        const auto right = find(1, chinese);
+        if (index_[0][left] && index_[0][left] == index_[1][right]) return;
+
         std::array<std::string, 2> text{std::string{english}, std::string{chinese}};
-        const auto index = next_++ % slots_.size();
-        auto& slot = slots_[index];
+        const auto slot = next_++ % capacity;
         for (std::size_t side = 0; side < index_.size(); ++side) {
-            auto& entries = index_[side];
-            const auto old = entries.find(slot[side]);
-            if (old != entries.end() && old->second == index) entries.erase(old);
-        }
-        slot = std::move(text);
-        for (std::size_t side = 0; side < index_.size(); ++side) {
-            auto& entries = index_[side];
-            entries.erase(slot[side]);
-            entries.emplace(slot[side], index);
+            auto& table = index_[side];
+            auto& key = slots_[slot][side];
+            const auto old = find(side, key);
+            // A newer pair may already own this key. Reinsert the cluster only on eviction.
+            if (table[old] == slot + 1) {
+                table[old] = 0;
+                for (auto i = (old + 1) % table.size(); table[i]; i = (i + 1) % table.size()) {
+                    const auto id = std::exchange(table[i], std::uint16_t{});
+                    table[find(side, slots_[id - 1][side])] = id;
+                }
+            }
+            key = std::move(text[side]);
+            table[find(side, key)] = static_cast<std::uint16_t>(slot + 1);
         }
     }
 
     bool counterpart(std::string_view input, std::string& other, bool& input_is_english) {
         std::lock_guard lock{mutex_};
-        if (const auto english = index_[0].find(input); english != index_[0].end()) {
-            other = slots_[english->second][1];
-            input_is_english = true;
-        } else if (const auto chinese = index_[1].find(input); chinese != index_[1].end()) {
-            other = slots_[chinese->second][0];
-            input_is_english = false;
-        } else {
-            return false;
+        for (std::size_t side = 0; side < index_.size(); ++side) {
+            if (const auto id = index_[side][find(side, input)]) {
+                other = slots_[id - 1][1 - side];
+                input_is_english = side == 0;
+                return true;
+            }
         }
-        return true;
+        return false;
     }
 
 private:
+    std::size_t find(std::size_t side, std::string_view key) const noexcept {
+        const auto& table = index_[side];
+        auto i = std::hash<std::string_view>{}(key) % table.size();
+        while (table[i] && slots_[table[i] - 1][side] != key) i = (i + 1) % table.size();
+        return i;
+    }
+
     static constexpr std::size_t capacity = 512;
     std::mutex mutex_;
     std::array<std::array<std::string, 2>, capacity> slots_{};
-    std::array<std::unordered_map<std::string_view, std::size_t>, 2> index_{};
+    std::array<std::array<std::uint16_t, 2 * capacity>, 2> index_{};
     std::size_t next_{};
 };
 
 struct Dictionary {
     struct Entry {
-        Entry(std::string_view translation, FormatLayout format_layout = {})
-            : text(translation), layout(format_layout) {}
-        std::string text;
-        FormatLayout layout{};
+        Entry(std::string_view translation, FormatLayout layout) : text(translation), layout(layout) {}
+        std::string_view text;
+        FormatLayout layout;
         mutable std::atomic<ObjcId> retained{};
     };
-    std::unordered_map<std::string, Entry, TextHash, std::equal_to<>> entries;
+    std::unordered_map<std::string_view, Entry> entries;
     std::size_t max_length{};
     std::uint64_t lengths{};
 
-    bool add(std::string_view source, std::string_view translation, DiceHookState::Text* dice_text) {
-        if (source.empty() || translation.empty() || source.find('\0') != source.npos ||
-            translation.find('\0') != translation.npos) return false;
-        const auto [entry, inserted] = entries.try_emplace(std::string(source), translation,
-                                                          dice_text ? FormatLayout{} : parse_format_layout(source));
-        if (!inserted) return false;
-        if (dice_text) dice_text->add_exact(entry->first.c_str(), entry->second.text);
+    bool add(std::string_view source, std::string_view translation, bool format) {
         max_length = (std::max)(max_length, source.size());
         lengths |= std::uint64_t{1} << (source.size() % 64);
-        return true;
+        return entries.try_emplace(source, translation, format ? parse_format_layout(source) : FormatLayout{}).second;
+    }
+
+    const Entry* find(std::string_view text) const noexcept {
+        if (text.size() > max_length || !(lengths >> (text.size() % 64) & 1)) return nullptr;
+        const auto it = entries.find(text);
+        return it == entries.end() ? nullptr : &it->second;
     }
 };
 
-std::string unescape_tsv(std::string_view field) {
-    std::string text;
-    text.reserve(field.size());
-    for (std::size_t i = 0; i < field.size(); ++i) {
-        if (field[i] != '\\') { text.push_back(field[i]); continue; }
-        if (++i == field.size()) return {};
-        switch (field[i]) {
-        case '\\': text.push_back('\\'); break;
-        case 'n': text.push_back('\n'); break;
-        case 'r': text.push_back('\r'); break;
-        case 't': text.push_back('\t'); break;
-        default: return {};
-        }
-    }
-    return text;
-}
-
-bool read_tsv(std::string_view text, Dictionary& exact, Dictionary& reverse, Dictionary& formats,
-              Dictionary& reverse_formats,
-              DiceHookState::Text& dice_text) {
-    if (!valid_utf8(text)) return false;
-    while (!text.empty()) {
-        const auto newline = text.find('\n');
-        auto row = text.substr(0, newline);
-        text.remove_prefix(newline == text.npos ? text.size() : newline + 1);
-        if (row.ends_with('\r')) row.remove_suffix(1);
-        if (row.empty()) continue;
-        const auto tab = row.find('\t');
-        if (tab == row.npos) return false;
-        const auto kind = row.substr(0, tab);
-        row.remove_prefix(tab + 1);
-        const auto value = row.find('\t');
-        if (value == row.npos || row.find('\t', value + 1) != row.npos) return false;
-        const bool is_format = kind == "format";
-        auto* table = kind == "exact" ? &exact : is_format ? &formats : nullptr;
-        const auto source = unescape_tsv(row.substr(0, value));
-        const auto translation = unescape_tsv(row.substr(value + 1));
-        if (!table || !table->add(source, translation, is_format ? nullptr : &dice_text)) return false;
-        (is_format ? reverse_formats : reverse).add(translation, source, nullptr);
-    }
-    return true;
-}
-
 struct ConstantStringEntry {
+    void publish(ObjcId input, ObjcId value, FormatLayout format_layout = {}) noexcept {
+        ObjcId empty{};
+        if (!key.compare_exchange_strong(empty, reinterpret_cast<ObjcId>(this), std::memory_order_relaxed)) return;
+        result = value;
+        layout = format_layout;
+        key.store(input, std::memory_order_release);
+    }
+
     std::atomic<ObjcId> key{};
     ObjcId result{};
     FormatLayout layout{};
@@ -352,11 +319,18 @@ struct LiveText {
 }
 
 struct UiTextHookState::State {
-    explicit State(const RuntimeApi& runtime) noexcept : api(runtime) {}
+    State(const RuntimeApi& runtime, SharedDeallocHub& hub, const LocaleState* locale)
+        : api(runtime), hub(hub), locale_state(locale) {}
     RuntimeApi api;
     ObjcObjects objects{api, ObjcObjects::Lookup::cached};
+    SharedDeallocHub& hub;
     const LocaleState* locale_state{};
     HookGate* gate{};
+    // Dictionary and dice views borrow these buffers. Only escaped fields need separate storage.
+    LocalePakBytes packed;
+    std::string loose;
+    std::deque<std::string> decoded;
+    bool read_tsv(std::string_view text, DiceHookState::Text& dice_text);
     Dictionary exact;
     Dictionary reverse;
     Dictionary formats;
@@ -365,8 +339,13 @@ struct UiTextHookState::State {
     std::optional<DiceHookState> dice;
     ObjcClass constant_string_class{};
     std::shared_ptr<AppendFormatter> formatter;
-    std::array<ConstantStringEntry, 256> exact_constants{};
-    std::array<ConstantStringEntry, 256> format_constants{};
+    using Constants = std::array<ConstantStringEntry, 256>;
+    Constants exact_constants{};
+    Constants format_constants{};
+    ConstantStringEntry* constant(ObjcId input, Constants& cache) const noexcept {
+        if (!constant_string_class || api.object_getClass(input) != constant_string_class) return nullptr;
+        return &cache[(reinterpret_cast<std::uintptr_t>(input) >> 2) % cache.size()];
+    }
     std::filesystem::path capture_path;
     std::ofstream capture_output;
     std::set<std::string, std::less<>> captured;
@@ -377,8 +356,6 @@ struct UiTextHookState::State {
     std::mutex live_mutex;
     std::unordered_map<ObjcId, std::vector<std::shared_ptr<LiveText>>> live;
     bool listening{};
-    bool track_labels{};
-    bool track_buttons{};
     std::array<bool, target_count> track{};
     std::array<ObjcClass, 3> story_parents{};
     ObjcClass dictionary_class{};
@@ -402,19 +379,57 @@ struct UiTextHookState::State {
     std::atomic<bool> active{};
 };
 
+bool UiTextHookState::State::read_tsv(std::string_view text, DiceHookState::Text& dice_text) {
+    for (auto* table : {&exact, &reverse}) table->entries.reserve(text.size() / 32);
+    for (auto* table : {&formats, &reverse_formats}) table->entries.reserve(text.size() / 128);
+    std::array<std::string_view, 3> fields;
+    std::size_t column{}, start{};
+    std::string* escaped{};
+    for (std::size_t i = 0; i <= text.size(); ++i) {
+        const auto ch = i == text.size() ? '\n' : text[i];
+        if (ch == '\0') return false;
+        if (ch == '\\') {
+            if (!column || i + 1 == text.size()) return false;
+            if (!escaped) escaped = &decoded.emplace_back();
+            escaped->append(text.substr(start, i - start));
+            const auto escape = std::string_view{"\\nrt"}.find(text[++i]);
+            if (escape == text.npos) return false;
+            *escaped += "\\\n\r\t"[escape];
+            start = i + 1;
+            continue;
+        }
+        if (ch != '\t' && ch != '\n') continue;
+        auto field = text.substr(start, i - start);
+        start = i + 1;
+        if (ch == '\n' && field.ends_with('\r')) field.remove_suffix(1);
+        if (escaped) {
+            field = escaped->append(field);
+            escaped = nullptr;
+        }
+        if (!column && field.empty() && ch == '\n') continue;
+        if (field.empty() || !valid_utf8(field)) return false;
+        fields[column++] = field;
+        if (ch == '\t') {
+            if (column == fields.size()) return false;
+            continue;
+        }
+        if (column != fields.size()) return false;
+        column = 0;
+        const auto [kind, source, translation] = fields;
+        const bool is_format = kind == "format";
+        if (!is_format && kind != "exact") return false;
+        if (!(is_format ? formats : exact).add(source, translation, is_format)) return false;
+        (is_format ? reverse_formats : reverse).add(translation, source, is_format);
+        if (!is_format) dice_text.add_exact(source, translation);
+    }
+    return true;
+}
+
 namespace {
 
 HookStateSlot<UiTextHookState::State> installed;
 std::array<HookSlot, target_count> fallbacks;
-LocaleDeallocHook label_cleanup;
-LocaleDeallocHook button_cleanup;
-LocaleDeallocHook alert_cleanup;
-LocaleDeallocHook tooltip_cleanup;
-LocaleDeallocHook rewind_cleanup;
-LocaleDeallocHook inventory_cleanup;
-LocaleDeallocHook spellbook_cleanup;
-LocaleDeallocHook preface_cleanup;
-LocaleDeallocHook web_cleanup;
+std::array<LocaleDeallocHook, target_count> cleanup;
 // A retired variadic callback still needs the runtime selectors to forward its va_list.
 std::atomic<std::shared_ptr<const AppendFormatter>> formatter_fallback;
 std::mutex install_mutex;
@@ -491,100 +506,16 @@ void capture_miss(UiTextHookState::State& state, std::string_view text) {
     }
 }
 
-ObjcId lookup_entry_string(const ObjcObjects& objects, const Dictionary::Entry& entry,
-                           ObjcId fallback) noexcept {
-    auto& cached_value = entry.retained;
-    if (const auto retained = cached_value.load(std::memory_order_acquire)) return retained;
-    const auto replacement = objects.string_with_utf8(entry.text.c_str());
-    if (replacement) {
-        if (auto retained = objects.retain(replacement)) {
-            ObjcId existing{};
-            if (!cached_value.compare_exchange_strong(existing, retained,
-                                                       std::memory_order_acq_rel)) {
-                objects.release(retained);
-                retained = existing;
-            }
-            return retained;
-        }
-    }
-    return replacement ? replacement : fallback;
-}
-
-ObjcId translate_exact(UiTextHookState::State& state, ObjcId input, bool allow_capture = true,
-                       bool trim_spaces = false) noexcept {
-    const auto& dictionary = state.exact;
-    const bool capture = allow_capture && !state.capture_path.empty();
-    const auto limit = capture ? (std::max)(capture_max_length, dictionary.max_length)
-                               : (trim_spaces ? dictionary.max_length + 8 : dictionary.max_length);
-    if (limit == 0) return input;
-
-    ConstantStringEntry* cached{};
-    if (!trim_spaces && state.constant_string_class &&
-        state.api.object_getClass(input) == state.constant_string_class) {
-        const auto index = (reinterpret_cast<std::uintptr_t>(input) >> 2) & 255;
-        cached = &state.exact_constants[index];
-        if (cached->key.load(std::memory_order_acquire) == input) {
-            return cached->result ? cached->result : input;
-        }
-    }
-    const auto remember = [&](ObjcId result) {
-        if (!cached) return;
-        ObjcId empty{};
-        const auto writing = reinterpret_cast<ObjcId>(cached);
-        if (cached->key.compare_exchange_strong(empty, writing, std::memory_order_relaxed)) {
-            cached->result = result;
-            cached->key.store(input, std::memory_order_release);
-        }
-    };
-    try {
-        const auto& objects = state.objects;
-        const auto* chars = objects.utf8_string(input);
-        if (!chars) return input;
-        if (!*chars) {
-            remember(nullptr);
-            return input;
-        }
-        std::size_t length = 1;
-        while (length <= limit && chars[length]) ++length;
-        if (length > limit) {
-            remember(nullptr);
-            return input;
-        }
-
-        const std::string_view text(chars, length);
-        if (length <= dictionary.max_length && (dictionary.lengths >> (length % 64) & 1)) {
-            if (const auto entry = dictionary.entries.find(text); entry != dictionary.entries.end()) {
-                const auto result = lookup_entry_string(objects, entry->second, input);
-                if (result != input && entry->second.retained.load(std::memory_order_acquire) == result)
-                    remember(result);
-                return result;
-            }
-        }
-        if (trim_spaces) {
-            std::size_t lead{};
-            while (lead < length && text[lead] == ' ') ++lead;
-            std::size_t tail = length;
-            while (tail > lead && text[tail - 1] == ' ') --tail;
-            if ((lead > 0 || tail < length) && tail > lead) {
-                const auto core = text.substr(lead, tail - lead);
-                if (core.size() <= dictionary.max_length && (dictionary.lengths >> (core.size() % 64) & 1)) {
-                    if (const auto entry = dictionary.entries.find(core); entry != dictionary.entries.end()) {
-                        std::string padded;
-                        padded.reserve(lead + entry->second.text.size() + (length - tail));
-                        padded.append(lead, ' ');
-                        padded.append(entry->second.text);
-                        padded.append(length - tail, ' ');
-                        if (const auto replacement = objects.string_with_utf8(padded.c_str()))
-                            return replacement;
-                    }
-                }
-            }
-        }
-        if (capture) capture_miss(state, text);
-        else remember(nullptr);
-    } catch (...) {
-    }
-    return input;
+ObjcId lookup_entry_string(const ObjcObjects& objects, const Dictionary::Entry& entry, ObjcId fallback) {
+    if (const auto cached = entry.retained.load(std::memory_order_acquire)) return cached;
+    const auto replacement = objects.string_with_utf8(std::string(entry.text).c_str());
+    if (!replacement) return fallback;
+    const auto retained = objects.retain(replacement);
+    if (!retained) return replacement;
+    ObjcId existing{};
+    if (entry.retained.compare_exchange_strong(existing, retained, std::memory_order_acq_rel)) return retained;
+    objects.release(retained);
+    return existing;
 }
 
 struct FormatTranslation {
@@ -594,82 +525,69 @@ struct FormatTranslation {
 };
 
 FormatTranslation translate_format(UiTextHookState::State& state, ObjcId input) noexcept {
-    const auto& dictionary = state.formats;
-    const auto limit = (std::max)(dictionary.max_length, std::size_t{64});
-    const FormatTranslation unchanged{{input, input}, {}, false};
-
-    ConstantStringEntry* cached{};
-    if (state.constant_string_class &&
-        state.api.object_getClass(input) == state.constant_string_class) {
-        const auto index = (reinterpret_cast<std::uintptr_t>(input) >> 2) & 255;
-        cached = &state.format_constants[index];
-        if (cached->key.load(std::memory_order_acquire) == input) {
-            return cached->result
-                ? FormatTranslation{{input, cached->result}, cached->layout, true}
-                : unchanged;
-        }
-    }
-    const auto remember = [&](ObjcId result, FormatLayout layout) {
-        if (!cached) return;
-        ObjcId empty{};
-        const auto writing = reinterpret_cast<ObjcId>(cached);
-        if (cached->key.compare_exchange_strong(empty, writing, std::memory_order_relaxed)) {
-            cached->result = result;
-            cached->layout = layout;
-            cached->key.store(input, std::memory_order_release);
-        }
-    };
+    const FormatTranslation unchanged{{input, input}};
+    auto* cached = state.constant(input, state.format_constants);
+    if (cached && cached->key.load(std::memory_order_acquire) == input)
+        return {{input, cached->result ? cached->result : input}, cached->layout, cached->result != nullptr};
     try {
-        const auto& objects = state.objects;
-        const auto* chars = objects.utf8_string(input);
+        const auto chars = state.objects.utf8_string(input);
         if (!chars) return unchanged;
-        if (!*chars) {
-            remember(nullptr, {});
-            return unchanged;
+        const auto limit = (std::max)({state.formats.max_length, state.reverse_formats.max_length, std::size_t{64}});
+        const std::string_view text{chars, strnlen(chars, limit + 1)};
+        if (const auto entry = state.formats.find(text)) {
+            const auto result = lookup_entry_string(state.objects, *entry, input);
+            if (cached && result != input && entry->retained.load(std::memory_order_acquire) == result)
+                cached->publish(input, result, entry->layout);
+            return {{input, result}, entry->layout, true};
         }
-        std::size_t length = 1;
-        const auto max_length = (std::max)(limit, state.reverse_formats.max_length);
-        while (length <= max_length && chars[length]) ++length;
-        if (length > max_length) {
-            remember(nullptr, {});
-            return unchanged;
+        if (const auto entry = state.reverse_formats.find(text)) {
+            const auto english = lookup_entry_string(state.objects, *entry, input);
+            return {{english, input}, entry->layout, true};
         }
-
-        const std::string_view text(chars, length);
-        if (length <= dictionary.max_length && (dictionary.lengths >> (length % 64) & 1)) {
-            if (const auto entry = dictionary.entries.find(text); entry != dictionary.entries.end()) {
-                const auto result = lookup_entry_string(objects, entry->second, input);
-                const auto layout = entry->second.layout;
-                if (result != input && entry->second.retained.load(std::memory_order_acquire) == result)
-                    remember(result, layout);
-                return {{input, result}, layout, true};
-            }
-        }
-        if (const auto entry = state.reverse_formats.entries.find(text); entry != state.reverse_formats.entries.end()) {
-            const auto english = lookup_entry_string(objects, entry->second, input);
-            return {{english, input}, entry->second.layout, true};
-        }
-        if (const auto comp = ui_composition_layout(text); comp.object_mask != 0) {
-            remember(input, comp);
-            return {{input, input}, comp, true};
-        }
-        remember(nullptr, {});
+        const auto layout = text.size() <= limit ? ui_composition_layout(text) : FormatLayout{};
+        if (cached) cached->publish(input, layout.object_mask ? input : nullptr, layout);
+        return {{input, input}, layout, layout.object_mask != 0};
     } catch (...) {
+        return unchanged;
     }
-    return unchanged;
 }
 
 BilingualPair resolve_bilingual_pair(UiTextHookState::State& state, ObjcId input,
                                      bool capture = false, bool trim_spaces = false) noexcept {
     if (!input) return {};
-    if (const auto chinese = translate_exact(state, input, false, trim_spaces); chinese != input)
-        return {input, chinese};
+    auto* cached = trim_spaces ? nullptr : state.constant(input, state.exact_constants);
+    const bool known = cached && cached->key.load(std::memory_order_acquire) == input;
+    if (known && cached->result) return {input, cached->result};
     try {
         const auto chars = state.objects.utf8_string(input);
         if (!chars) return {input, input};
         const std::string_view text{chars};
-        if (const auto entry = state.reverse.entries.find(text); entry != state.reverse.entries.end())
-            return {lookup_entry_string(state.objects, entry->second, input), input};
+        if (!known) {
+            if (const auto entry = state.exact.find(text)) {
+                const auto result = lookup_entry_string(state.objects, *entry, input);
+                if (result != input) {
+                    if (cached && entry->retained.load(std::memory_order_acquire) == result)
+                        cached->publish(input, result);
+                    return {input, result};
+                }
+            } else if (cached) cached->publish(input, nullptr);
+        }
+        const auto padded = [&](const Dictionary& dictionary) -> ObjcId {
+            const auto first = text.find_first_not_of(' ');
+            if (first == text.npos) return nullptr;
+            const auto end = text.find_last_not_of(' ') + 1;
+            if (!first && end == text.size()) return nullptr;
+            const auto entry = dictionary.find(text.substr(first, end - first));
+            if (!entry) return nullptr;
+            std::string result(first, ' ');
+            result.append(entry->text).append(text.size() - end, ' ');
+            return state.objects.string_with_utf8(result.c_str());
+        };
+        if (trim_spaces && text.size() <= state.exact.max_length + 8) {
+            if (const auto chinese = padded(state.exact)) return {input, chinese};
+        }
+        if (const auto entry = state.reverse.find(text))
+            return {lookup_entry_string(state.objects, *entry, input), input};
         std::string other;
         bool input_is_english{};
         if (state.provenance.counterpart(text, other, input_is_english)) {
@@ -677,17 +595,7 @@ BilingualPair resolve_bilingual_pair(UiTextHookState::State& state, ObjcId input
                 return input_is_english ? BilingualPair{input, replacement} : BilingualPair{replacement, input};
         }
         if (trim_spaces) {
-            const auto first = text.find_first_not_of(' ');
-            if (first != text.npos) {
-                const auto end = text.find_last_not_of(' ') + 1;
-                if (first || end != text.size()) {
-                    const auto entry = state.reverse.entries.find(text.substr(first, end - first));
-                    if (entry != state.reverse.entries.end()) {
-                        other = std::string(first, ' ') + entry->second.text + std::string(text.size() - end, ' ');
-                        if (const auto english = state.objects.string_with_utf8(other.c_str())) return {english, input};
-                    }
-                }
-            }
+            if (const auto english = padded(state.reverse)) return {english, input};
         }
         if (capture && !state.capture_path.empty()) capture_miss(state, text);
     } catch (...) {
@@ -752,22 +660,9 @@ using ViewFn = void (*)(ObjcId, Selector);
 struct ViewFrame { float x, y, width, height; };
 using PrefaceFn = ObjcId (*)(ObjcId, Selector, ViewFrame, ObjcId);
 
-template <typename Result = void, typename... Args>
-Result send(const RuntimeApi& api, ObjcId receiver, const char* name, std::string_view abi,
-            Args... args) noexcept {
-    const auto command = receiver && api.sel_registerName ? api.sel_registerName(name) : nullptr;
-    const auto imp = lookup_validated_imp(api, receiver, command, abi);
-    if (imp) return typed_imp<Result (*)(ObjcId, Selector, Args...)>(imp)(receiver, command, args...);
-    if constexpr (!std::is_void_v<Result>) return {};
-}
-
-ObjcId ivar_value(const UiTextHookState::State& state, ObjcId view, ObjcIvar ivar) noexcept {
-    return view && ivar ? state.api.object_getIvar(view, ivar) : nullptr;
-}
-
 bool replace_ivar(UiTextHookState::State& state, ObjcId owner, ObjcIvar ivar, ObjcId value) noexcept {
     if (!owner || !ivar) return false;
-    const auto old = ivar_value(state, owner, ivar);
+    const auto old = detail::objc_ivar(state.api, owner, ivar);
     if (old == value) return true;
     const auto owned = state.objects.retain(value);
     if (value && !owned) return false;
@@ -787,7 +682,7 @@ bool has_class(const UiTextHookState::State& state, ObjcId view, ObjcClass owner
 
 bool story_label(const UiTextHookState::State& state, ObjcId view) noexcept {
     if (std::ranges::none_of(state.story_parents, [](ObjcClass cls) { return cls != nullptr; })) return false;
-    const auto parent = send<ObjcId>(state.api, view, "superview", noarg_encoding);
+    const auto parent = objc_send(state.api, view, "superview", noarg_encoding);
     return parent && std::ranges::any_of(state.story_parents, [&](ObjcClass cls) { return has_class(state, parent, cls); });
 }
 
@@ -829,28 +724,24 @@ void remember_text(UiTextHookState::State& state, ObjcId view, Target target, Se
 }
 
 void forget_view(UiTextHookState::State& state, ObjcId view) noexcept {
-    std::vector<std::shared_ptr<LiveText>> removed;
-    {
-        std::lock_guard lock{state.live_mutex};
-        if (const auto entry = state.live.find(view); entry != state.live.end()) {
-            removed = std::move(entry->second);
-            state.live.erase(entry);
-        }
-    }
+    decltype(state.live)::node_type removed;
+    std::lock_guard lock{state.live_mutex};
+    removed = state.live.extract(view);
 }
 
-template <LocaleDeallocHook& cleanup>
+void forget_label(ObjcId self) noexcept {
+    if (const auto state = installed.acquire()) forget_view(*state, self);
+}
+
+template <Target target>
 void view_dealloc(ObjcId self, Selector command) noexcept {
-    {
-        const auto state = installed.acquire();
-        if (state) forget_view(*state, self);
-    }
-    cleanup.forward(self, command);
+    forget_label(self);
+    cleanup[target].forward(self, command);
 }
 
 void apply_label(UiTextHookState::State& state, ObjcId label_view, ObjcId value) noexcept {
     const ViewForwardScope forward{label_view};
-    send(state.api, label_view, "setText:", setter_encoding, value);
+    objc_send<void>(state.api, label_view, "setText:", setter_encoding, value);
     relayout_localized_view(state.api, label_view);
 }
 
@@ -864,11 +755,11 @@ ViewFrame view_frame(const RuntimeApi& api, ObjcId view) noexcept {
 }
 
 void refresh_tooltip(UiTextHookState::State& state, ObjcId view, ObjcId value) noexcept {
-    const auto label_view = ivar_value(state, view, state.tooltip_label);
+    const auto label_view = detail::objc_ivar(state.api, view, state.tooltip_label);
     if (!label_view) return;
     const auto previous = view_frame(state.api, label_view);
     apply_label(state, label_view, value);
-    send(state.api, label_view, "sizeToFit", void_encoding);
+    objc_send<void>(state.api, label_view, "sizeToFit", void_encoding);
     const auto next = view_frame(state.api, label_view);
     auto frame = view_frame(state.api, view);
     if (previous.width > 0 && previous.height > 0 && next.width > 0 && next.height > 0 &&
@@ -879,17 +770,17 @@ void refresh_tooltip(UiTextHookState::State& state, ObjcId view, ObjcId value) n
         frame.y -= height * 0.5f;
         frame.width += width;
         frame.height += height;
-        send(state.api, view, "setFrame:", "v24@0:4{CGRect={CGPoint=ff}{CGSize=ff}}8", frame);
-        send(state.api, label_view, "setFrame:", "v24@0:4{CGRect={CGPoint=ff}{CGSize=ff}}8", next);
+        objc_send<void>(state.api, view, "setFrame:", "v24@0:4{CGRect={CGPoint=ff}{CGSize=ff}}8", frame);
+        objc_send<void>(state.api, label_view, "setFrame:", "v24@0:4{CGRect={CGPoint=ff}{CGSize=ff}}8", next);
     }
 }
 
 ObjcId dictionary_value(const UiTextHookState::State& state, ObjcId dictionary, ObjcId key) noexcept {
-    return key ? send<ObjcId>(state.api, dictionary, "objectForKeyedSubscript:", obj_arg_encoding, key) : nullptr;
+    return key ? objc_send(state.api, dictionary, "objectForKeyedSubscript:", obj_arg_encoding, key) : nullptr;
 }
 
 ObjcId resource_dictionary(const UiTextHookState::State& state, ObjcId filename, ObjcId type = nullptr) noexcept {
-    return filename ? send<ObjcId>(state.api, reinterpret_cast<ObjcId>(state.dictionary_class),
+    return filename ? objc_send(state.api, reinterpret_cast<ObjcId>(state.dictionary_class),
                                   "dictionaryWithResource:ofType:", attr_init_encoding, filename, type) : nullptr;
 }
 
@@ -897,36 +788,36 @@ void refresh_inventory(UiTextHookState::State& state, ObjcId view, ObjcId resour
     const auto content = resource_dictionary(state, resource);
     const auto categories = dictionary_value(state, content, state.objects.string_with_utf8("categories"));
     if (!categories) return;
-    const auto previous_categories = ivar_value(state, view, state.inventory_content);
-    const auto previous_category = ivar_value(state, view, state.inventory_category_data);
-    const auto keys = previous_category ? send<ObjcId>(state.api, previous_categories, "allKeysForObject:",
+    const auto previous_categories = detail::objc_ivar(state.api, view, state.inventory_content);
+    const auto previous_category = detail::objc_ivar(state.api, view, state.inventory_category_data);
+    const auto keys = previous_category ? objc_send(state.api, previous_categories, "allKeysForObject:",
                                                      obj_arg_encoding, previous_category) : nullptr;
-    const auto category_name = send<ObjcId>(state.api, keys, "firstObject", noarg_encoding);
+    const auto category_name = objc_send(state.api, keys, "firstObject", noarg_encoding);
     const auto category = dictionary_value(state, categories, category_name);
     if (!replace_ivar(state, view, state.inventory_content, categories)) return;
     if (category) replace_ivar(state, view, state.inventory_category_data, category);
 
-    const auto inventory = ivar_value(state, view, state.inventory_view);
-    const auto buttons = ivar_value(state, inventory, state.inventory_buttons);
-    const auto names = ivar_value(state, view, state.inventory_category_names);
+    const auto inventory = detail::objc_ivar(state.api, view, state.inventory_view);
+    const auto buttons = detail::objc_ivar(state.api, inventory, state.inventory_buttons);
+    const auto names = detail::objc_ivar(state.api, view, state.inventory_category_names);
     if (buttons && names) {
-        for (auto count = send<std::uint32_t>(state.api, buttons, "count", "I8@0:4"); count; --count) {
-            const auto item = send<ObjcId>(state.api, buttons, "objectAtIndex:", "@12@0:4I8", count - 1);
-            send(state.api, item, "removeFromSuperview", void_encoding);
+        for (auto count = objc_send<std::uint32_t>(state.api, buttons, "count", "I8@0:4"); count; --count) {
+            const auto item = objc_send(state.api, buttons, "objectAtIndex:", "@12@0:4I8", count - 1);
+            objc_send<void>(state.api, item, "removeFromSuperview", void_encoding);
         }
-        send(state.api, buttons, "removeAllObjects", void_encoding);
-        send(state.api, names, "removeAllObjects", void_encoding);
-        send(state.api, view, "addInventoryCategoryButtons", void_encoding);
+        objc_send<void>(state.api, buttons, "removeAllObjects", void_encoding);
+        objc_send<void>(state.api, names, "removeAllObjects", void_encoding);
+        objc_send<void>(state.api, view, "addInventoryCategoryButtons", void_encoding);
     }
-    if (category && ivar_value(state, view, state.inventory_category_view))
-        send(state.api, view, "createOrRefreshCategoryView", void_encoding);
+    if (category && detail::objc_ivar(state.api, view, state.inventory_category_view))
+        objc_send<void>(state.api, view, "createOrRefreshCategoryView", void_encoding);
 }
 
 void refresh_spellbook(UiTextHookState::State& state, ObjcId view, Selector command) noexcept {
     if (!replace_ivar(state, view, state.spellbook_contents, nullptr)) return;
-    const auto panel = ivar_value(state, view, state.spell_description_view);
-    const auto description_label = ivar_value(state, panel, state.spell_description_label);
-    if (!description_label || !send<std::int32_t>(state.api, view, "spellComplete", "i8@0:4")) return;
+    const auto panel = detail::objc_ivar(state.api, view, state.spell_description_view);
+    const auto description_label = detail::objc_ivar(state.api, panel, state.spell_description_label);
+    if (!description_label || !objc_send<std::int32_t>(state.api, view, "spellComplete", "i8@0:4")) return;
     if (state.spell_description_enabled) {
         std::int32_t enabled{};
         std::memcpy(&enabled, reinterpret_cast<const std::byte*>(view) +
@@ -934,13 +825,13 @@ void refresh_spellbook(UiTextHookState::State& state, ObjcId view, Selector comm
         if (!enabled) return;
     }
     const auto contents = typed_imp<NoArgFn>(state.originals[spellbook].wait())(view, command);
-    const auto spell = send<ObjcId>(state.api, view, "currentSpellName", noarg_encoding);
+    const auto spell = objc_send(state.api, view, "currentSpellName", noarg_encoding);
     const auto row = dictionary_value(state, contents, spell);
     const auto description = dictionary_value(state, row, state.objects.string_with_utf8("summary"));
     if (description) {
         forget_view(state, description_label);
         apply_label(state, description_label, description);
-        send(state.api, view, "layoutDescriptionLabel", void_encoding);
+        objc_send<void>(state.api, view, "layoutDescriptionLabel", void_encoding);
     }
 }
 
@@ -950,9 +841,9 @@ void refresh_preface(UiTextHookState::State& state, ObjcId view, const LiveText&
         const auto book = resource_dictionary(state, state.objects.string_with_utf8("spellBook.json"));
         const auto pages = dictionary_value(state, book, state.objects.string_with_utf8("pages"));
         const auto name = state.objects.string_with_utf8("name");
-        const auto count = send<std::uint32_t>(state.api, pages, "count", "I8@0:4");
+        const auto count = objc_send<std::uint32_t>(state.api, pages, "count", "I8@0:4");
         for (std::uint32_t i = 0; i < count; ++i) {
-            const auto page = send<ObjcId>(state.api, pages, "objectAtIndex:", "@12@0:4I8", i);
+            const auto page = objc_send(state.api, pages, "objectAtIndex:", "@12@0:4I8", i);
             const auto page_name = state.objects.utf8_string(dictionary_value(state, page, name));
             if (!page_name || std::string_view{page_name} != "preface") continue;
             if (const auto body = dictionary_value(state, page, state.objects.string_with_utf8("bodyText"))) {
@@ -970,10 +861,10 @@ void refresh_preface(UiTextHookState::State& state, ObjcId view, const LiveText&
         }
     }
     if (!replace_ivar(state, view, state.preface_body, value)) return;
-    const auto body = ivar_value(state, view, state.preface_label);
+    const auto body = detail::objc_ivar(state.api, view, state.preface_label);
     const ViewForwardScope forward{body};
     const ReentrancyGuard scope{translating};
-    send(state.api, view, "refreshText", void_encoding);
+    objc_send<void>(state.api, view, "refreshText", void_encoding);
     relayout_localized_view(state.api, body);
 }
 
@@ -991,18 +882,18 @@ void refresh_live_text(UiTextHookState::State& state, ObjcId view, const LiveTex
         refresh_tooltip(state, view, value);
         break;
     case rewind_title: {
-        const auto title_label = ivar_value(state, view, state.rewind_label);
+        const auto title_label = detail::objc_ivar(state.api, view, state.rewind_label);
         const ViewForwardScope forward{title_label};
         typed_imp<SetterFn>(state.originals[rewind_title].wait())(view, entry.command, value);
-        send(state.api, title_label, "sizeToFit", void_encoding);
-        send(state.api, view, "layoutTitle", void_encoding);
+        objc_send<void>(state.api, title_label, "sizeToFit", void_encoding);
+        objc_send<void>(state.api, view, "layoutTitle", void_encoding);
         break;
     }
     case alert_title:
     case alert_message:
         if (!entry.command) {
             const auto ivar = entry.target == alert_title ? state.alert_header : state.alert_body;
-            apply_label(state, ivar_value(state, view, ivar), value);
+            apply_label(state, detail::objc_ivar(state.api, view, ivar), value);
             break;
         }
         [[fallthrough]];
@@ -1263,14 +1154,15 @@ ObjcId string_by_appending_format_hook(ObjcId self, Selector, ObjcId text, ...) 
     return result;
 }
 
-template <Target target>
-void setter_hook(ObjcId self, Selector command, ObjcId text) noexcept {
+template <Target target, typename... Args>
+void setter_hook(ObjcId self, Selector command, ObjcId text, Args... args) noexcept {
+    using Fn = void (*)(ObjcId, Selector, ObjcId, Args...);
     const auto state = installed.acquire();
-    const auto original = ui_original<target, SetterFn>(state);
+    const auto original = ui_original<target, Fn>(state);
     if (!original) return;
-    if (!state || !state->methods[target]) return original(self, command, text);
+    if (!state || !state->methods[target] || ViewForwardScope::contains(self))
+        return original(self, command, text, args...);
     const auto call = state->gate->enter();
-    if (ViewForwardScope::contains(self)) return original(self, command, text);
     if constexpr (target == label) {
         if (call.extension_enabled() && story_label(*state, self)) {
             forget_view(*state, self);
@@ -1279,21 +1171,21 @@ void setter_hook(ObjcId self, Selector command, ObjcId text) noexcept {
             return original(self, command, text);
         }
     }
-    const auto track = target == label ? state->track_labels : state->track[target];
-    if (can_track(*state, track, self, call)) {
-        const ViewForwardScope forward{self};
-        const auto mode = current_mode(*state);
-        BilingualPair pair;
-        {
-            const ReentrancyGuard scope{translating};
-            pair = resolve_bilingual_pair(*state, text, mode == LocaleMode::zh);
-            remember_text(*state, self, target, command, pair.english, pair.chinese);
-        }
-        original(self, command, pair.for_mode(mode));
-        if constexpr (target == rewind_title) forget_view(*state, ivar_value(*state, self, state->rewind_label));
-        return;
+    constexpr bool trim_spaces = target == button;
+    if (!can_track(*state, state->track[target], self, call))
+        return original(self, command, translated(*state, text, call, true, trim_spaces), args...);
+
+    const ViewForwardScope forward{self};
+    const auto mode = current_mode(*state);
+    BilingualPair pair;
+    {
+        const ReentrancyGuard scope{translating};
+        pair = resolve_bilingual_pair(*state, text, mode == LocaleMode::zh, trim_spaces);
+        remember_text(*state, self, target, command, pair.english, pair.chinese, args...);
     }
-    original(self, command, translated(*state, text, call));
+    original(self, command, pair.for_mode(mode), args...);
+    if constexpr (target == rewind_title)
+        forget_view(*state, detail::objc_ivar(state->api, self, state->rewind_label));
 }
 
 void attributed_setter_hook(ObjcId self, Selector command, ObjcId attr) noexcept {
@@ -1309,7 +1201,7 @@ void attributed_setter_hook(ObjcId self, Selector command, ObjcId attr) noexcept
         const ReentrancyGuard scope{translating};
         return original(self, command, attr);
     }
-    const bool track = can_track(*state, state->track_labels, self, call);
+    const bool track = can_track(*state, state->track[label], self, call);
     if (!track && !can_localize(*state, attr, call)) return original(self, command, attr);
     const auto mode = current_mode(*state);
     const ViewForwardScope forward{self};
@@ -1321,27 +1213,6 @@ void attributed_setter_hook(ObjcId self, Selector command, ObjcId attr) noexcept
     const auto selected = pair.for_mode(mode);
     original(self, command, selected ? selected : attr);
     state->objects.release(copy);
-}
-
-void button_hook(ObjcId self, Selector command, ObjcId text, std::int32_t control_state) noexcept {
-    const auto state = installed.acquire();
-    const auto original = ui_original<button, ButtonFn>(state);
-    if (!original) return;
-    if (!state || !state->methods[button]) return original(self, command, text, control_state);
-    const auto call = state->gate->enter();
-    if (ViewForwardScope::contains(self)) return original(self, command, text, control_state);
-    if (can_track(*state, state->track_buttons, self, call)) {
-        const auto mode = current_mode(*state);
-        const ViewForwardScope forward{self};
-        BilingualPair pair;
-        {
-            const ReentrancyGuard scope{translating};
-            pair = resolve_bilingual_pair(*state, text, mode == LocaleMode::zh, true);
-            remember_text(*state, self, button, command, pair.english, pair.chinese, control_state);
-        }
-        return original(self, command, pair.for_mode(mode), control_state);
-    }
-    original(self, command, translated(*state, text, call, true, true), control_state);
 }
 
 ObjcId tooltip_init_hook(ObjcId self, Selector command, ObjcId text, std::int32_t has_widget) noexcept {
@@ -1356,7 +1227,7 @@ ObjcId tooltip_init_hook(ObjcId self, Selector command, ObjcId text, std::int32_
     const auto view = original(self, command, pair.for_mode(mode), has_widget);
     if (view && state->track[tooltip_init]) {
         remember_text(*state, view, tooltip_init, command, pair.english, pair.chinese);
-        forget_view(*state, ivar_value(*state, view, state->tooltip_label));
+        forget_view(*state, detail::objc_ivar(state->api, view, state->tooltip_label));
     }
     return view;
 }
@@ -1395,8 +1266,8 @@ void alert_show_hook(ObjcId self, Selector command) noexcept {
             for (const auto target : {alert_title, alert_message}) {
                 if (state->methods[target]) continue;
                 const auto ivar = target == alert_title ? state->alert_header : state->alert_body;
-                const auto child = ivar_value(*state, self, ivar);
-                const auto text = send<ObjcId>(state->api, child, "text", noarg_encoding);
+                const auto child = detail::objc_ivar(state->api, self, ivar);
+                const auto text = objc_send(state->api, child, "text", noarg_encoding);
                 const auto pair = resolve_bilingual_pair(*state, text);
                 remember_text(*state, self, target, nullptr, pair.english, pair.chinese);
                 forget_view(*state, child);
@@ -1442,7 +1313,7 @@ ObjcId preface_init_hook(ObjcId self, Selector command, ViewFrame frame, ObjcId 
     const auto view = original(self, command, frame, pair.for_mode(current_mode(*state)));
     if (view && state->track[preface_init]) {
         remember_text(*state, view, preface_init, command, pair.english, pair.chinese);
-        forget_view(*state, ivar_value(*state, view, state->preface_label));
+        forget_view(*state, detail::objc_ivar(state->api, view, state->preface_label));
     }
     return view;
 }
@@ -1474,27 +1345,30 @@ void append_string_hook(ObjcId self, Selector command, ObjcId text) noexcept {
     original(self, command, self ? translated(*state, text, call, false, false) : text);
 }
 
-template <Target target>
-ObjcId scoped_noarg_hook(ObjcId self, Selector command) noexcept {
+template <Target target, typename... Args>
+ObjcId summary_hook(ObjcId self, Selector command, Args... args) noexcept {
+    using Fn = ObjcId (*)(ObjcId, Selector, Args...);
     const auto state = installed.acquire();
-    const auto original = ui_original<target, NoArgFn>(state);
+    const auto original = ui_original<target, Fn>(state);
     if (!original) return nullptr;
-    if (!state || !state->methods[target]) return original(self, command);
+    if (!state || !state->methods[target]) return original(self, command, args...);
     const auto call = state->gate->enter();
     const UiAppendScope scope{can_translate(*state, self, call)};
-    return original(self, command);
+    return original(self, command, args...);
 }
 
-ObjcId scoped_events_hook(ObjcId self, Selector command, ObjcId arg) noexcept {
+}
+
+ObjcId original_alert_title(ObjcId title) noexcept {
     const auto state = installed.acquire();
-    const auto original = ui_original<summary_events, ObjArgFn>(state);
-    if (!original) return nullptr;
-    if (!state || !state->methods[summary_events]) return original(self, command, arg);
-    const auto call = state->gate->enter();
-    const UiAppendScope scope{can_translate(*state, self, call)};
-    return original(self, command, arg);
-}
-
+    if (!state) return title;
+    try {
+        const auto chars = state->objects.utf8_string(title);
+        if (const auto entry = chars ? state->reverse.find(chars) : nullptr)
+            return lookup_entry_string(state->objects, *entry, title);
+    } catch (...) {
+    }
+    return title;
 }
 
 ObjcId localized_ui_title(ObjcId title, LocaleMode mode) noexcept {
@@ -1520,15 +1394,13 @@ void remember_ui_pair(std::string_view english, std::string_view chinese) noexce
 
 void relayout_localized_view(const RuntimeApi& api, ObjcId view) noexcept {
     if (!api.sel_registerName) return;
-    const auto send = [&](const char* name) {
-        const auto selector = api.sel_registerName(name);
-        const auto imp = lookup_validated_imp(api, view, selector, "v8@0:4");
-        if (imp) typed_imp<ViewFn>(imp)(view, selector);
-        return imp != nullptr;
-    };
-    send("setNeedsTextLayout");
-    send("setNeedsLayout");
-    if (!send("layoutIfNeeded")) send("layoutSubviews");
+    objc_send<void>(api, view, "setNeedsTextLayout", void_encoding);
+    objc_send<void>(api, view, "setNeedsLayout", void_encoding);
+    const auto selector = api.sel_registerName("layoutIfNeeded");
+    if (const auto imp = lookup_validated_imp(api, view, selector, void_encoding))
+        typed_imp<ViewFn>(imp)(view, selector);
+    else
+        objc_send<void>(api, view, "layoutSubviews", void_encoding);
 }
 
 void refresh_spirit_name_label(const RuntimeApi& api, ObjcId view, ObjcId name) noexcept {
@@ -1537,52 +1409,37 @@ void refresh_spirit_name_label(const RuntimeApi& api, ObjcId view, ObjcId name) 
     const auto command = api.sel_registerName("setText:");
     const auto setter = lookup_validated_imp(api, view, command, setter_encoding);
     if (!setter) return;
-    {
-        const auto state = installed.acquire();
-        if (state) forget_view(*state, view);
-    }
+    forget_label(view);
     typed_imp<SetterFn>(setter)(view, command, name);
     relayout_localized_view(api, view);
 }
 
-UiTextHookState::UiTextHookState(const RuntimeApi& api, const std::filesystem::path& dll_directory,
-                                 bool capture, const LocaleState* locale_state) {
-    Dictionary exact;
-    Dictionary reverse;
-    Dictionary formats;
-    Dictionary reverse_formats;
-    const auto pak = open_locale_pak(dll_directory / L"localization/locale.sfhpak");
-    const auto packed = read_locale_pak_metadata(pak, "ui-strings.tsv");
-    std::string loose;
+UiTextHookState::UiTextHookState(const RuntimeApi& api, SharedDeallocHub& hub,
+                                 const std::filesystem::path& dll_directory, bool capture,
+                                 const LocaleState* locale_state, std::shared_ptr<const LocalePak> pak) {
+    state_ = std::make_shared<State>(api, hub, locale_state);
     std::string_view text;
-    if (!packed.bytes.empty()) {
-        text = {reinterpret_cast<const char*>(packed.bytes.data()), packed.bytes.size()};
-    } else if (!pak) {
+    if (pak) {
+        state_->packed = read_locale_pak_metadata(pak, "ui-strings.tsv");
+        const auto bytes = state_->packed.bytes;
+        if (!bytes.empty()) text = {reinterpret_cast<const char*>(bytes.data()), bytes.size()};
+    } else {
         std::ifstream input(dll_directory / L"localization/ui-strings.tsv", std::ios::binary | std::ios::ate);
         const auto length = input.tellg();
         if (length > 0 && length <= 16 * 1024 * 1024) {
+            auto& loose = state_->loose;
             loose.resize(static_cast<std::size_t>(length));
             if (input.seekg(0) && input.read(loose.data(), length)) text = loose;
         }
     }
     DiceHookState::Text dice_text;
-    if (!read_tsv(text, exact, reverse, formats, reverse_formats, dice_text)) {
-        dice_text = {};
-        exact = {};
-        reverse = {};
-        formats = {};
-        reverse_formats = {};
-    }
-    if (!capture && exact.entries.empty() && formats.entries.empty()) return;
-    state_ = std::make_shared<State>(api);
-    state_->locale_state = locale_state;
-    state_->exact = std::move(exact);
-    state_->reverse = std::move(reverse);
-    state_->formats = std::move(formats);
-    state_->reverse_formats = std::move(reverse_formats);
-    if (!state_->exact.entries.empty() || !state_->formats.entries.empty()) {
-        const auto bid = state_->formats.entries.find("Bid %@");
-        if (bid != state_->formats.entries.end()) dice_text.bid_pattern = bid->second.text;
+    if (!state_->read_tsv(text, dice_text) || (state_->exact.entries.empty() && state_->formats.entries.empty())) {
+        state_.reset();
+        if (!capture) return;
+        state_ = std::make_shared<State>(api, hub, locale_state);
+    } else {
+        if (const auto bid = state_->formats.find("Bid %@")) dice_text.bid_pattern = bid->text;
+
         state_->dice.emplace(api, locale_state, std::move(dice_text));
         state_->formatter = std::make_shared<AppendFormatter>(api);
     }
@@ -1614,21 +1471,16 @@ bool UiTextHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexcept {
         return method && encoding_equals(state_->api.method_getTypeEncoding(method), encoding) ? method : nullptr;
     };
     const auto cls = [&](const char* name) { return state_->api.objc_getClass ? state_->api.objc_getClass(name) : nullptr; };
-    const auto object_ivar = [&](const char* owner, const char* name) -> ObjcIvar {
-        if (!state_->api.object_getIvar || !state_->api.ivar_getTypeEncoding) return nullptr;
-        const auto ivar = bridge.validated_ivar(cls(owner), name);
-        const auto type = ivar ? state_->api.ivar_getTypeEncoding(ivar) : nullptr;
-        return type && *type == '@' ? ivar : nullptr;
-    };
-    if (!state_->formats.entries.empty() || !state_->exact.entries.empty()) {
+    const auto& api = state_->api;
+    if (state_->formatter) {
+        auto& formatter = *state_->formatter;
         const auto initializer = bridge.selector("initWithFormat:locale:arguments:");
         auto method = bridge.instance_method("GSPlaceholderString", initializer);
         if (!method) method = bridge.instance_method("NSString", initializer);
         if (method && encoding_equals(state_->api.method_getTypeEncoding(method), format_encoding)) {
-            auto& formatter = *state_->formatter;
             state_->methods[format] = method;
             formatter.init_format_sel = initializer;
-            formatter.ns_string_class = state_->api.objc_getClass ? state_->api.objc_getClass("NSString") : nullptr;
+            formatter.ns_string_class = cls("NSString");
             const auto alloc_method = bridge.class_method("NSString", bridge.selector("alloc"));
             const bool can_alloc = formatter.ns_string_class && alloc_method &&
                 encoding_equals(state_->api.method_getTypeEncoding(alloc_method), noarg_encoding);
@@ -1645,15 +1497,14 @@ bool UiTextHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexcept {
             }
         }
     }
-    if (state_->formatter || !state_->capture_path.empty()) {
-        state_->methods[label] = find("AP_Label", "setText:", setter_encoding);
-        state_->methods[attributed_label] = find("AP_Label", "setAttributedText:", setter_encoding);
-        state_->methods[button] = find("AP_Button", "setTitle:forState:", button_encoding);
-        state_->methods[alert_title] = find("AP_AlertView", "setTitle:", setter_encoding);
-        state_->methods[alert_message] = find("AP_AlertView", "setMessage:", setter_encoding);
-        state_->methods[tooltip_init] = find("TooltipView", "initWithString:hasDownWidget:", tooltip_encoding);
-        state_->methods[rewind_title] = find("TimeWidgetRewindButton", "setTitle:", setter_encoding);
-    }
+    state_->methods[label] = find("AP_Label", "setText:", setter_encoding);
+    state_->methods[attributed_label] = find("AP_Label", "setAttributedText:", setter_encoding);
+    state_->methods[button] = find("AP_Button", "setTitle:forState:", button_encoding);
+    state_->methods[alert_title] = find("AP_AlertView", "setTitle:", setter_encoding);
+    state_->methods[alert_message] = find("AP_AlertView", "setMessage:", setter_encoding);
+    state_->methods[tooltip_init] = find("TooltipView", "initWithString:hasDownWidget:", tooltip_encoding);
+    state_->methods[rewind_title] = find("TimeWidgetRewindButton", "setTitle:", setter_encoding);
+
     if (!state_->exact.entries.empty()) {
         state_->methods[attr_init] = find("GSAttributedString", "initWithString:attributes:", attr_init_encoding);
         const auto mut_attr = find("GSMutableAttributedString", "initWithString:attributes:", attr_init_encoding);
@@ -1674,39 +1525,42 @@ bool UiTextHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexcept {
         }
     }
     state_->story_parents = {cls("ChunkView"), cls("SimpleChunkView"), cls("SimpleOptionButton")};
-    if (state_->locale_state) {
-        state_->alert_header = object_ivar("AP_AlertView", "_header");
-        state_->alert_body = object_ivar("AP_AlertView", "_body");
+    if (state_->locale_state && api.object_getIvar) {
+        const auto inventory = cls("InventoryViewController");
+        const auto spells = cls("SpellcastingViewController");
+        state_->alert_header = detail::objc_ivar(api, cls("AP_AlertView"), "_header");
+        state_->alert_body = detail::objc_ivar(api, cls("AP_AlertView"), "_body");
         if (state_->alert_header || state_->alert_body)
             state_->methods[alert_show] = find("AP_AlertView", "show", void_encoding);
-        state_->tooltip_label = object_ivar("TooltipView", "_textLabel");
-        state_->rewind_label = object_ivar("TimeWidgetRewindButton", "_titleLabel");
-        state_->inventory_content = object_ivar("InventoryViewController", "_inventoryContent");
-        state_->inventory_view = object_ivar("InventoryViewController", "_inventoryView");
-        state_->inventory_buttons = object_ivar("InventoryView", "_inventoryButtons");
-        state_->inventory_category_view = object_ivar("InventoryViewController", "_categoryView");
-        state_->inventory_category_names = object_ivar("InventoryViewController", "_categoryNames");
-        state_->inventory_category_data = object_ivar("InventoryViewController", "_currentCategoryData");
+        state_->tooltip_label = detail::objc_ivar(api, cls("TooltipView"), "_textLabel");
+        state_->rewind_label = detail::objc_ivar(api, cls("TimeWidgetRewindButton"), "_titleLabel");
+        state_->inventory_content = detail::objc_ivar(api, inventory, "_inventoryContent");
+        state_->inventory_view = detail::objc_ivar(api, inventory, "_inventoryView");
+        state_->inventory_buttons = detail::objc_ivar(api, cls("InventoryView"), "_inventoryButtons");
+        state_->inventory_category_view = detail::objc_ivar(api, inventory, "_categoryView");
+        state_->inventory_category_names = detail::objc_ivar(api, inventory, "_categoryNames");
+        state_->inventory_category_data = detail::objc_ivar(api, inventory, "_currentCategoryData");
         if (find_class("NSDictionary", "dictionaryWithResource:ofType:", attr_init_encoding))
             state_->dictionary_class = cls("NSDictionary");
         if (state_->inventory_content && state_->dictionary_class) {
             state_->methods[inventory_init] = find("InventoryViewController", "initWithJsonIndexFilename:", obj_arg_encoding);
         }
-        state_->spellbook_contents = object_ivar("SpellcastingViewController", "_spellbookContents");
-        state_->spell_description_view = object_ivar("SpellcastingViewController", "_spellDescriptionView");
-        state_->spell_description_label = object_ivar("SpellDescriptionView", "_descriptionLabel");
+        state_->spellbook_contents = detail::objc_ivar(api, spells, "_spellbookContents");
+        state_->spell_description_view = detail::objc_ivar(api, spells, "_spellDescriptionView");
+        state_->spell_description_label = detail::objc_ivar(api, cls("SpellDescriptionView"), "_descriptionLabel");
         if (state_->api.ivar_getTypeEncoding) {
-            const auto flag = bridge.validated_ivar(cls("SpellcastingViewController"), "_provideSpellDescriptions");
+            const auto flag = bridge.validated_ivar(spells, "_provideSpellDescriptions");
             if (flag && encoding_equals(state_->api.ivar_getTypeEncoding(flag), "i")) state_->spell_description_enabled = flag;
         }
         if (state_->spellbook_contents)
             state_->methods[spellbook] = find("SpellcastingViewController", "spellbookContents", noarg_encoding);
-        state_->preface_body = object_ivar("SpellBookPrefacePageView", "_bodyText");
-        state_->preface_label = object_ivar("SpellBookPrefacePageView", "_bodyTextLabel");
+        state_->preface_body = detail::objc_ivar(api, cls("SpellBookPrefacePageView"), "_bodyText");
+        state_->preface_label = detail::objc_ivar(api, cls("SpellBookPrefacePageView"), "_bodyTextLabel");
         if (state_->preface_body && state_->preface_label)
             state_->methods[preface_init] = find("SpellBookPrefacePageView", "initWithFrame:bodyText:", preface_encoding);
-        state_->methods[web_resource] = find("AP_WebView", "loadHtmlResource:", setter_encoding);
     }
+    if (state_->locale_state)
+        state_->methods[web_resource] = find("AP_WebView", "loadHtmlResource:", setter_encoding);
     state_->gate = &gate;
     if (!installed.install(state_)) {
         state_->gate = nullptr;
@@ -1725,7 +1579,8 @@ bool UiTextHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexcept {
         state_->methods[alert_title] || state_->methods[alert_message] || state_->methods[alert_show] ||
         state_->methods[tooltip_init] || state_->methods[rewind_title] || state_->methods[inventory_init] ||
         state_->methods[spellbook] || state_->methods[preface_init] || state_->methods[web_resource])) {
-        state_->listening = state_->locale_state->register_refresh_listener(state_.get(), &refresh_views);
+        state_->listening = state_->locale_state->register_refresh_listener(
+            state_.get(), &refresh_views, RefreshPhase::view_refresh);
         if (!state_->listening) {
             if (state_->dice) state_->dice->retire_after_rollback();
             installed.clear(state_.get());
@@ -1750,12 +1605,12 @@ bool UiTextHookState::stage(HookTransaction& transaction) noexcept {
     const std::array replacements{
         callback_imp(&format_hook), callback_imp(&append_format_hook),
         callback_imp(&string_by_appending_format_hook), callback_imp(&setter_hook<label>),
-        callback_imp(&button_hook), callback_imp(&setter_hook<alert_title>),
+        callback_imp(&setter_hook<button, std::int32_t>), callback_imp(&setter_hook<alert_title>),
         callback_imp(&setter_hook<alert_message>), callback_imp(&attributed_setter_hook),
         callback_imp(&tooltip_init_hook), callback_imp(&attr_init_hook<attr_init>),
         callback_imp(&attr_init_hook<mutable_attr_init>), callback_imp(&append_string_hook),
-        callback_imp(&scoped_noarg_hook<summary_initial>), callback_imp(&scoped_noarg_hook<summary_clues>),
-        callback_imp(&scoped_events_hook), callback_imp(&markup_hook), callback_imp(&alert_show_hook),
+        callback_imp(&summary_hook<summary_initial>), callback_imp(&summary_hook<summary_clues>),
+        callback_imp(&summary_hook<summary_events, ObjcId>), callback_imp(&markup_hook), callback_imp(&alert_show_hook),
         callback_imp(&setter_hook<rewind_title>), callback_imp(&inventory_init_hook), callback_imp(&spellbook_hook),
         callback_imp(&preface_init_hook), callback_imp(&web_resource_hook)};
     for (std::size_t index = 0; index != target_count; ++index) {
@@ -1778,34 +1633,33 @@ bool UiTextHookState::stage(HookTransaction& transaction) noexcept {
     const auto& api = state_->api;
     if (state_->listening && api.objc_getClass) {
         bool restored = true;
-        const auto protect = [&](const char* name, LocaleDeallocHook& cleanup, Imp callback) {
+        const auto& methods = state_->methods;
+        if (methods[label] || methods[attributed_label]) {
             const auto before = transaction.checkpoint();
-            const bool hooked = cleanup.stage(api, transaction, api.objc_getClass(name), callback);
-            if (!hooked && !transaction.rollback_to(before)) restored = false;
-            return hooked;
+            state_->track[label] = state_->hub.stage_label(api, transaction, &forget_label);
+            if (!state_->track[label]) restored = transaction.rollback_to(before);
+        }
+        const auto protect = [&](Target target, const char* name, Imp callback) {
+            const auto before = transaction.checkpoint();
+            state_->track[target] = cleanup[target].stage(api, transaction, api.objc_getClass(name), callback);
+            if (!state_->track[target] && !transaction.rollback_to(before)) restored = false;
         };
-        if (state_->methods[label] || state_->methods[attributed_label]) {
-            state_->track_labels = protect("AP_Label", label_cleanup, callback_imp(&view_dealloc<label_cleanup>));
-        }
-        if (state_->methods[button]) {
-            state_->track_buttons = protect("AP_Button", button_cleanup, callback_imp(&view_dealloc<button_cleanup>));
-        }
-        if (state_->methods[alert_title] || state_->methods[alert_message] || state_->methods[alert_show]) {
-            const bool tracked = protect("AP_AlertView", alert_cleanup, callback_imp(&view_dealloc<alert_cleanup>));
-            state_->track[alert_show] = state_->track[alert_title] = state_->track[alert_message] = tracked;
-        }
-        if (state_->methods[tooltip_init] && state_->tooltip_label)
-            state_->track[tooltip_init] = protect("TooltipView", tooltip_cleanup, callback_imp(&view_dealloc<tooltip_cleanup>));
-        if (state_->methods[rewind_title])
-            state_->track[rewind_title] = protect("TimeWidgetRewindButton", rewind_cleanup, callback_imp(&view_dealloc<rewind_cleanup>));
-        if (state_->methods[inventory_init])
-            state_->track[inventory_init] = protect("InventoryViewController", inventory_cleanup, callback_imp(&view_dealloc<inventory_cleanup>));
-        if (state_->methods[spellbook])
-            state_->track[spellbook] = protect("SpellcastingViewController", spellbook_cleanup, callback_imp(&view_dealloc<spellbook_cleanup>));
-        if (state_->methods[preface_init])
-            state_->track[preface_init] = protect("SpellBookPrefacePageView", preface_cleanup, callback_imp(&view_dealloc<preface_cleanup>));
-        if (state_->methods[web_resource])
-            state_->track[web_resource] = protect("AP_WebView", web_cleanup, callback_imp(&view_dealloc<web_cleanup>));
+        if (methods[button]) protect(button, "AP_Button", callback_imp(&view_dealloc<button>));
+        if (methods[alert_title] || methods[alert_message] || methods[alert_show])
+            protect(alert_show, "AP_AlertView", callback_imp(&view_dealloc<alert_show>));
+        state_->track[alert_title] = state_->track[alert_message] = state_->track[alert_show];
+        if (methods[tooltip_init] && state_->tooltip_label)
+            protect(tooltip_init, "TooltipView", callback_imp(&view_dealloc<tooltip_init>));
+        if (methods[rewind_title])
+            protect(rewind_title, "TimeWidgetRewindButton", callback_imp(&view_dealloc<rewind_title>));
+        if (methods[inventory_init])
+            protect(inventory_init, "InventoryViewController", callback_imp(&view_dealloc<inventory_init>));
+        if (methods[spellbook])
+            protect(spellbook, "SpellcastingViewController", callback_imp(&view_dealloc<spellbook>));
+        if (methods[preface_init])
+            protect(preface_init, "SpellBookPrefacePageView", callback_imp(&view_dealloc<preface_init>));
+        if (methods[web_resource])
+            protect(web_resource, "AP_WebView", callback_imp(&view_dealloc<web_resource>));
         if (!restored) {
             transaction.rollback_to(checkpoint);
             return false;
@@ -1822,6 +1676,7 @@ void UiTextHookState::retire_after_rollback() noexcept {
     if (std::exchange(state_->listening, false))
         state_->locale_state->unregister_refresh_listener(state_.get());
     if (installed.holds(state_.get())) {
+        if (state_->track[label]) state_->hub.remove_label(&forget_label);
         if (state_->dice) state_->dice->retire_after_rollback();
         installed.clear(state_.get());
         state_->live.clear();

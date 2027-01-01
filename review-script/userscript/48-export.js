@@ -10,7 +10,9 @@
 })(typeof unsafeWindow !== 'undefined' ? unsafeWindow : (typeof window !== 'undefined' ? window : globalThis), function createReviewExport(root) {
   'use strict';
 
-  const { SHARD_RE, normalizeRoute, physicalRoute, compositeKey } = root.SorceryParaTranz?.core || require('./15-core.js');
+  const { compositeKey } = root.SorceryParaTranz?.core || require('./15-core.js');
+  const { physicalRoute, logicalRoute, readingGroups, reconstructionRows } =
+    root.SorceryParaTranz?.routes || require('./25-routes.js');
   const { TOKEN_PATTERN, TOKEN_RE, isTemplateRow } = root.SorceryParaTranz?.sentences || require('./30-sentences.js');
   const adjacentTokens = new RegExp(`(${TOKEN_PATTERN.source})\\s+(?=${TOKEN_PATTERN.source})`, 'g');
 
@@ -41,64 +43,13 @@
   function filePath(file) {
     const physical = physicalFilePath(file);
     if (!physical) return '';
-    return safeRelative(normalizeRoute(physical));
+    return safeRelative(logicalRoute(physical));
   }
 
   function fileId(file) {
     const value = valueOf(file, ['id', 'file_id', 'fileId', 'file']);
     const number = /^\d+$/.test(String(value == null ? '' : value)) ? Number(value) : null;
     return Number.isSafeInteger(number) && number > 0 ? number : null;
-  }
-
-  // Only explicit transport parts share a reconstruction scope. Equal normal
-  // filenames remain independent so duplicate keys cannot borrow translations.
-  function readingGroups(files) {
-    const groups = [];
-    const sharded = new Map();
-    files.forEach((file, index) => {
-      const physical = physicalFilePath(file);
-      const match = SHARD_RE.exec(physical);
-      let group = match ? sharded.get(filePath(file)) : null;
-      if (!group) {
-        group = { file, index, sharded: !!match, entries: [], remaining: 0, parts: new Map(), failed: false };
-        groups.push(group);
-        if (match) sharded.set(filePath(file), group);
-      }
-      group.entries.push({ file, index, number: match ? Number(match[2]) : 0, total: match ? Number(match[3]) : 0 });
-      group.remaining += 1;
-    });
-    for (const group of groups) {
-      if (!group.sharded) continue;
-      const total = group.entries[0].total;
-      if (!Number.isSafeInteger(total) || total < 1
-        || new Set(group.entries.map(entry => fileId(entry.file))).size !== group.entries.length
-        || new Set(group.entries.map(entry => entry.number)).size !== group.entries.length
-        || group.entries.some(entry => entry.total !== total || !Number.isSafeInteger(entry.number) || entry.number < 1 || entry.number > total)) {
-        throw new Error('文件分片编号冲突：' + filePath(group.file));
-      }
-      // Merged ParaTranz files may retain an old of-N filename. The current
-      // inventory, rather than an absent obsolete part, defines the read set.
-      group.entries.sort((left, right) => left.number - right.number);
-    }
-    return groups;
-  }
-
-  function reconstructionRows(group) {
-    if (!group.sharded) return group.parts.get(group.index);
-    const combined = [];
-    for (const entry of group.entries) {
-      const rows = group.parts.get(entry.index);
-      rows.forEach((row, index) => {
-        const physicalIndex = valueOf(row, ['__physicalRowIndex', 'rowIndex', '__rowIndex', 'row_index', 'occurrence', 'occurrenceIndex', 'occurrence_index']) ?? index;
-        // These clones are used only for export. Physical/API ownership stays
-        // exact; the independent logical position prevents per-part index 0
-        // from merging two equal plain rows or reordering later part content.
-        combined.push({ ...row, __fileId: fileId(entry.file), __file: physicalFilePath(entry.file),
-          logicalRoute: filePath(entry.file), __physicalRowIndex: physicalIndex,
-          rowIndex: combined.length, __rowIndex: combined.length });
-      });
-    }
-    return combined;
   }
 
   function requireRows(rows) {
@@ -566,12 +517,12 @@
     if (typeof sentences.completeSentenceView !== 'function') throw new TypeError('shared complete-sentence view is unavailable');
     const materialized = [];
     const inputFiles = (Array.isArray(files) ? files : []).filter(file => fileId(file) != null && filePath(file));
-    const groups = readingGroups(inputFiles);
+    const groups = readingGroups(inputFiles, physicalFilePath, fileId);
     let completed = 0;
     for (const group of groups) {
       checkAbort(options.signal);
       for (const entry of group.entries) {
-        const id = fileId(entry.file);
+        const id = entry.id;
         const rows = rowsById instanceof Map ? rowsById.get(id) : rowsById?.[id];
         group.parts.set(entry.index, requireRows(rows));
       }
@@ -709,7 +660,7 @@
     if (!Array.isArray(files)) throw new TypeError('无法读取文件列表：响应不是数组');
     const validFiles = files.filter(file => fileId(file) != null && filePath(file));
     checkAbort(signal);
-    const groups = readingGroups(validFiles);
+    const groups = readingGroups(validFiles, physicalFilePath, fileId);
     const groupsByIndex = new Map(groups.flatMap(group => group.entries.map(entry => [entry.index, group])));
     const artifactsByIndex = new Array(validFiles.length);
     const failures = [];

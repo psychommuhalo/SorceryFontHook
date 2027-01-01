@@ -10,12 +10,12 @@
 namespace sfh {
 
 class LocaleState;
+ObjcId original_alert_title(ObjcId title) noexcept;
 
 class DiceHookState {
 public:
     struct Text {
-        void add_exact(const char* source, std::string_view translation);
-        std::unordered_map<std::string_view, const char*> alert_titles;
+        void add_exact(std::string_view source, std::string_view translation);
         std::unordered_map<std::string_view, const char*> choices;
         std::string_view bid_pattern;
     };

@@ -104,15 +104,25 @@
     <ClInclude Include="src\spirit_hook.h" />
     <ClInclude Include="include\sfh\ui_text_hook.h" />
     <ClInclude Include="include\sfh\hook_slot.h" />
+    <ClInclude Include="..\shared\include\sfh\locale_pak.h" />
+    <ClInclude Include="include\sfh\runtime_util.h" />
+    <ClInclude Include="include\sfh\combat_hook.h" />
+    <ClInclude Include="include\sfh\dpi_window_hook.h" />
+    <ClInclude Include="src\story_refresh_hook.h" />
+    <ClInclude Include="src\dice_hook.h" />
+    <ClInclude Include="src\outline_bold.h" />
+    <ClInclude Include="include\sfh\dynamic_font_atlas.h" />
+    <ClInclude Include="include\sfh\msdf_generator.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\shared\src\locale_pak.cpp" />
+    <ClCompile Include="src\dpi_window_hook.cpp" />
+    <ClCompile Include="src\story_refresh_hook.cpp" />
+    <ClCompile Include="src\combat_hook.cpp" />
     <ClCompile Include="src\atlas_image.cpp" />
     <ClCompile Include="src\dynamic_font_atlas.cpp" />
     <ClCompile Include="src\msdf_generator.cpp" />
     <ClCompile Include="src\outline_bold.cpp" />
-    <ClInclude Include="src\outline_bold.h" />
-    <ClInclude Include="include\sfh\dynamic_font_atlas.h" />
-    <ClInclude Include="include\sfh\msdf_generator.h" />
     <ClCompile Include="src\bootstrap.cpp" />
     <ClCompile Include="src\config.cpp" />
     <ClCompile Include="src\dllmain.cpp" />
@@ -133,7 +143,6 @@
     <ClCompile Include="src\spirit_hook.cpp" />
     <ClCompile Include="src\ui_text_hook.cpp" />
     <ClCompile Include="src\dice_hook.cpp" />
-    <ClInclude Include="src\dice_hook.h" />
     <ClCompile Include="..\shared\src\native_archive_io.cpp">
       <PreprocessorDefinitions>SFH_RUNTIME;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>

@@ -1,7 +1,5 @@
 #include "sfh/native_json.h"
 
-#include <deque>
-
 #include <algorithm>
 #include <charconv>
 #include <unordered_set>
@@ -25,24 +23,6 @@ public:
             return std::nullopt;
         }
         return value;
-    }
-
-    std::optional<JsonValue> parse_streaming_array(
-        std::string_view member, const std::function<void(const JsonValue&)>& consume,
-        std::wstring& error) {
-        if (!detail::scan_utf8(input_, nullptr, false, &error)) return std::nullopt;
-        streamed_member_ = member;
-        consume_value_ = &consume;
-        return parse(error);
-    }
-
-    std::optional<JsonValue> parse_streaming_array(
-        std::string_view member, const std::function<void(const JsonRecord&)>& consume,
-        std::wstring& error) {
-        if (!detail::scan_utf8(input_, nullptr, false, &error)) return std::nullopt;
-        streamed_member_ = member;
-        consume_ = &consume;
-        return parse(error);
     }
 
 private:
@@ -123,7 +103,7 @@ private:
             if (position_ == input_.size()) break;
             const auto byte = static_cast<unsigned char>(input_[position_++]);
             if (byte == '"') {
-                return consume_ || consume_value_ || detail::scan_utf8(output, nullptr, false, &error);
+                return detail::scan_utf8(output, nullptr, false, &error);
             }
             if (byte == '\\') {
                 if (position_ >= input_.size()) {
@@ -250,111 +230,7 @@ private:
         return true;
     }
 
-    bool record_string(std::string_view& result, std::wstring& error) {
-        const auto quote = position_;
-        if (quote < input_.size() && input_[quote] == '"') {
-            for (auto end = quote + 1; end < input_.size(); ++end) {
-                const auto byte = static_cast<unsigned char>(input_[end]);
-                if (byte == '\\' || byte < 0x20) break;
-                if (byte == '"') {
-                    if (end - quote - 1 > max_string_bytes_) break;
-                    position_ = end + 1;
-                    result = input_.substr(quote + 1, end - quote - 1);
-                    return true;
-                }
-            }
-        }
-        if (!decoded_strings_) decoded_strings_.emplace();
-        auto& decoded = decoded_strings_->emplace_back();
-        if (!parse_string(decoded, error)) return false;
-        result = decoded;
-        return true;
-    }
-
-    bool parse_record(std::string_view key, std::size_t depth, std::wstring& error) {
-        using Kind = JsonValue::Kind;
-        skip_space();
-        if (depth > max_depth_ || position_ == input_.size()) {
-            error = L"invalid JSON record depth or missing value";
-            return false;
-        }
-        const auto index = records_.size();
-        records_.emplace_back().key = key;
-        const char byte = input_[position_];
-        if (byte == '"') {
-            records_[index].kind = Kind::string;
-            return record_string(records_[index].text, error);
-        }
-        if (byte == 'n' || byte == 't' || byte == 'f') {
-            const std::string_view literal = byte == 'n' ? "null" : byte == 't' ? "true" : "false";
-            if (input_.substr(position_, literal.size()) != literal) {
-                error = L"invalid JSON literal";
-                return false;
-            }
-            records_[index].kind = byte == 'n' ? Kind::null_value : Kind::boolean;
-            records_[index].text = literal;
-            position_ += literal.size();
-            return true;
-        }
-        if (byte != '{' && byte != '[') {
-            records_[index].kind = Kind::number;
-            return parse_number(records_[index].text, error);
-        }
-        const bool object = byte == '{';
-        const char close = object ? '}' : ']';
-        records_[index].kind = object ? Kind::object : Kind::array;
-        ++position_;
-        skip_space();
-        if (position_ < input_.size() && input_[position_] == close) {
-            ++position_;
-            return true;
-        }
-        std::optional<std::unordered_set<std::string_view>> keys;
-        for (;;) {
-            std::string_view child_key;
-            if (object) {
-                skip_space();
-                if (!record_string(child_key, error)) return false;
-                if (records_[index].count == 16) {
-                    keys.emplace();
-                    for (auto child = index + 1; child < records_.size(); child += records_[child].span)
-                        keys->insert(records_[child].key);
-                }
-                if (keys && !keys->insert(child_key).second) {
-                    error = L"duplicate JSON object member";
-                    return false;
-                }
-                if (!keys) {
-                    for (auto child = index + 1; child < records_.size(); child += records_[child].span) {
-                        if (records_[child].key == child_key) {
-                            error = L"duplicate JSON object member";
-                            return false;
-                        }
-                    }
-                }
-                skip_space();
-                if (position_ == input_.size() || input_[position_++] != ':') {
-                    error = L"JSON object member requires a colon";
-                    return false;
-                }
-            }
-            if (!parse_record(child_key, depth + 1, error)) return false;
-            ++records_[index].count;
-            skip_space();
-            if (position_ == input_.size()) break;
-            const auto separator = input_[position_++];
-            if (separator == close) {
-                records_[index].span = records_.size() - index;
-                return true;
-            }
-            if (separator != ',') break;
-        }
-        error = L"invalid JSON record separator";
-        return false;
-    }
-
-    bool parse_array(JsonValue& output, std::size_t depth, std::wstring& error,
-                     bool stream = false) {
+    bool parse_array(JsonValue& output, std::size_t depth, std::wstring& error) {
         ++position_;
         output = JsonValue::array();
         skip_space();
@@ -363,17 +239,9 @@ private:
             return true;
         }
         for (;;) {
-            if (stream && consume_) {
-                records_.clear();
-                if (decoded_strings_) decoded_strings_->clear();
-                if (!parse_record({}, depth + 1, error)) return false;
-                (*consume_)(records_.front());
-            } else {
-                JsonValue value;
-                if (!parse_value(value, depth + 1, error)) return false;
-                if (stream) (*consume_value_)(value);
-                else output.array_value.push_back(std::move(value));
-            }
+            JsonValue value;
+            if (!parse_value(value, depth + 1, error)) return false;
+            output.array_value.push_back(std::move(value));
             skip_space();
             if (position_ >= input_.size()) {
                 error = L"unterminated JSON array";
@@ -424,13 +292,7 @@ private:
             }
             ++position_;
             JsonValue value;
-            skip_space();
-            if ((consume_ || consume_value_) && depth == 0 && max_depth_ != 0 && key == streamed_member_ &&
-                position_ < input_.size() && input_[position_] == '[') {
-                if (!parse_array(value, depth + 1, error, true)) return false;
-            } else if (!parse_value(value, depth + 1, error)) {
-                return false;
-            }
+            if (!parse_value(value, depth + 1, error)) return false;
             output.object_value.emplace_back(std::move(key), std::move(value));
             skip_space();
             if (position_ >= input_.size()) {
@@ -453,11 +315,6 @@ private:
     std::size_t max_depth_;
     std::size_t max_string_bytes_;
     std::size_t position_{};
-    std::string_view streamed_member_;
-    const std::function<void(const JsonRecord&)>* consume_{};
-    const std::function<void(const JsonValue&)>* consume_value_{};
-    std::vector<JsonRecord> records_;
-    std::optional<std::deque<std::string>> decoded_strings_;
 };
 
 }
@@ -469,80 +326,6 @@ std::optional<JsonValue> parse_json(std::string_view text, std::wstring& error) 
 std::optional<JsonValue> parse_json(std::string_view text, std::wstring& error,
                                     std::size_t max_depth, std::size_t max_string_bytes) {
     return JsonParser(text, max_depth, max_string_bytes).parse(error);
-}
-
-std::optional<JsonValue> parse_json_streaming_array(
-    std::string_view text, std::wstring& error, std::size_t max_depth,
-    std::size_t max_string_bytes, std::string_view member,
-    const std::function<void(const JsonValue&)>& consume) {
-    return JsonParser(text, max_depth, max_string_bytes).parse_streaming_array(member, consume, error);
-}
-
-std::optional<JsonValue> parse_json_streaming_records(
-    std::string_view text, std::wstring& error, std::size_t max_depth,
-    std::size_t max_string_bytes, std::string_view member,
-    const std::function<void(const JsonRecord&)>& consume) {
-    return JsonParser(text, max_depth, max_string_bytes).parse_streaming_array(member, consume, error);
-}
-
-void append_json_string(std::string_view value, std::string& output) {
-    output.push_back('"');
-    constexpr char hex[] = "0123456789abcdef";
-    for (unsigned char byte : value) {
-        switch (byte) {
-        case '"': output += "\\\""; break;
-        case '\\': output += "\\\\"; break;
-        case '\b': output += "\\b"; break;
-        case '\f': output += "\\f"; break;
-        case '\n': output += "\\n"; break;
-        case '\r': output += "\\r"; break;
-        case '\t': output += "\\t"; break;
-        default:
-            if (byte < 0x20U) {
-                output += "\\u00";
-                output.push_back(hex[byte >> 4]);
-                output.push_back(hex[byte & 0xfU]);
-            } else {
-                output.push_back(static_cast<char>(byte));
-            }
-            break;
-        }
-    }
-    output.push_back('"');
-}
-
-void serialize_json(const JsonValue& value, std::string& output) {
-    switch (value.kind) {
-    case JsonValue::Kind::null_value: output += "null"; break;
-    case JsonValue::Kind::boolean: output += value.boolean_value ? "true" : "false"; break;
-    case JsonValue::Kind::number: output += value.number_value; break;
-    case JsonValue::Kind::string: append_json_string(value.string_value, output); break;
-    case JsonValue::Kind::array:
-        output.push_back('[');
-        for (std::size_t index = 0; index < value.array_value.size(); ++index) {
-            if (index) output.push_back(',');
-            serialize_json(value.array_value[index], output);
-        }
-        output.push_back(']');
-        break;
-    case JsonValue::Kind::object:
-        output.push_back('{');
-        for (std::size_t index = 0; index < value.object_value.size(); ++index) {
-            if (index) output.push_back(',');
-            append_json_string(value.object_value[index].first, output);
-            output.push_back(':');
-            serialize_json(value.object_value[index].second, output);
-        }
-        output.push_back('}');
-        break;
-    }
-}
-
-std::string serialize_json(const JsonValue& value) {
-    std::string output;
-    output.reserve(1024);
-    serialize_json(value, output);
-    return output;
 }
 
 bool read_json_member(const JsonValue& object, std::string_view key, const JsonValue*& value,
@@ -600,23 +383,6 @@ bool bool_member(const JsonValue& object, std::string_view key, bool& output,
         return false;
     }
     output = value->boolean_value;
-    return true;
-}
-
-bool object_has_only(const JsonValue& value, std::initializer_list<std::string_view> allowed,
-                     std::wstring& error) {
-    if (value.kind != JsonValue::Kind::object) {
-        error = L"JSON value must be an object";
-        return false;
-    }
-    for (const auto& member : value.object_value) {
-        bool found = false;
-        for (const auto key : allowed) if (member.first == key) { found = true; break; }
-        if (!found) {
-            error = L"unknown JSON member: " + std::wstring(member.first.begin(), member.first.end());
-            return false;
-        }
-    }
     return true;
 }
 

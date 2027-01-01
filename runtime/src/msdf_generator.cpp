@@ -13,7 +13,6 @@
 
 #include <algorithm>
 #include <array>
-#include <atomic>
 #include <bit>
 #include <cmath>
 #include <cstring>
@@ -603,8 +602,7 @@ void add_distance(Pixel& pixel, const Edge& edge, Point p, float orientation,
         if ((edge.color & (1u << c)) != 0) pixel.channels[c].add_true(d);
 }
 
-void fill_winding(Scratch& scratch, int width, int first_row, int last_row,
-                  int left, int top, bool alternate) noexcept {
+void fill_winding(Scratch& scratch, int width, int height, int left, int top, bool alternate) noexcept {
     // Quantize each intersection to the first sample on or after it. Summing
     // coincident deltas avoids sorting and preserves both fill rules.
     const auto first_sample = [](float position, int origin, int count) {
@@ -613,7 +611,7 @@ void fill_winding(Scratch& scratch, int width, int first_row, int last_row,
         return sample + (sample < count && sample < offset);
     };
     for (const auto& edge : scratch.edges) {
-        if (edge.bounds.bottom <= top+first_row+0.5f || edge.bounds.top > top+last_row-0.5f) continue;
+        if (edge.bounds.bottom <= top+0.5f || edge.bounds.top > top+height-0.5f) continue;
         if (edge.bounds.top == edge.bounds.bottom) continue;
         const float extremum = edge.a.y != 0 ? -edge.b.y/(2*edge.a.y) : 0;
         const std::array<float, 3> stops{0, extremum > 0 && extremum < 1 ? extremum : 1, 1};
@@ -622,8 +620,8 @@ void fill_winding(Scratch& scratch, int width, int first_row, int last_row,
             if (t0 == t1) break;
             const float y0 = edge.at(t0).y, y1 = edge.at(t1).y;
             if (y0 == y1) continue;
-            const int first = std::max(first_row, first_sample(std::min(y0, y1), top, last_row));
-            const int last = first_sample(std::max(y0, y1), top, last_row);
+            const int first = first_sample(std::min(y0, y1), top, height);
+            const int last = first_sample(std::max(y0, y1), top, height);
             for (int y = first; y < last; ++y) {
                 const float py = static_cast<float>(top+y)+0.5f;
                 double roots[2];
@@ -639,7 +637,7 @@ void fill_winding(Scratch& scratch, int width, int first_row, int last_row,
             }
         }
     }
-    for (int y = first_row; y < last_row; ++y) {
+    for (int y = 0; y < height; ++y) {
         const auto* crossings = scratch.crossings.data()+static_cast<size_t>(y)*width;
         int winding = 0;
         auto* row = scratch.inside.data()+static_cast<size_t>(y)*width;
@@ -820,15 +818,15 @@ struct ChannelRow {
     __m256 squared, alignment, signed_value, perpendicular, negative, positive;
 };
 
-SFH_MSDF_AVX2 void render_avx2(Scratch& scratch, int width, int first_row, int last_row,
-                            int left, int top, float radius, float orientation) {
+SFH_MSDF_AVX2 void render_avx2(Scratch& scratch, int width, int height, int left, int top,
+                              float radius, float orientation) {
     const int cols = (width-1)/tile_side+1;
     const auto zero = _mm256_setzero_ps();
     const auto sign_bit = _mm256_set1_ps(-0.0f);
     const auto direction = _mm256_and_ps(_mm256_set1_ps(orientation), sign_bit);
     const auto range = _mm256_set1_ps(radius);
     const auto range2 = _mm256_mul_ps(range, range);
-    for (int y = first_row; y < last_row; ++y) {
+    for (int y = 0; y < height; ++y) {
         const float py = static_cast<float>(top+y)+0.5f;
         const auto vy = _mm256_set1_ps(py);
         for (int x = 0; x < width; x += tile_side) {
@@ -986,6 +984,8 @@ SFH_MSDF_AVX2 void render_avx2(Scratch& scratch, int width, int first_row, int l
 void render_tiles(Scratch& scratch, int width, int height, int left, int top,
                   float radius, float orientation) {
 #if SFH_MSDF_X86
+    static const bool avx2 = supports_avx2();
+    if (avx2) return render_avx2(scratch, width, height, left, top, radius, orientation);
     constexpr BoundsMask mask_bounds = bounds_sse2;
     constexpr SampleLine sample_line = line_sse2;
 #else
@@ -1123,17 +1123,17 @@ void check_pair(Scratch& scratch, size_t ai, size_t bi, float span, unsigned cro
         const bool allow_a = inversion || (scratch.stencil[ai] & 1) == 0;
         const bool allow_b = inversion || (scratch.stencil[bi] & 1) == 0;
         if (allow_a && ratio*ae < old && (!allow_b || ae <= be))
-            std::atomic_ref(scratch.correction[ai]).store(1, std::memory_order_relaxed);
+            scratch.correction[ai] = 1;
         else if (allow_b && ratio*be < old)
-            std::atomic_ref(scratch.correction[bi]).store(1, std::memory_order_relaxed);
+            scratch.correction[bi] = 1;
     }
 }
 
-void channel_order(Scratch& scratch, size_t first, size_t last) noexcept {
+void correct_rows(Scratch& scratch, int width, int height) noexcept {
     // Encode both strict orderings of RG, GB and BR. A pair can only cross
     // where its two endpoints have opposite bits for the same channel pair.
     auto& order = scratch.order;
-    for (size_t i = first; i < last; ++i) {
+    for (size_t i = 0; i < order.size(); ++i) {
         const auto& d = scratch.texels[i].d;
 #if SFH_MSDF_X86
         const auto rgb = _mm_loadu_ps(d.data());
@@ -1145,11 +1145,7 @@ void channel_order(Scratch& scratch, size_t first, size_t last) noexcept {
             ((d[0]>d[1])<<4) | ((d[1]>d[2])<<5) | ((d[2]>d[0])<<6));
 #endif
     }
-}
-
-void correct_rows(Scratch& scratch, int width, int height, int first, int last) noexcept {
-    const auto& order = scratch.order;
-    for (int y = first; y < last; ++y) {
+    for (int y = 0; y < height; ++y) {
         for (int x = 0; x < width; ++x) {
             const size_t i = static_cast<size_t>(y)*width+x;
             const auto reversed = static_cast<uint8_t>((order[i] >> 4) | (order[i] << 4));
@@ -1166,96 +1162,6 @@ void correct_rows(Scratch& scratch, int width, int height, int first, int last) 
             }
         }
     }
-}
-
-#if SFH_MSDF_X86
-// Single complex glyphs can occupy the pool by scanline. Batch callers
-// already parallelize across glyphs and take the sequential row path.
-struct RowJob {
-    Scratch& scratch;
-    int width, height, left, top;
-    float radius, orientation;
-    bool alternate;
-    std::atomic<int> next{};
-    std::array<std::atomic<unsigned char>, 128> ready{};
-
-    void complete(int row) noexcept {
-        if (ready[row].fetch_add(1, std::memory_order_acq_rel) == 1)
-            correct_rows(scratch, width, height, row, row+1);
-    }
-
-    void run() noexcept {
-        auto& job = *this;
-        for (;;) {
-            const int index = job.next.fetch_add(1, std::memory_order_relaxed);
-            const int pairs = (job.height+1)/2;
-            if (index >= pairs) break;
-            // Schedule the dense center before the nearly empty padded rows.
-            const int center = pairs / 2;
-            const int pair = (index % 2 == 0) ? center + index/2 : center - (index+1)/2;
-            const int first = 2*pair;
-            const int last = std::min(first+2, job.height);
-            fill_winding(job.scratch, job.width, first, last, job.left, job.top, job.alternate);
-            render_avx2(job.scratch, job.width, first, last, job.left, job.top, job.radius, job.orientation);
-            channel_order(job.scratch, first*job.width, last*job.width);
-            // Only the boundary with another worker needs a rendezvous.
-            if (first) job.complete(first-1);
-            if (last < job.height) job.complete(last-1);
-            const int local_end = last == job.height ? last : last-1;
-            correct_rows(job.scratch, job.width, job.height, first, local_end);
-        }
-    }
-};
-
-struct RowWork {
-    static void CALLBACK run(PTP_CALLBACK_INSTANCE, void* context, PTP_WORK) noexcept {
-        static_cast<RowWork*>(context)->job->run();
-    }
-
-    ~RowWork() {
-        if (work) CloseThreadpoolWork(work);
-    }
-
-    RowJob* job{};
-    PTP_WORK work = CreateThreadpoolWork(run, this, nullptr);
-};
-#endif
-
-void render(Scratch& scratch, int width, int height, int left, int top,
-            float radius, float orientation, bool alternate, bool parallel_rows) {
-    const auto count = static_cast<size_t>(width)*height;
-    scratch.inside.resize(count);
-    scratch.crossings.assign(count, 0);
-    scratch.texels.resize(count);
-    scratch.order.resize(count);
-    scratch.correction.assign(count, 0);
-    protect_corners(scratch, width, height, left, top);
-#if SFH_MSDF_X86
-    static const bool avx2 = supports_avx2();
-    if (avx2 && parallel_rows && height >= 16 && height <= 128 && scratch.edges.size() >= 72) {
-        static const auto workers = std::min<DWORD>(11,
-            (std::max)(1ul, GetActiveProcessorCount(ALL_PROCESSOR_GROUPS)) - 1);
-        thread_local RowWork rows;
-        if (rows.work && workers) {
-            RowJob job{scratch, width, height, left, top, radius, orientation, alternate};
-            rows.job = &job;
-            for (DWORD i = 0; i < workers; ++i) SubmitThreadpoolWork(rows.work);
-            job.run();
-            WaitForThreadpoolWorkCallbacks(rows.work, TRUE);
-            rows.job = nullptr;
-            return;
-        }
-    }
-#endif
-    fill_winding(scratch, width, 0, height, left, top, alternate);
-#if SFH_MSDF_X86
-    if (avx2) {
-        render_avx2(scratch, width, 0, height, left, top, radius, orientation);
-    } else
-#endif
-        render_tiles(scratch, width, height, left, top, radius, orientation);
-    channel_order(scratch, 0, count);
-    correct_rows(scratch, width, height, 0, height);
 }
 
 } // namespace
@@ -1302,8 +1208,7 @@ float measure_stem_ratio(IDWriteFontFace& face) noexcept {
 }
 
 std::optional<MsdfBitmap> generate_msdf(IDWriteFontFace& face, uint16_t glyph,
-    float em, bool italic, int border, float distance_range, bool parallel_rows,
-    float bold_ratio, float bold_advance_x) {
+    float em, bool italic, int border, float distance_range, float bold_ratio, float bold_advance_x) {
     if (!std::isfinite(em) || em <= 0 || border < 0 ||
         !std::isfinite(bold_ratio) || !std::isfinite(bold_advance_x) ||
         !std::isfinite(distance_range) || distance_range <= 0) return std::nullopt;
@@ -1366,8 +1271,16 @@ std::optional<MsdfBitmap> generate_msdf(IDWriteFontFace& face, uint16_t glyph,
         if (!std::isfinite(radius*radius) || radius*radius == 0 ||
             !std::isfinite(255.0f/distance_range)) return std::nullopt;
         index_tiles(scratch, width, height, padded_left, padded_top, radius);
-        render(scratch, width, height, padded_left, padded_top, radius, signed_area < 0 ? -1.0f : 1.0f,
-               !bold && sink.fill_mode == D2D1_FILL_MODE_ALTERNATE, parallel_rows);
+        scratch.inside.resize(count);
+        scratch.crossings.assign(count, 0);
+        scratch.texels.resize(count);
+        scratch.order.resize(count);
+        scratch.correction.assign(count, 0);
+        protect_corners(scratch, width, height, padded_left, padded_top);
+        fill_winding(scratch, width, height, padded_left, padded_top,
+                     !bold && sink.fill_mode == D2D1_FILL_MODE_ALTERNATE);
+        render_tiles(scratch, width, height, padded_left, padded_top, radius, signed_area < 0 ? -1.0f : 1.0f);
+        correct_rows(scratch, width, height);
         result.rgba.resize(count*4);
         const float scale = 255.0f/distance_range;
         for (size_t i = 0; i < count; ++i) {

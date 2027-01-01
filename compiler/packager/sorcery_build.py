@@ -17,26 +17,20 @@ def main(argv: list[str] | None = None) -> int:
     for command in (player, update):
         command.add_argument("--project-root", type=Path, default=Path.cwd())
         command.add_argument("--output-dir", type=Path, required=True)
+        command.add_argument("--fast", action="store_true", help="Use Deflate level 5 for local builds")
     update.add_argument("--version")
     update.add_argument("--paratranz-status-json", type=Path)
     update.add_argument("--archive-base-url")
     update.add_argument("--source-root", type=Path)
     update.add_argument("--utf8-root", type=Path)
-    options = parser.parse_args(argv)
-
-    root = options.project_root.resolve()
+    options = vars(parser.parse_args(argv))
     try:
-        if options.command == "package":
-            from compiler.packager import release_package
+        if options.pop("command") == "package":
+            from compiler.packager.release_package import package
 
-            result = release_package.package(root, options.output_dir)
+            result = package(**options)
         else:
-            result = package_locale_update(
-                root, options.output_dir, version=options.version,
-                paratranz_status_json=options.paratranz_status_json,
-                archive_base_url=options.archive_base_url,
-                source_root=options.source_root, utf8_root=options.utf8_root,
-            )
+            result = package_locale_update(**options)
     except subprocess.CalledProcessError as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return error.returncode

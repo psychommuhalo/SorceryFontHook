@@ -6,6 +6,7 @@
 #include <atomic>
 #include <charconv>
 #include <cstdint>
+#include <mutex>
 #include <optional>
 #include <string_view>
 
@@ -16,6 +17,13 @@ class Logger;
 enum class LocaleMode : std::uint8_t {
     zh,
     en,
+};
+
+enum class RefreshPhase : std::uint8_t {
+    data_reload = 0,
+    provenance_seed = 1,
+    view_refresh = 2,
+    render_cache = 3,
 };
 
 inline std::uint8_t parse_toggle_key(std::string_view key) noexcept {
@@ -60,7 +68,8 @@ public:
     void toggle() noexcept;
     using Refresh = void (*)(void*, LocaleMode) noexcept;
     std::uint32_t generation() const noexcept { return generation_.load(std::memory_order_relaxed); }
-    bool register_refresh_listener(void* context, Refresh callback) const noexcept;
+    bool register_refresh_listener(void* context, Refresh callback,
+                                   RefreshPhase phase = RefreshPhase::view_refresh) const noexcept;
     void unregister_refresh_listener(void* context) const noexcept;
     void poll_refresh_on_main_thread() const noexcept;
     std::uint8_t toggle_virtual_key() const noexcept;
@@ -70,9 +79,9 @@ private:
     std::atomic<std::uint8_t> mode_{};
     std::atomic<std::uint32_t> generation_{};
     mutable std::atomic<std::uint32_t> dispatched_{};
-    struct Listener { void* context; Refresh callback; };
-    mutable SRWLOCK refresh_lock_ = SRWLOCK_INIT;
-    mutable std::array<Listener, 8> listeners_{};
+    struct Listener { void* context; Refresh callback; RefreshPhase phase; };
+    mutable std::mutex refresh_lock_;
+    mutable std::array<Listener, 16> listeners_{};
     mutable std::size_t listener_count_{};
     std::uint8_t toggle_virtual_key_{};
     bool toggle_enabled_{};
@@ -89,6 +98,20 @@ private:
     std::atomic<ObjcMsgLookupSuperFn> lookup_super_{};
     ObjcMethod inherited_{};
     ObjcClass inherited_class_{};
+};
+
+class SharedDeallocHub {
+public:
+    using Callback = void (*)(ObjcId) noexcept;
+    ~SharedDeallocHub() noexcept;
+    bool stage_label(const RuntimeApi& api, HookTransaction& transaction, Callback callback) noexcept;
+    void remove_label(Callback callback) noexcept;
+private:
+    static void dealloc(ObjcId self, Selector command) noexcept;
+    inline static LocaleDeallocHook hook_;
+    inline static std::mutex mutex_;
+    inline static SharedDeallocHub* active_{};
+    std::array<Callback, 4> callbacks_{};
 };
 
 class LocaleTogglePoller {

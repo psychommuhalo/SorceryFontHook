@@ -1,7 +1,7 @@
 #include "spirit_hook.h"
-#include "pak_route_hook.h"
 
-#include "sfh/hook_slot.h"
+#include "sfh/locale_pak.h"
+#include "sfh/runtime_util.h"
 #include "sfh/objc_objects.h"
 #include "sfh/ui_text_hook.h"
 
@@ -15,6 +15,7 @@
 #include <vector>
 
 namespace sfh {
+using detail::objc_send;
 
 struct SpiritHookState::State {
     struct NameHash {
@@ -100,10 +101,7 @@ struct SpiritHookState::State {
     std::atomic<bool> tracking{};
     bool packed_names{};
     bool tracking_controllers{};
-    bool listening{};
-    bool prepared{};
     bool stage_started{};
-    bool retired{};
 };
 
 namespace {
@@ -116,7 +114,6 @@ constexpr std::string_view dictionary_encoding = "@16@0:4@8@12";
 using SpiritFn = ObjcId (*)(ObjcId, Selector, SpiritFrame, ObjcId, ObjcId,
                             std::int32_t, std::int32_t, std::int32_t);
 using ControllerFn = ObjcId (*)(ObjcId, Selector, ObjcId);
-using FormatFn = ObjcId (*)(ObjcId, Selector, ObjcId, ...);
 
 HookStateSlot<SpiritHookState::State> hook_state;
 HookSlot retired_original;
@@ -128,7 +125,6 @@ thread_local bool initializing_spirit{};
 
 void remember_name(SpiritHookState::State& state, ObjcId view, ObjcId english, ObjcId chinese) noexcept {
     if (!view || !state.tracking.load(std::memory_order_acquire)) return;
-    std::shared_ptr<SpiritHookState::State::LiveName> previous;
     try {
         std::shared_ptr<SpiritHookState::State::LiveName> next;
         if (english && chinese && english != chinese) {
@@ -138,11 +134,10 @@ void remember_name(SpiritHookState::State& state, ObjcId view, ObjcId english, O
             if (!next->english || !next->chinese) next.reset();
         }
         std::lock_guard lock{state.live_mutex};
-        if (const auto current = state.live.find(view); current != state.live.end()) {
-            previous = std::exchange(current->second, std::move(next));
-            if (!current->second) state.live.erase(current);
-        } else if (next) {
-            state.live.emplace(view, std::move(next));
+        if (next) state.live[view].swap(next);
+        else if (const auto current = state.live.find(view); current != state.live.end()) {
+            next.swap(current->second);
+            state.live.erase(current);
         }
     } catch (...) {
     }
@@ -150,47 +145,26 @@ void remember_name(SpiritHookState::State& state, ObjcId view, ObjcId english, O
 
 template <auto Live, LocaleDeallocHook& Cleanup>
 void spirit_dealloc(ObjcId self, Selector command) noexcept {
-    {
-        const auto state = hook_state.acquire();
-        if (state) {
-            auto& live = state.get()->*Live;
-            typename std::remove_reference_t<decltype(live)>::node_type removed;
-            {
-                std::lock_guard lock{state->live_mutex};
-                removed = live.extract(self);
-            }
-        }
+    if (const auto state = hook_state.acquire()) {
+        auto& live = state.get()->*Live;
+        typename std::remove_reference_t<decltype(live)>::node_type removed;
+        std::lock_guard lock{state->live_mutex};
+        removed = live.extract(self);
     }
     Cleanup.forward(self, command);
-}
-
-Imp lookup(const RuntimeApi& api, ObjcId receiver, Selector selector, std::string_view encoding) {
-    const auto cls = receiver ? api.object_getClass(receiver) : nullptr;
-    const auto method = cls && selector ? api.class_getInstanceMethod(cls, selector) : nullptr;
-    return method && encoding_equals(api.method_getTypeEncoding(method), encoding)
-        ? api.objc_msg_lookup(receiver, selector) : nullptr;
-}
-
-template <typename Result, typename... Args>
-Result send(SpiritHookState::State& state, ObjcId receiver, const char* name,
-            std::string_view encoding, Args... args) {
-    const auto selector = state.api.sel_registerName(name);
-    if (const auto imp = lookup(state.api, receiver, selector, encoding))
-        return typed_imp<Result (*)(ObjcId, Selector, Args...)>(imp)(receiver, selector, args...);
-    if constexpr (!std::is_void_v<Result>) return {};
 }
 
 void refresh_controller(SpiritHookState::State& state, ObjcId controller, ObjcId filename,
                         LocaleMode mode) {
     const auto& text = state.controller;
     const auto& objects = state.objects;
-    const auto dictionary = send<ObjcId>(state, text.dictionary_class, "dictionaryWithResource:ofType:",
-                                         dictionary_encoding, filename, ObjcId{});
+    const auto dictionary = objc_send(state.api, text.dictionary_class, "dictionaryWithResource:ofType:",
+                                      dictionary_encoding, filename, ObjcId{});
     const auto entry = [&](ObjcId source, ObjcId key) {
-        return key ? send<ObjcId>(state, source, "objectForKeyedSubscript:", file_encoding, key) : nullptr;
+        return key ? objc_send(state.api, source, "objectForKeyedSubscript:", file_encoding, key) : nullptr;
     };
     const auto spirits = dictionary ? entry(dictionary, objects.string_with_utf8("spirits")) : nullptr;
-    auto description = spirits ? entry(spirits, state.api.object_getIvar(controller, text.current_spirit)) : nullptr;
+    auto description = spirits ? entry(spirits, detail::objc_ivar(state.api, controller, text.current_spirit)) : nullptr;
     if (spirits && !description) description = entry(spirits, objects.string_with_utf8("other"));
 
     // This ARC ivar owns its string. Retain the replacement before dropping the old value.
@@ -204,7 +178,7 @@ void refresh_controller(SpiritHookState::State& state, ObjcId controller, ObjcId
         }
     }
 
-    const auto view = send<ObjcId>(state, controller, "spiritView", "@8@0:4");
+    const auto view = objc_send(state.api, controller, "spiritView", "@8@0:4");
     if (!view) return;
     std::int32_t god{};
     std::memcpy(&god, reinterpret_cast<const std::byte*>(controller) + text.current_god, sizeof(god));
@@ -214,26 +188,23 @@ void refresh_controller(SpiritHookState::State& state, ObjcId controller, ObjcId
             "You are empty. No presence walks beside you. You have no Spirit, and no God."), mode);
     } else {
         std::memcpy(&description, storage, sizeof(description));
-        if (const auto label = state.api.object_getIvar(view, text.heading_label)) {
+        if (const auto label = detail::objc_ivar(state.api, view, text.heading_label)) {
             ObjcId heading{};
             if (god == 0) {
                 heading = localized_ui_title(objects.string_with_utf8("Your Spirit is the"), mode);
             } else {
-                const auto female = send<std::int32_t>(state, controller, "isGodFemale", "i8@0:4");
+                const auto female = objc_send<std::int32_t>(state.api, controller, "isGodFemale", "i8@0:4");
                 const auto format = objects.string_with_utf8("Your %@ is");
                 const auto god_name = objects.string_with_utf8(female ? "Goddess" : "God");
-                const auto selector = state.api.sel_registerName("stringWithFormat:");
-                if (format && god_name) {
-                    if (const auto imp = lookup(state.api, text.string_class, selector, file_encoding))
-                        heading = typed_imp<FormatFn>(imp)(text.string_class, selector, format, god_name);
-                }
+                if (format && god_name)
+                    heading = objc_send(state.api, text.string_class, "stringWithFormat:", file_encoding, format, god_name);
             }
             if (heading) refresh_spirit_name_label(state.api, label, heading);
         }
     }
     if (description)
-        refresh_spirit_name_label(state.api, state.api.object_getIvar(view, text.description_label), description);
-    send<void>(state, controller, "refreshTextContent", "v8@0:4");
+        refresh_spirit_name_label(state.api, detail::objc_ivar(state.api, view, text.description_label), description);
+    objc_send<void>(state.api, controller, "refreshTextContent", "v8@0:4");
     relayout_localized_view(state.api, view);
 }
 
@@ -267,7 +238,7 @@ void refresh_names(void* context, LocaleMode mode) noexcept {
     if (!call.extension_enabled() || !state.tracking.load(std::memory_order_acquire)) return;
     try {
         refresh_live(state, state.live, [&](ObjcId view, const auto& name) {
-            if (const auto label = state.api.object_getIvar(view, state.name_label)) {
+            if (const auto label = detail::objc_ivar(state.api, view, state.name_label)) {
                 refresh_spirit_name_label(state.api, label, mode == LocaleMode::zh ? name.chinese : name.english);
                 relayout_localized_view(state.api, view);
             }
@@ -391,7 +362,7 @@ bool SpiritHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexcept {
     if (!state_) return false;
     try {
         std::lock_guard install_lock{hook_install_mutex};
-        if (state_->prepared || state_->stage_started || state_->retired) return false;
+        if (state_->gate) return false;
         const auto& api = state_->api;
         if (!api.objc_getClass || !api.sel_registerName || !api.class_getInstanceMethod ||
             !api.method_getImplementation || !api.method_getTypeEncoding ||
@@ -401,31 +372,20 @@ bool SpiritHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexcept {
 
         const auto spirit_class = api.objc_getClass("SpiritView");
         const auto string_class = api.objc_getClass("NSString");
-        const auto spirit_selector = bridge.selector(
-            "initWithFrame:spiritName:description:isSpirit:noSpirit:isFemale:");
-        const auto utf8_selector = bridge.selector("UTF8String");
-        const auto string_selector = bridge.selector("stringWithUTF8String:");
-        const auto spirit_method = spirit_class
-            ? api.class_getInstanceMethod(spirit_class, spirit_selector) : nullptr;
-        const auto utf8_method = string_class
-            ? api.class_getInstanceMethod(string_class, utf8_selector) : nullptr;
-        const auto string_method = bridge.class_method("NSString", string_selector);
-        if (!spirit_class || !string_class || !spirit_method || !utf8_method || !string_method ||
-            !encoding_equals(api.method_getTypeEncoding(spirit_method), spirit_encoding) ||
-            !encoding_equals(api.method_getTypeEncoding(utf8_method), "r*8@0:4") ||
-            !encoding_equals(api.method_getTypeEncoding(string_method), "@12@0:4r*8")) {
+        const auto matches = [&](ObjcMethod method, std::string_view encoding) {
+            return method && encoding_equals(api.method_getTypeEncoding(method), encoding);
+        };
+        const auto spirit_method = bridge.instance_method("SpiritView", bridge.selector(
+            "initWithFrame:spiritName:description:isSpirit:noSpirit:isFemale:"));
+        if (!matches(spirit_method, spirit_encoding) ||
+            !matches(bridge.instance_method("NSString", bridge.selector("UTF8String")), "r*8@0:4") ||
+            !matches(bridge.class_method("NSString", bridge.selector("stringWithUTF8String:")), "@12@0:4r*8"))
             return false;
-        }
 
         state_->spirit_class = spirit_class;
         state_->method = spirit_method;
         if (state_->locale_state && api.object_getIvar && api.ivar_getTypeEncoding) {
-            const auto object_ivar = [&](ObjcClass cls, const char* name) -> ObjcIvar {
-                const auto ivar = bridge.validated_ivar(cls, name);
-                const auto encoding = ivar ? api.ivar_getTypeEncoding(ivar) : nullptr;
-                return encoding && *encoding == '@' ? ivar : nullptr;
-            };
-            state_->name_label = object_ivar(spirit_class, "_nameLabel");
+            state_->name_label = detail::objc_ivar(api, spirit_class, "_nameLabel");
 
             const auto controller = api.objc_getClass("SpiritViewController");
             const auto dictionary = api.objc_getClass("NSDictionary");
@@ -433,14 +393,11 @@ bool SpiritHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexcept {
             const auto view = bridge.instance_method("SpiritViewController", bridge.selector("spiritView"));
             const auto refresh = bridge.instance_method("SpiritViewController", bridge.selector("refreshTextContent"));
             const auto load = bridge.class_method("NSDictionary", bridge.selector("dictionaryWithResource:ofType:"));
-            const auto current_spirit = object_ivar(controller, "_currentSpirit");
-            const auto current_description = object_ivar(controller, "_currentSpiritDescription");
+            const auto current_spirit = detail::objc_ivar(api, controller, "_currentSpirit");
+            const auto current_description = detail::objc_ivar(api, controller, "_currentSpiritDescription");
             const auto current_god = bridge.validated_ivar(controller, "_currentGod");
-            const auto description_label = object_ivar(spirit_class, "_descriptionLabel");
-            const auto heading_label = object_ivar(spirit_class, "_yourSpiritIsLabel");
-            const auto matches = [&](ObjcMethod method, std::string_view encoding) {
-                return method && encoding_equals(api.method_getTypeEncoding(method), encoding);
-            };
+            const auto description_label = detail::objc_ivar(api, spirit_class, "_descriptionLabel");
+            const auto heading_label = detail::objc_ivar(api, spirit_class, "_yourSpiritIsLabel");
             if (controller && dictionary && current_spirit && current_description && current_god &&
                 description_label && heading_label && encoding_equals(api.ivar_getTypeEncoding(current_god), "i") &&
                 matches(initializer, file_encoding) && matches(view, "@8@0:4") &&
@@ -454,12 +411,13 @@ bool SpiritHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexcept {
         state_->gate = &gate;
         gate.disable();
         if (!hook_state.install(state_)) {
+            state_->gate = nullptr;
             return false;
         }
-        state_->prepared = true;
         return true;
     } catch (...) {
         hook_state.clear(state_.get());
+        state_->gate = nullptr;
         return false;
     }
 }
@@ -468,7 +426,7 @@ bool SpiritHookState::stage(HookTransaction& transaction) noexcept {
     if (!state_) return false;
     try {
         std::lock_guard install_lock{hook_install_mutex};
-        if (!state_->prepared || state_->stage_started || state_->retired) return false;
+        if (!hook_state.holds(state_.get()) || state_->stage_started) return false;
         state_->stage_started = true;
         const auto checkpoint = transaction.checkpoint();
         const auto original = transaction.stage(state_->method, spirit_encoding,
@@ -490,8 +448,8 @@ bool SpiritHookState::stage(HookTransaction& transaction) noexcept {
             if (!state_->tracking_controllers && !transaction.rollback_to(optional_checkpoint)) return false;
         }
         if (state_->name_label || state_->tracking_controllers) {
-            state_->listening = state_->locale_state->register_refresh_listener(state_.get(), &refresh_names);
-            if (!state_->listening) {
+            if (!state_->locale_state->register_refresh_listener(
+                    state_.get(), &refresh_names, RefreshPhase::view_refresh)) {
                 transaction.rollback_to(checkpoint);
                 return false;
             }
@@ -511,22 +469,15 @@ void SpiritHookState::retire_after_rollback() noexcept {
     if (!state_) return;
     try {
         std::lock_guard install_lock{hook_install_mutex};
-        if (!state_->prepared || state_->retired) return;
-        state_->retired = true;
-        state_->prepared = false;
-        state_->tracking.store(false, std::memory_order_release);
-        if (std::exchange(state_->listening, false))
+        if (!hook_state.holds(state_.get())) return;
+        if (state_->tracking.exchange(false, std::memory_order_acq_rel))
             state_->locale_state->unregister_refresh_listener(state_.get());
         hook_state.clear(state_.get());
         state_->live.clear();
         state_->live_controllers.clear();
-        if (state_->stage_started) {
-            for (auto& [name, translation] : state_->mappings) {
-                if (const auto retained =
-                        translation.retained.exchange(nullptr, std::memory_order_acq_rel)) {
-                    state_->objects.release(retained);
-                }
-            }
+        for (auto& [name, translation] : state_->mappings) {
+            if (const auto retained = translation.retained.exchange(nullptr, std::memory_order_acq_rel))
+                state_->objects.release(retained);
         }
     } catch (...) {
     }

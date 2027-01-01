@@ -6,7 +6,9 @@ import sys
 import zlib
 from pathlib import Path
 
-from .paratranz_api import DEFAULT_MAX_BYTES, add_paratranz_commands, export_paratranz_shards, restore_paratranz_shards
+from .paratranz_api import (
+    DEFAULT_MAX_BYTES, add_paratranz_commands, export_paratranz_shards, restore_paratranz_shards, stage_paratranz_routes,
+)
 
 
 _REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -55,6 +57,9 @@ def _parser() -> argparse.ArgumentParser:
     source.add_argument("--input-dir", type=Path)
     source.add_argument("--archive", type=Path)
     restore.add_argument("--output-dir", required=True, type=Path)
+    stage = commands.add_parser("stage-paratranz-routes")
+    stage.add_argument("--input-dir", required=True, type=Path)
+    stage.add_argument("--output-dir", required=True, type=Path)
     return parser
 
 
@@ -86,13 +91,14 @@ def main(argv: list[str] | None = None) -> int:
 
             if args.command == "export-ui-textures":
                 count = ui_textures.export_textures(args.obb, args.output_dir)
-                print(f"OK textures={count} output={args.output_dir}")
+                print(f"OK textures={count} output={args.output_dir} Exported {count} textures")
             else:
                 errors = ui_textures.verify_textures(args.obb, args.input_dir)
                 if errors:
                     print("\n".join(errors), file=sys.stderr)
                     return 1
-                print(f"OK textures={len(ui_textures.TEXTURES)} input={args.input_dir}")
+                count = len(ui_textures.TEXTURES)
+                print(f"OK textures={count} input={args.input_dir} Verified {count} PNGs")
         elif args.command in {"extract-extras", "extract-fight-names"}:
             from .extras_extract import extract_extras, extract_fight_names
 
@@ -120,6 +126,8 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "restore-paratranz-shards":
             result = restore_paratranz_shards(args.archive or args.input_dir, args.output_dir)
             print(f"OK files={result['routes']} output={args.output_dir}")
+        elif args.command == "stage-paratranz-routes":
+            stage_paratranz_routes(_REPO_ROOT, args.input_dir, args.output_dir)
         return 0
     except (OSError, ValueError, zlib.error) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)

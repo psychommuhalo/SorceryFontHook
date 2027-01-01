@@ -1,16 +1,18 @@
 #pragma once
-#ifdef SFH_DPI_CONFIG_ONLY
 #include <Windows.h>
 
-// Both DLL entry points run before bootstrap. The version proxy links without a CRT.
 namespace sfh::detail {
+inline constexpr DWORD main_ini_limit = 65536;
+
+// Both DLL entry points run before bootstrap. The version proxy links without a CRT.
 inline bool is_high_dpi_enabled(const wchar_t* hook_path) noexcept {
     // Process attach is serialized. Keep large buffers off the loader stack.
-    static wchar_t path[32768];
-    static char bytes[8192];
+    constexpr DWORD path_capacity = 32768;
+    static wchar_t path[path_capacity];
+    static char bytes[main_ini_limit];
     DWORD directory = 0;
     for (DWORD i = 0; hook_path[i]; ++i) {
-        if (i >= _countof(path)) return true;
+        if (i >= path_capacity) return true;
         path[i] = hook_path[i];
         if (path[i] == L'\\' || path[i] == L'/') directory = i + 1;
     }
@@ -20,8 +22,8 @@ inline bool is_high_dpi_enabled(const wchar_t* hook_path) noexcept {
     DWORD count = 0;
     for (const auto* file : files) {
         DWORD length = directory;
-        while (*file && length < _countof(path)) path[length++] = *file++;
-        if (length == _countof(path)) return true;
+        while (*file && length < path_capacity) path[length++] = *file++;
+        if (length == path_capacity) return true;
         path[length] = 0;
         const auto handle = CreateFileW(path, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
                                         nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
@@ -30,7 +32,9 @@ inline bool is_high_dpi_enabled(const wchar_t* hook_path) noexcept {
             if (error == ERROR_FILE_NOT_FOUND || error == ERROR_PATH_NOT_FOUND) continue;
             return true;
         }
-        const auto read = ReadFile(handle, bytes, sizeof(bytes), &count, nullptr);
+        LARGE_INTEGER size;
+        const bool read = GetFileSizeEx(handle, &size) && size.QuadPart <= main_ini_limit &&
+                          ReadFile(handle, bytes, main_ini_limit, &count, nullptr);
         CloseHandle(handle);
         if (!read) return true;
         break;
@@ -46,17 +50,18 @@ inline bool is_high_dpi_enabled(const wchar_t* hook_path) noexcept {
         while (cursor < end && *cursor != '\n' && *cursor != '\r') ++cursor;
         const char* const last = cursor;
         if (cursor < end) ++cursor;
-        else if (count == sizeof(bytes)) break; // A truncated value may only start with "off".
 
         const auto skip_space = [&] {
             while (line < last && (*line == ' ' || *line == '\t')) ++line;
         };
         const auto take = [&](const char* token) {
+            const char* next = line;
             while (*token) {
-                if (line == last) return false;
-                const char c = *line++;
+                if (next == last) return false;
+                const char c = *next++;
                 if ((c >= 'A' && c <= 'Z' ? c + ('a' - 'A') : c) != *token++) return false;
             }
+            line = next;
             skip_space();
             return true;
         };
@@ -64,14 +69,14 @@ inline bool is_high_dpi_enabled(const wchar_t* hook_path) noexcept {
         if (line < last && *line == '[') {
             general = take("[") && take("general") && take("]") && line == last;
         } else if (general && take("high_dpi") && take("=")) {
-            if (disabled || !take("off") || line != last) return true;
+            if (disabled || !(take("off") || take("false") || take("0")) || line != last) return true;
             disabled = true;
         }
     }
     return !disabled;
 }
 }
-#else
+#ifndef SFH_DPI_CONFIG_ONLY
 #include "sfh/dynamic_font_atlas.h"
 #include "sfh/locale.h"
 #include "sfh/log.h"
@@ -156,7 +161,7 @@ private:
     std::optional<std::filesystem::path> ui_textures_root_;
     std::optional<std::filesystem::path> locale_root_;
     std::optional<LocaleConfig> locale_;
-    bool combat_zh_punctuation_cleanup_enabled_{};
+    bool combat_zh_punctuation_cleanup_enabled_{true};
     bool ui_text_localization_enabled_{true};
     bool ui_text_capture_enabled_{};
     bool high_dpi_{true};

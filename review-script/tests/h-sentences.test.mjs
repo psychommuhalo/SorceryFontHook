@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import sentences from '../userscript/30-sentences.js';
-import writeback from '../userscript/49-writeback.js';
+import flow from '../userscript/40-flow.js';
 
 const {
   addressContains, approvedEmpty, buildFastIndex, completeSentenceView, currentRowContext,
@@ -47,55 +47,32 @@ test('translation stage preserves approved deletions, unchanged targets and nonb
   assert.equal(effectiveStage({ stage: 0, translation: ' ' }), 1);
 });
 
-test('authored battle templates keep their English literals and report them', () => {
-  const rows = load('Sorcery1/FightScenes/elvin_extract.csv.json')
-    .filter(row => /opening\.plays\.playerLines\.strong\.0\.0(?:\.|$)/.test(row.key));
-  const root = find(rows, /\.0\.0\.__template__$/);
-  const fixed = find(rows, /\.0\.0\.0$/);
-  assert.ok(fixed.translation.includes('毫不迟疑'));
-  root.translation = 'You waste no time, and ⟦BearDownOnHim:01⟧。接着，⟦ButHeIsToo:02⟧';
-  const sentence = select(rows)(root);
-  const display = completeSentenceView(sentence);
-  assert.match(display.chinese, /^You waste no time, and \{猛地向他冲去\|直取他的咽喉\}/);
-  assert.equal(display.warning?.reason, 'untranslated_fight_english');
-  assert.equal(sentence.authorTargetIssues.find(issue => issue.key === root.key)?.reason, 'mixed_fight_english');
+const elvin = () => load('Sorcery1/FightScenes/elvin_extract.csv.json')
+  .filter(row => /opening\.plays\.playerLines\.strong\.0\.0(?:\.|$)/.test(row.key));
 
-  root.translation = '你毫不迟疑，⟦BearDownOnHim:01⟧。⟦ButHeIsToo:02⟧';
-  assert.equal(completeSentenceView(select(rows)(root)).warning, undefined);
-});
-
-test('battle context keeps the current formatStrings round and its numeric neighbors', () => {
-  const prefix = 'Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.';
-  const row = (position, original) => ({ key: prefix + position, original, translation: original, stage: 2 });
-  const previous = row('0.0.0.0', 'Previous.');
-  const first = row('0.0.1.2', 'Current ');
-  const selected = row('0.0.1.10', 'round.');
-  const next = row('0.0.10.0', 'Next.');
-  const rows = [next, selected, previous, first];
-  const index = buildFastIndex(rows);
-  const result = sentences.battleContext(index, selected);
-  assert.deepEqual([result.previous.id, result.current.id, result.next.id], ['0.0.0', '0.0.1', '0.0.10']);
-  assert.equal(result.current.english, 'Current round.');
-  assert.equal(result.current.sentenceAST.english.children[1].children[0].row.key, selected.key);
-});
-
-test('glue removes only standalone Chinese gaps and keeps legal English spaces', () => {
-  const rows = load('Sorcery1/FightScenes/elvin_extract.csv.json')
-    .filter(row => /opening\.plays\.playerLines\.strong\.0\.0(?:\.|$)/.test(row.key));
+test('authored battle text keeps English literals and spaces, reports mixed targets and removes Chinese gaps', () => {
+  const rows = elvin();
   const root = find(rows, /\.0\.0\.__template__$/);
   const leaf = find(rows, /\.0\.0\.1\.then$/);
-  root.translation = '⟦BearDownOnHim:01⟧ ⟦ButHeIsToo:02⟧';
-  const twoBranches = /\{猛地向他冲去\|直取他的咽喉\}\{可他的动作更快/;
-  assert.match(completeSentenceView(select(rows)(root)).chinese, twoBranches);
-
-  leaf.translation = 'take aim';
-  const mixed = completeSentenceView(select(rows)(root));
-  assert.match(mixed.chinese, /\{take aim\|直取他的咽喉\} \{可他的动作更快/);
-  assert.equal(mixed.warning?.reason, 'untranslated_fight_english');
-
-  leaf.translation = ' ';
-  leaf.stage = 0;
-  assert.match(completeSentenceView(select(rows)(root)).chinese, /\{\|直取他的咽喉\}\{可他的动作更快/);
+  assert.match(find(rows, /\.0\.0\.0$/).translation, /毫不迟疑/);
+  const gap = '⟦BearDownOnHim:01⟧ ⟦ButHeIsToo:02⟧';
+  const mixed = 'untranslated_fight_english';
+  for (const [target, word, expected, warning] of [
+    ['You waste no time, and ⟦BearDownOnHim:01⟧。接着，⟦ButHeIsToo:02⟧', leaf.translation, /^You waste no time, and \{猛地向他冲去\|直取他的咽喉\}/, mixed],
+    ['你毫不迟疑，⟦BearDownOnHim:01⟧。⟦ButHeIsToo:02⟧', leaf.translation, /^你毫不迟疑/],
+    [gap, leaf.translation, /\{猛地向他冲去\|直取他的咽喉\}\{可他的动作更快/],
+    [gap, 'take aim', /\{take aim\|直取他的咽喉\} \{可他的动作更快/, mixed],
+    [gap, ' ', /\{\|直取他的咽喉\}\{可他的动作更快/],
+  ]) {
+    root.translation = target;
+    leaf.translation = word;
+    if (word === ' ') leaf.stage = 0;
+    const sentence = select(rows)(root);
+    const display = completeSentenceView(sentence);
+    assert.match(display.chinese, expected);
+    assert.equal(display.warning?.reason, warning);
+    if (target.startsWith('You')) assert.equal(sentence.authorTargetIssues.find(issue => issue.key === root.key)?.reason, 'mixed_fight_english');
+  }
 });
 
 test('all eleven 255-character body keys retain their API identity and bind by topology', () => {
@@ -130,40 +107,24 @@ test('a route-less single file claims exact fixed literals and exact leaves cont
   }
 });
 
-for (const [name, layout, chinese] of [
-  ['assassin', /opening\.plays\.monsterLines\.strong\.0\.0/, '但他还是低估了你'],
-  ['elvin', /opening\.plays\.playerLines\.weak\.0\.0/, '重重地撞在他的防御架势上'],
+const legacy = () => elvin().filter(row => row.context && !/\.3\.else\.__template__$/.test(row.key))
+  .map(row => ({ ...row, context: row.context.replace(/^所属模板：.*\n/gm, '') }));
+const opening = (name, layout) => load('Sorcery1/FightScenes/' + name + '_extract.csv.json').filter(row => layout.test(row.key));
+const branch = [/\.else\.__template__$/, /\.else\..*\.(then|else)(?:\.\d+)?$/];
+for (const [name, source, members, expected] of [
+  ['assassin', () => opening('assassin', /opening\.plays\.monsterLines\.strong\.0\.0/), branch, [/但他还是低估了你/]],
+  ['elvin', () => opening('elvin', /opening\.plays\.playerLines\.weak\.0\.0/), branch, [/重重地撞在他的防御架势上/]],
+  ['legacy Elvin', legacy, [/\.3\.else\.0\.else\.__template__$/, /\.3\.else\.0\.else\.1\.then$/],
+    [/猛地向他冲去\|直取他的咽喉/, /趁他转身时击中了他的侧腹。\|将利刃深深刺入他的身体。/]],
 ]) {
-  test(`${name} opens the same complete sentence from a route-less root, child and leaf`, () => {
-    const rows = load(`Sorcery1/FightScenes/${name}_extract.csv.json`).filter(row => layout.test(row.key)).reverse();
-    const root = find(rows, /\.0\.0\.__template__$/);
-    const child = find(rows, /\.else\.__template__$/);
-    const leaf = find(rows, /\.else\..*\.(then|else)(?:\.\d+)?$/);
+  test(name + ' opens the same complete sentence from a route-less root, child and leaf', () => {
+    const rows = source().reverse();
     const current = select(rows);
-    const preview = current(root);
-    assert.ok(preview.chineseComplete.includes(chinese));
-    assert.equal(current(child)?.row.key, preview.row.key);
-    assert.equal(current(leaf)?.row.key, preview.row.key, leaf.key);
+    const preview = current(find(rows, /\.0\.0\.__template__$/));
+    for (const text of expected) assert.match(preview.chineseComplete, text);
+    for (const pattern of members) assert.equal(current(find(rows, pattern)), preview, String(pattern));
   });
 }
-
-test('legacy Elvin context retains owned leaves when nested templates form a compact group', () => {
-  const rows = load('Sorcery1/FightScenes/elvin_extract.csv.json')
-    .filter(row => row.context && /opening\.plays\.playerLines\.strong\.0\.0(?:\.|$)/.test(row.key))
-    // The installed export has no explicit owner and predates the intermediate else template.
-    .filter(row => !/\.3\.else\.__template__$/.test(row.key))
-    .map(row => ({ ...row, context: row.context.replace(/^所属模板：.*\n/gm, '') }))
-    .reverse();
-  const root = find(rows, /\.0\.0\.__template__$/);
-  const child = find(rows, /\.3\.else\.0\.else\.__template__$/);
-  const leaf = find(rows, /\.3\.else\.0\.else\.1\.then$/);
-  const current = select(rows);
-  const preview = current(root);
-  assert.match(preview.chineseComplete, /猛地向他冲去\|直取他的咽喉/);
-  assert.match(preview.chineseComplete, /趁他转身时击中了他的侧腹。\|将利刃深深刺入他的身体。/);
-  assert.equal(current(child), preview);
-  assert.equal(current(leaf), preview);
-});
 
 test('list_players binds three levels across key prefixes and keeps a same-source token target', () => {
   const rows = s2().filter(row => /\blist_players\./.test(row.key)).reverse();
@@ -195,60 +156,61 @@ test('choose_event resolves unqualified skeleton claims and leaves an unresolved
   assert.equal(index.compactGroups.has(unresolved), false);
 });
 
-test('both spell-failure parents preserve Chinese from descendants with no parent translation', () => {
-  const rows = load('Sorcery1/Sorcery1_trans.json.json').filter(row => /spell_(?:goes_wrong|missing_something)/.test(row.key));
-  const current = select(rows);
-  for (const [root, nested, text] of [
-    [/spell_goes_wrong\.1-3\.root/, /spell_goes_wrong\.1\.cycle\.2\.6\.cycle\.0\.__template__$/, '消耗了你的力量'],
-    [/spell_missing_something\.2\.then\.__template__$/, /spell_missing_something\.2\.then\.0\.cycle\.0\.12\.sequence\.0\.__template__$/, '随即在你周身消散了'],
+test('spell failures and dreams retain their owned translations across nested windows', () => {
+  const first = load('Sorcery1/Sorcery1_trans.json.json');
+  const second = s2();
+  for (const [source, scene, root, nested, text] of [
+    [first, /spell_goes_wrong/, /spell_goes_wrong\.1-3\.root/, /spell_goes_wrong\.1\.cycle\.2\.6\.cycle\.0\.__template__$/, /消耗了你的力量/],
+    [first, /spell_missing_something/, /spell_missing_something\.2\.then\.__template__$/, /\.2\.then\.0\.cycle\.0\.12\.sequence\.0\.__template__$/, /随即在你周身消散了/],
+    [first, /dream_sequence_day_2/, /day_2\.0-8\.root/, /day_2\.3\.otherwise\.0\.then\.0-2\.root/, /你感到自己被捆绑起来.*你身处某个炎热之地.*你被困在某个黑暗密闭的空间/],
+    [second, /\bdream_one\./, /dream_one\.0-8\.root/, /dream_one\.5\.then\.1\.then\.1\.then\.0$/, /与此同时.*一头身披闪亮铠甲的狼.*对你眨了眨眼/],
   ]) {
-    const sentence = current(find(rows, root));
-    assert.equal(current(find(rows, nested)), sentence);
-    assert.ok(sentence.chineseComplete.includes(text));
+    const rows = source.filter(row => scene.test(row.key));
+    const current = select(rows);
+    const parent = find(rows, root);
+    const sentence = current(find(rows, nested));
+    assert.equal(sentence, current(parent));
+    assert.match(sentence.chineseComplete, text);
+    if (parent.key.includes('dream')) assert.doesNotMatch(sentence.chineseComplete, /⟦|〔动态片段〕/);
+    if (source === second) assert.equal(currentRowContext(parent).slots.filter(slot => slot.dynamicPlaceholder).length, 5);
   }
-});
-
-test('dream_one restores the dynamic slots using its owned leaves and nested templates', () => {
-  const rows = s2().filter(row => /\bdream_one\./.test(row.key));
-  const root = find(rows, /dream_one\.0-8\.root/);
-  assert.equal(currentRowContext(root).slots.filter(slot => slot.dynamicPlaceholder).length, 5);
-  const leaf = find(rows, /dream_one\.5\.then\.1\.then\.1\.then\.0$/);
-  const current = select(rows);
-  const sentence = current(root);
-  assert.equal(current(leaf), sentence);
-  assert.match(sentence.chineseComplete, /与此同时.*一头身披闪亮铠甲的狼.*对你眨了眨眼/);
-  assert.doesNotMatch(sentence.chineseComplete, /⟦|〔动态片段〕/);
-});
-
-test('bracketed nested dream branches preserve their child text and outer siblings', () => {
-  const rows = load('Sorcery1/Sorcery1_trans.json.json').filter(row => row.key.includes('dream_sequence_day_2'));
-  const current = select(rows);
-  const parent = find(rows, /day_2\.0-8\.root/);
-  const child = find(rows, /day_2\.3\.otherwise\.0\.then\.0-2\.root/);
-  const preview = current(child);
-  assert.equal(preview, current(parent));
-  assert.match(preview.chineseComplete, /你感到自己被捆绑起来.*你身处某个炎热之地.*你被困在某个黑暗密闭的空间/);
-  assert.doesNotMatch(preview.chineseComplete, /⟦|〔动态片段〕/);
-});
-
-test('a child window shares a branch with its preceding translated text', () => {
-  const rows = s2().filter(row => row.key.includes('wakefrompoison'));
-  const child = find(rows, /__default_paragraph_6\.content\.0\.then\.2-7\.root/);
-  const sentence = select(rows)(child);
+  const rows = second.filter(row => row.key.includes('wakefrompoison'));
+  const sentence = select(rows)(find(rows, /__default_paragraph_6\.content\.0\.then\.2-7\.root/));
   assert.match(sentence.chineseComplete, /他突然跳起来.*<br><br>\{“这个也拿着.*木制面具/);
   assert.match(sentence.chineseComplete, /你注意到他的财物中也有一副黑色面具/);
 });
 
-test('compact approvals can omit slots and both file rebuild entry points retain the target', async () => {
-  const rows = s1().filter(row => /par131backstory.*no_reflection/.test(row.key));
-  const root = find(rows, /__body_template__$/);
-  assert.equal(rebuildFile(rows)[0].chineseComplete, root.translation);
-  assert.equal((await rebuildFileAsync(rows))[0].chineseComplete, root.translation);
-  const paragraph = s1().filter(row => /par192.*__default_paragraph_12/.test(row.key));
-  const child = find(paragraph, /content\.5\.then\.0-5/);
-  const preview = select(paragraph)(child);
-  assert.ok(preview.chineseComplete.includes('看着正需要来上一杯'));
+test('approved omitted slots and deletions survive file, sentence and flow reconstruction', async () => {
+  const source = s1();
+  const backstory = source.filter(row => /par131backstory.*no_reflection/.test(row.key));
+  const approved = find(backstory, /__body_template__$/);
+  for (const file of [rebuildFile(backstory), await rebuildFileAsync(backstory)]) assert.equal(file[0].chineseComplete, approved.translation);
+  const row = find(source, /^talk_to_cantopani_man\.stitches\.push\.content\.1\.userInfo\.message$/);
+  assert.ok(row.stage > 0 && row.translation === '');
+  for (const target of [row, { ...row, stage: 0, translation: ' ' }]) {
+    const model = flow.buildModel({ row: target, source: row.original, translation: '' });
+    assert.equal(flow.serialize(model.english), row.original);
+    assert.equal(flow.serialize(model.chinese), '');
+  }
+  const rows = source.filter(row => /par192.*__default_paragraph_12/.test(row.key)).map((row, id) => ({ ...row, id: id + 1 }));
+  const child = find(rows, /content\.5\.then\.0-5/);
+  const preview = select(rows)(child);
+  assert.match(preview.chineseComplete, /看着正需要来上一杯/);
   assert.doesNotMatch(preview.chineseComplete, /⟦She:02⟧/);
+  const members = source.filter(row => rows.some(root => row.context?.includes('::' + root.key)));
+  const all = [...rows, ...members].map((row, i) => ({ ...row, id: i + 1, __file: 'Sorcery1/Sorcery1_Localization.csv.json' }));
+  const sentence = rebuildCurrent(all, all[0]);
+  const binding = sentence.slotBindings.find(slot => slot.childBodies.some(row => row.id === child.id));
+  assert.ok(binding);
+  const options = { ...sentence, slotBindings: sentence.slotBindings.map(slot => ({ ...slot, childTargetBodyPaths: undefined })) };
+  const model = flow.buildModel(options);
+  const chinese = flow.serialize(model.chinese);
+  assert.equal(chinese, sentence.chineseComplete);
+  assert.ok(chinese.includes('{ {她|他}看着正需要来上一杯。|}'));
+  assert.equal(chinese.includes('⟦She:02⟧'), false);
+  const leaf = model.languageLeaves.chinese.find(node => node.templateRows.some(row => row.original === 'She'));
+  assert.equal(leaf?.value, '她');
+  assert.equal(leaf.node.templateOwners.some(item => item.row.id === child.id), true);
 });
 
 test('fruitvend translates an owned literal pipe as part of its leaf and keeps both arms', () => {

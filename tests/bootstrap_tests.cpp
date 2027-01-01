@@ -7,12 +7,6 @@
 #include <string>
 #include <vector>
 
-namespace sfh::detail {
-std::unique_ptr<PakRouteObserver> make_pak_routes(
-    const RuntimeApi& api, const ExternalResourceStore& store,
-    const LocaleState* locale_state, Logger* logger);
-}
-
 namespace {
 enum class Event : std::uint8_t {
     config,
@@ -78,40 +72,14 @@ sfh::detail::BootstrapConfig load_config(void* context) noexcept {
     return value.config_result;
 }
 
-#define SFH_STAGE_ACTION(name, event) \
-    bool name(void* context) noexcept { return fake(context).stage(Event::event); }
-
-SFH_STAGE_ACTION(wait_runtime, runtime)
-SFH_STAGE_ACTION(pin_module, pin)
-SFH_STAGE_ACTION(register_proxy, proxy)
-SFH_STAGE_ACTION(prepare_font, prepare_font)
-SFH_STAGE_ACTION(prepare_spirit, prepare_spirit)
-SFH_STAGE_ACTION(prepare_resource, prepare_resource)
-SFH_STAGE_ACTION(stage_font, stage_font)
-SFH_STAGE_ACTION(stage_spirit, stage_spirit)
-SFH_STAGE_ACTION(stage_resource, stage_resource)
-SFH_STAGE_ACTION(prepare_pak, prepare_pak)
-SFH_STAGE_ACTION(stage_pak, stage_pak)
-
-#undef SFH_STAGE_ACTION
-
-bool failing_prepare_pak(void* context) noexcept {
-    fake(context).events.push_back(Event::prepare_pak);
-    return false;
+template <Event event>
+bool stage(void* context) noexcept {
+    return fake(context).stage(event);
 }
 
-bool failing_stage_pak(void* context) noexcept {
-    fake(context).events.push_back(Event::stage_pak);
-    return false;
-}
-
-bool failing_prepare_punctuation(void* context) noexcept {
-    fake(context).events.push_back(Event::prepare_punctuation);
-    return false;
-}
-
-bool failing_stage_punctuation(void* context) noexcept {
-    fake(context).events.push_back(Event::stage_punctuation);
+template <Event event>
+bool fail_stage(void* context) noexcept {
+    fake(context).events.push_back(event);
     return false;
 }
 
@@ -147,13 +115,10 @@ bool wait_idle(void* context, DWORD, bool rollback_succeeded) noexcept {
 }
 
 sfh::detail::BootstrapActions actions_for(FakeBootstrap& value) {
-    sfh::detail::BootstrapActions actions{
-            &value, &load_config, &wait_runtime, &pin_module, &register_proxy,
-            &prepare_font, &prepare_spirit, &prepare_resource,
-            &stage_font, &stage_spirit, &stage_resource, &commit, &enable,
-            &cancelled, &cancel, &join, nullptr, &disable, &rollback, &wait_idle};
-    actions.report_terminal = &report_terminal;
-    return actions;
+    return {&value, &load_config, &stage<Event::runtime>, &stage<Event::pin>, &stage<Event::proxy>,
+            &stage<Event::prepare_font>, &stage<Event::prepare_spirit>, &stage<Event::prepare_resource>,
+            &stage<Event::stage_font>, &stage<Event::stage_spirit>, &stage<Event::stage_resource>,
+            &commit, &enable, &cancelled, &cancel, &join, nullptr, &disable, &rollback, &wait_idle, &report_terminal};
 }
 
 bool events_equal(const std::vector<Event>& actual, std::initializer_list<Event> expected) {
@@ -233,13 +198,9 @@ SFH_TEST(bootstrap_failures_disable_and_rollback_without_later_actions) {
         actions.stage_spirit = nullptr;
 
         SFH_REQUIRE(sfh::detail::run_bootstrap(actions) == sfh::BootstrapState::disabled);
-        SFH_REQUIRE(value.events.size() == static_cast<std::size_t>(failed + 4));
-        for (int completed = 0; completed <= failed; ++completed) {
-            SFH_REQUIRE(value.events[completed] == stages[completed]);
-        }
-        SFH_REQUIRE(value.events[failed + 1] == Event::disable);
-        SFH_REQUIRE(value.events[failed + 2] == Event::rollback);
-        SFH_REQUIRE(value.events[failed + 3] == Event::wait_idle);
+        auto expected = std::vector<Event>(stages.begin(), stages.begin() + failed + 1);
+        expected.insert(expected.end(), {Event::disable, Event::rollback, Event::wait_idle});
+        SFH_REQUIRE(value.events == expected);
     }
 }
 
@@ -295,16 +256,13 @@ SFH_TEST(bootstrap_shutdown_orders_actions_and_retries_failed_rollback) {
     value.rollback_failures = 1;
     const auto actions = actions_for(value);
 
-    SFH_REQUIRE(!sfh::detail::stop_bootstrap(actions, 123));
-    SFH_REQUIRE(events_equal(value.events,
-        {Event::cancel, Event::join, Event::disable, Event::rollback, Event::wait_idle}));
-    SFH_REQUIRE(value.drain_calls == 0);
-
-    value.events.clear();
-    SFH_REQUIRE(sfh::detail::stop_bootstrap(actions, 123));
-    SFH_REQUIRE(events_equal(value.events,
-        {Event::cancel, Event::join, Event::disable, Event::rollback, Event::wait_idle}));
-    SFH_REQUIRE(value.drain_calls == 1);
+    for (const bool success : {false, true}) {
+        value.events.clear();
+        SFH_REQUIRE(sfh::detail::stop_bootstrap(actions, 123) == success);
+        SFH_REQUIRE(events_equal(value.events,
+            {Event::cancel, Event::join, Event::disable, Event::rollback, Event::wait_idle}));
+        SFH_REQUIRE(value.drain_calls == static_cast<int>(success));
+    }
 }
 
 SFH_TEST(bootstrap_leaves_pak_routes_inactive_without_locale_state) {
@@ -317,8 +275,8 @@ SFH_TEST(bootstrap_leaves_pak_routes_inactive_without_locale_state) {
 SFH_TEST(bootstrap_optional_pak_failure_does_not_disable_font_resource_startup) {
     FakeBootstrap value;
     auto actions = actions_for(value);
-    actions.prepare_pak = &failing_prepare_pak;
-    actions.stage_pak = &failing_stage_pak;
+    actions.prepare_pak = &fail_stage<Event::prepare_pak>;
+    actions.stage_pak = &fail_stage<Event::stage_pak>;
 
     SFH_REQUIRE(sfh::detail::run_bootstrap(actions) == sfh::BootstrapState::active);
     SFH_REQUIRE(events_equal(value.events,
@@ -331,8 +289,8 @@ SFH_TEST(bootstrap_optional_pak_failure_does_not_disable_font_resource_startup) 
 SFH_TEST(bootstrap_optional_punctuation_failure_does_not_disable_font_resource_startup) {
     FakeBootstrap value;
     auto actions = actions_for(value);
-    actions.prepare_punctuation = &failing_prepare_punctuation;
-    actions.stage_punctuation = &failing_stage_punctuation;
+    actions.prepare_punctuation = &fail_stage<Event::prepare_punctuation>;
+    actions.stage_punctuation = &fail_stage<Event::stage_punctuation>;
 
     SFH_REQUIRE(sfh::detail::run_bootstrap(actions) == sfh::BootstrapState::active);
     SFH_REQUIRE(events_equal(value.events,
@@ -345,14 +303,14 @@ SFH_TEST(bootstrap_optional_punctuation_failure_does_not_disable_font_resource_s
 SFH_TEST(bootstrap_optional_spirit_failure_does_not_disable_font_resource_startup) {
     FakeBootstrap value;
     auto actions = actions_for(value);
-    actions.prepare_spirit = &failing_prepare_pak;
-    actions.stage_spirit = &failing_stage_pak;
+    actions.prepare_spirit = &fail_stage<Event::prepare_spirit>;
+    actions.stage_spirit = &fail_stage<Event::stage_spirit>;
 
     SFH_REQUIRE(sfh::detail::run_bootstrap(actions) == sfh::BootstrapState::active);
     SFH_REQUIRE(events_equal(value.events,
         {Event::config, Event::runtime, Event::pin, Event::proxy,
-         Event::prepare_font, Event::prepare_resource, Event::prepare_pak,
-         Event::stage_font, Event::stage_resource, Event::stage_pak,
+         Event::prepare_font, Event::prepare_resource, Event::prepare_spirit,
+         Event::stage_font, Event::stage_resource, Event::stage_spirit,
          Event::commit, Event::enable}));
 }
 

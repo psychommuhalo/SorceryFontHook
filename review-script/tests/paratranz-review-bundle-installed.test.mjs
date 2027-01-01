@@ -8,27 +8,17 @@ test('installed bundle expands real nested complete sentences instead of exposin
   await import(process.env.SORCERY_REVIEW_TEST_BUNDLE
     ? pathToFileURL(resolve(process.env.SORCERY_REVIEW_TEST_BUNDLE)).href
     : '../userscript/sorcery-paratranz-review.user.js');
-  const cases = [
-    {
-      file: '../../../Localization/Sorcery1/FightScenes/elvin_extract.csv.json',
-      key: 'Sorcery1.elvin.situationContent.opening.plays.playerLines.strong.0.0.__template__',
-      forbidden: /⟦(?:BearDownOnHim|ButHeIsToo):/,
-      expected: /趁他转身时击中了他的侧腹/,
-    },
-    {
-      file: '../../../Localization/Sorcery1/FightScenes/assassin_extract.csv.json',
-      key: 'Sorcery1.assassin.situationContent.opening.plays.monsterLines.strong.0.0.__template__',
-      forbidden: /⟦(?:ButHeHasUnderestimated|YourOwnBladeIs|BladesMeetInA):/,
-      expected: /双剑相交/,
-    },
-  ];
-  for (const fixture of cases) {
-    const rows = JSON.parse(readFileSync(new URL(fixture.file, import.meta.url), 'utf8'));
-    const selected = rows.find(row => row.key === fixture.key);
-    const rebuilt = globalThis.SorceryParaTranz.sentences.rebuildCurrent(rows, selected);
-    assert.equal(rebuilt?.row?.key, fixture.key);
-    assert.doesNotMatch(rebuilt?.englishComplete || '', /⟦[^⟦⟧]+⟧/);
-    assert.doesNotMatch(rebuilt?.chineseComplete || '', fixture.forbidden);
-    assert.match(rebuilt?.chineseComplete || '', fixture.expected);
+  for (const [name, side, forbidden, expected] of [
+    ['elvin', 'playerLines', /⟦(?:BearDownOnHim|ButHeIsToo):/, /趁他转身时击中了他的侧腹/],
+    ['assassin', 'monsterLines', /⟦(?:ButHeHasUnderestimated|YourOwnBladeIs|BladesMeetInA):/, /双剑相交/],
+  ]) {
+    const file = '../../utf8/模版句/Sorcery1/FightScenes/' + name + '_extract.csv.json';
+    const key = 'Sorcery1.' + name + '.situationContent.opening.plays.' + side + '.strong.0.0.__template__';
+    const rows = JSON.parse(readFileSync(new URL(file, import.meta.url)));
+    const rebuilt = globalThis.SorceryParaTranz.sentences.rebuildCurrent(rows, rows.find(row => row.key === key));
+    assert.equal(rebuilt.row.key, key);
+    assert.doesNotMatch(rebuilt.englishComplete, /⟦[^⟦⟧]+⟧/);
+    assert.doesNotMatch(rebuilt.chineseComplete, forbidden);
+    assert.match(rebuilt.chineseComplete, expected);
   }
 });

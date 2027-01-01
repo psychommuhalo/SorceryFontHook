@@ -1,5 +1,5 @@
 #include "sfh/config.h"
-#include "sfh/log.h"
+#include "sfh/runtime_util.h"
 #include "sfh/utf8.h"
 #include <Windows.h>
 #include <array>
@@ -11,32 +11,6 @@
 #include <system_error>
 #include <utility>
 
-namespace sfh::detail {
-bool running_under_wine() noexcept {
-    static const bool detected = [] {
-        const auto ntdll = GetModuleHandleW(L"ntdll.dll");
-        return ntdll && GetProcAddress(ntdll, "wine_get_version");
-    }();
-    return detected;
-}
-
-bool wine_symlink_on_path(const std::filesystem::path& path) noexcept {
-    if (!running_under_wine()) return false;
-    try {
-        auto current = path.root_path();
-        for (const auto& component : path.relative_path()) {
-            current /= component;
-            const auto attributes = GetFileAttributesW(current.c_str());
-            if (attributes != INVALID_FILE_ATTRIBUTES && (attributes & FILE_ATTRIBUTE_REPARSE_POINT)) {
-                return true;
-            }
-        }
-    } catch (...) {
-    }
-    return false;
-}
-}
-
 namespace {
 #ifndef SFH_DEVELOPER_RULES
 #define SFH_DEVELOPER_RULES 0
@@ -46,16 +20,43 @@ constexpr std::uint64_t minimum_resource_bytes = 1024;
 constexpr std::uint64_t maximum_resource_bytes = 268435456;
 
 std::string_view trim(std::string_view value) noexcept {
-    const auto first = value.find_first_not_of(" \t");
-    if (first == std::string_view::npos) {
-        return {};
-    }
-    const auto last = value.find_last_not_of(" \t");
+    const auto first = value.find_first_not_of(" \t\r");
+    if (first == std::string_view::npos) return {};
+    const auto last = value.find_last_not_of(" \t\r");
     return value.substr(first, last - first + 1);
 }
 
 bool equals_ascii_ci(std::string_view value, std::string_view expected) noexcept {
     return value.size() == expected.size() && _strnicmp(value.data(), expected.data(), value.size()) == 0;
+}
+
+bool parse_on_off(std::string_view value, bool& result) noexcept {
+    if (equals_ascii_ci(value, "on") || equals_ascii_ci(value, "true") || value == "1") result = true;
+    else if (equals_ascii_ci(value, "off") || equals_ascii_ci(value, "false") || value == "0") result = false;
+    else return false;
+    return true;
+}
+
+bool decode_ini(std::string& text) {
+    if (text.starts_with("\xEF\xBB\xBF")) text.erase(0, 3);
+    if (sfh::valid_utf8(text)) return true;
+    // Like the settings app, preserve UTF-8 lines in mixed-encoding files.
+    std::istringstream input(std::move(text));
+    text.clear();
+    for (std::string line; std::getline(input, line);) {
+        if (!sfh::valid_utf8(line)) {
+            const int size = static_cast<int>(line.size());
+            std::wstring wide(size, L'\0');
+            const int count = MultiByteToWideChar(CP_ACP, MB_ERR_INVALID_CHARS, line.data(), size, wide.data(), size);
+            if (!count) return false;
+            const int bytes = WideCharToMultiByte(CP_UTF8, 0, wide.data(), count, nullptr, 0, nullptr, nullptr);
+            line.resize(bytes);
+            if (!WideCharToMultiByte(CP_UTF8, 0, wide.data(), count, line.data(), bytes, nullptr, nullptr)) return false;
+        }
+        text += line;
+        text += '\n';
+    }
+    return input.eof();
 }
 
 bool is_resource_name(std::string_view value) noexcept {
@@ -67,38 +68,6 @@ bool is_resource_name(std::string_view value) noexcept {
             (character >= 'a' && character <= 'z') ||
             (character >= '0' && character <= '9') || character == '_' || character == '-';
         if (!valid) {
-            return false;
-        }
-    }
-    return true;
-}
-
-bool is_contained(const std::filesystem::path& root, const std::filesystem::path& candidate) noexcept {
-    auto root_part = root.begin();
-    auto candidate_part = candidate.begin();
-    while (root_part != root.end()) {
-        if (candidate_part == candidate.end() || *root_part != *candidate_part) {
-            return false;
-        }
-        ++root_part;
-        ++candidate_part;
-    }
-    return true;
-}
-
-bool is_allowed_resolved_path(const std::filesystem::path& root,
-                              const std::filesystem::path& requested,
-                              const std::filesystem::path& resolved) {
-    return is_contained(root, requested.lexically_normal()) &&
-        (is_contained(root, resolved) || sfh::detail::wine_symlink_on_path(requested));
-}
-
-bool is_safe_relative_path(const std::filesystem::path& path) noexcept {
-    if (path.empty() || path.has_root_path()) {
-        return false;
-    }
-    for (const auto& component : path) {
-        if (component == L"..") {
             return false;
         }
     }
@@ -123,18 +92,6 @@ bool parse_positive_decimal(std::string_view value, std::uint32_t& result) noexc
 constexpr std::size_t maximum_punctuation_rules = 192;
 constexpr std::size_t maximum_punctuation_codepoints = 8;
 
-bool parse_on_off(std::string_view value, bool& result) noexcept {
-    if (value == "on") {
-        result = true;
-        return true;
-    }
-    if (value == "off") {
-        result = false;
-        return true;
-    }
-    return false;
-}
-
 bool parse_punctuation_string(std::string_view value, std::u16string& result) {
     result.clear();
     std::vector<std::uint32_t> codepoints;
@@ -147,8 +104,7 @@ bool parse_punctuation_string(std::string_view value, std::u16string& result) {
     return !result.empty();
 }
 
-bool load_developer_punctuation_rules(const std::string& main_config,
-                                      sfh::PunctuationRules& rules, bool& limit_exceeded) noexcept {
+bool load_developer_punctuation_rules(const std::string& main_config, sfh::PunctuationRules& rules) noexcept {
     try {
         enum class Section { none, settings, replace };
         Section section = Section::none;
@@ -164,17 +120,16 @@ bool load_developer_punctuation_rules(const std::string& main_config,
         std::string line;
         std::istringstream lines(main_config);
         while (std::getline(lines, line)) {
-            if (!line.empty() && line.back() == '\r') line.pop_back();
             const auto content = trim(line);
             if (content.empty() || content.front() == ';' || content.front() == '#' ||
                 content.starts_with("//")) continue;
-            if (content == "[punctuation]") {
+            if (equals_ascii_ci(content, "[punctuation]")) {
                 if (saw_settings) return false;
                 saw_settings = true;
                 section = Section::settings;
                 continue;
             }
-            if (content == "[punctuation_replace]") {
+            if (equals_ascii_ci(content, "[punctuation_replace]")) {
                 if (saw_replace) return false;
                 saw_replace = true;
                 section = Section::replace;
@@ -185,6 +140,7 @@ bool load_developer_punctuation_rules(const std::string& main_config,
                 continue;
             }
             if (section == Section::none) continue;
+            if (section == Section::replace && candidate.replacements.size() == maximum_punctuation_rules) continue;
             if (content.front() == '[' || content.back() == ']') return false;
             const auto equals = content.find('=');
             if (equals == std::string_view::npos) return false;
@@ -192,25 +148,25 @@ bool load_developer_punctuation_rules(const std::string& main_config,
             const auto value = trim(content.substr(equals + 1));
             if (key.empty() || value.empty()) return false;
             if (section == Section::settings) {
-                if (key == "enabled") {
+                if (equals_ascii_ci(key, "enabled")) {
                     if (saw_enabled || !parse_on_off(value, candidate.enabled)) return false;
                     saw_enabled = true;
-                } else if (key == "max_passes") {
+                } else if (equals_ascii_ci(key, "max_passes")) {
                     if (saw_max_passes || !parse_positive_decimal(value, candidate.max_passes) ||
                         candidate.max_passes > 64) return false;
                     saw_max_passes = true;
-                } else if (key == "cjk_only") {
+                } else if (equals_ascii_ci(key, "cjk_only")) {
                     if (saw_cjk_only || !parse_on_off(value, candidate.cjk_only)) return false;
                     saw_cjk_only = true;
-                } else if (key == "ignore_spaces_between") {
+                } else if (equals_ascii_ci(key, "ignore_spaces_between")) {
                     if (saw_ignore_spaces_between ||
                         !parse_on_off(value, candidate.ignore_spaces_between)) return false;
                     saw_ignore_spaces_between = true;
-                } else if (key == "repeat_until_stable") {
+                } else if (equals_ascii_ci(key, "repeat_until_stable")) {
                     if (saw_repeat_until_stable ||
                         !parse_on_off(value, candidate.repeat_until_stable)) return false;
                     saw_repeat_until_stable = true;
-                } else if (key == "remove_cjk_interword_spaces") {
+                } else if (equals_ascii_ci(key, "remove_cjk_interword_spaces")) {
                     if (saw_remove_cjk_interword_spaces ||
                         !parse_on_off(value, candidate.remove_cjk_interword_spaces)) return false;
                     saw_remove_cjk_interword_spaces = true;
@@ -227,10 +183,6 @@ bool load_developer_punctuation_rules(const std::string& main_config,
                 replacement.from.size() < 2 ||
                 replacement.from == replacement.to ||
                 replacement.to.size() > replacement.from.size()) {
-                return false;
-            }
-            if (candidate.replacements.size() == maximum_punctuation_rules) {
-                limit_exceeded = true;
                 return false;
             }
             for (const auto& existing : candidate.replacements) {
@@ -300,9 +252,9 @@ bool is_spirit_identifier(std::string_view value) noexcept {
 }
 
 bool is_strict_safe_relative_path(const std::filesystem::path& path) noexcept {
-    if (!is_safe_relative_path(path)) return false;
+    if (path.empty() || path.has_root_path()) return false;
     for (const auto& component : path) {
-        if (component == L".") return false;
+        if (component == L"." || component == L"..") return false;
     }
     return true;
 }
@@ -414,6 +366,13 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
         if (error || !std::filesystem::is_directory(dll_status)) {
             return {ConfigLoadStatus::invalid, std::nullopt};
         }
+        const auto resolve_directory = [&](const std::filesystem::path& requested)
+            -> std::optional<std::filesystem::path> {
+            auto resolved = std::filesystem::weakly_canonical(requested, error);
+            if (error || !detail::is_allowed_resolved_path(canonical_dll_directory, requested, resolved))
+                return std::nullopt;
+            return resolved;
+        };
         std::filesystem::path config_path;
         for (const auto* relative_directory : {L"mods", L"defaults/mods"}) {
             const auto directory = canonical_dll_directory / relative_directory;
@@ -422,11 +381,9 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
             if (error || !std::filesystem::is_directory(directory, error) || error) {
                 return {ConfigLoadStatus::invalid, std::nullopt};
             }
-            const auto canonical_directory = std::filesystem::weakly_canonical(directory, error);
-            if (error || !is_allowed_resolved_path(canonical_dll_directory, directory, canonical_directory)) {
-                return {ConfigLoadStatus::invalid, std::nullopt};
-            }
-            const auto path = canonical_directory / L"SorceryFontHook.ini";
+            const auto canonical_directory = resolve_directory(directory);
+            if (!canonical_directory) return {ConfigLoadStatus::invalid, std::nullopt};
+            const auto path = *canonical_directory / L"SorceryFontHook.ini";
             const auto status = detail::running_under_wine()
                 ? std::filesystem::status(path, error) : std::filesystem::symlink_status(path, error);
             if (status.type() == std::filesystem::file_type::not_found) continue;
@@ -439,26 +396,23 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
         if (config_path.empty()) return {ConfigLoadStatus::missing, std::nullopt};
 
         const auto config_size = std::filesystem::file_size(config_path, error);
-        if (error || config_size == 0 || config_size > 65536) {
+        if (error || config_size == 0 || config_size > detail::main_ini_limit) {
             return {ConfigLoadStatus::invalid, std::nullopt};
         }
         std::ifstream file(config_path, std::ios::binary);
         std::string raw_config(static_cast<std::size_t>(config_size), '\0');
         if (!file || !file.read(raw_config.data(), static_cast<std::streamsize>(raw_config.size())))
             return {ConfigLoadStatus::invalid, std::nullopt};
-        if (raw_config.starts_with("\xEF\xBB\xBF")) raw_config.erase(0, 3);
-        if (!sfh::valid_utf8(raw_config)) return {ConfigLoadStatus::invalid, std::nullopt};
+        if (!decode_ini(raw_config)) return {ConfigLoadStatus::invalid, std::nullopt};
         std::istringstream input(raw_config);
 
         enum class Section { none, general, fonts, vector_fonts, spirit_names, language, other_consumer };
         Section section = Section::none;
         bool saw_general = false;
         bool original_language_profile = false;
-        bool saw_fonts = false;
         bool saw_vector_fonts = false;
         std::array<bool, vector_font_profiles.size()> saw_vector_font_binding{};
         bool saw_spirit_names = false;
-        bool saw_font_root = false;
         bool saw_locale_root = false;
         bool saw_locale_initial = false;
         bool saw_locale_toggle = false;
@@ -483,65 +437,53 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
         Config config;
         std::string line;
         while (std::getline(input, line)) {
-            if (!line.empty() && line.back() == '\r') {
-                line.pop_back();
-            }
             const auto content = trim(line);
             if (content.empty() || content.front() == ';' || content.front() == '#' ||
                 content.starts_with("//")) {
                 continue;
             }
-            if (content.front() == '[' && content.back() == ']' &&
-                equals_ascii_ci(trim(content.substr(1, content.size() - 2)), "general")) {
-                section = Section::general;
-                saw_general = true;
-                continue;
-            }
-            if (content == "[fonts]") {
-                section = Section::fonts;
-                saw_fonts = true;
-                continue;
-            }
-            if (content == vector_font_section) {
-                if (saw_vector_fonts) return {ConfigLoadStatus::invalid, std::nullopt};
-                section = Section::vector_fonts;
-                saw_vector_fonts = true;
-                continue;
-            }
-            if (content == "[spirit_names]") {
-                if (saw_spirit_names) return {ConfigLoadStatus::invalid, std::nullopt};
-                section = Section::spirit_names;
-                saw_spirit_names = true;
-                continue;
-            }
-            if (content == "[language]") {
-                section = Section::language;
-                continue;
-            }
-            if (content == "[update]" || content == "[diagnostics]" ||
-                content == "[punctuation]" || content == "[punctuation_replace]") {
-                section = Section::other_consumer;
-                continue;
-            }
-            const auto equals = content.find('=');
-            if (section == Section::language && content.front() != '[') {
-                if (equals != std::string_view::npos) {
-                    const auto key = trim(content.substr(0, equals));
-                    const auto value = trim(content.substr(equals + 1));
-                    if (key == "profile") {
-                        original_language_profile = value == "original";
-                    } else if (key == "toggle_key" && !language_toggle_key) {
-                        language_toggle_key = parse_toggle_key(value);
-                    } else if (key == "toggle_enabled" && !language_toggle_enabled) {
-                        if (value == "on" || value == "off") language_toggle_enabled = value == "on";
-                    }
+            if (content.front() == '[' && content.back() == ']') {
+                if (equals_ascii_ci(trim(content.substr(1, content.size() - 2)), "general")) {
+                    section = Section::general;
+                    saw_general = true;
+                } else if (equals_ascii_ci(content, "[fonts]")) {
+                    section = Section::fonts;
+                } else if (equals_ascii_ci(content, vector_font_section) && !saw_vector_fonts) {
+                    section = Section::vector_fonts;
+                    saw_vector_fonts = true;
+                } else if (equals_ascii_ci(content, "[spirit_names]") && !saw_spirit_names) {
+                    section = Section::spirit_names;
+                    saw_spirit_names = true;
+                } else if (equals_ascii_ci(content, "[language]")) {
+                    section = Section::language;
+                } else if (equals_ascii_ci(content, "[update]") || equals_ascii_ci(content, "[diagnostics]") ||
+                           equals_ascii_ci(content, "[punctuation]") || equals_ascii_ci(content, "[punctuation_replace]")) {
+                    section = Section::other_consumer;
+                } else {
+                    return {ConfigLoadStatus::invalid, std::nullopt};
                 }
                 continue;
             }
+            const auto equals = content.find('=');
             const auto key = trim(content.substr(0, equals));
+            const auto key_is = [&](std::string_view name) { return equals_ascii_ci(key, name); };
+            if (section == Section::language && content.front() != '[') {
+                if (equals == std::string_view::npos) continue;
+                const auto value = trim(content.substr(equals + 1));
+                if (key_is("profile")) {
+                    original_language_profile = value == "original";
+                } else if (key_is("toggle_key") && !language_toggle_key) {
+                    language_toggle_key = parse_toggle_key(value);
+                } else if (key_is("toggle_enabled") && !language_toggle_enabled) {
+                    bool enabled;
+                    if (parse_on_off(value, enabled)) language_toggle_enabled = enabled;
+                }
+                continue;
+            }
             if (section == Section::general && equals != std::string_view::npos &&
-                (key == "font_rendering" || key == "dynamic_sentence_layout" ||
-                 key == "branch_flush_record" || key == "spellbook_root")) continue;
+                (key_is("font_root") || key_is("show_selector") || key_is("selector_default") ||
+                 key_is("font_rendering") || key_is("dynamic_sentence_layout") ||
+                 key_is("branch_flush_record") || key_is("spellbook_root"))) continue;
             if (content.front() == '[' || (section != Section::vector_fonts && content.back() == ']')) {
                 return {ConfigLoadStatus::invalid, std::nullopt};
             }
@@ -553,96 +495,80 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
             }
             const auto value = trim(content.substr(equals + 1));
             if (key.empty() || (value.empty() && section != Section::vector_fonts &&
-                !(section == Section::general && (key == "body_italic_style" || key == "kinsoku_mode" ||
-                    key == "typography_mode" || key == "cjk_latin_spacing")))) {
+                !(section == Section::general && (key_is("body_italic_style") || key_is("kinsoku_mode") ||
+                    key_is("typography_mode") || key_is("cjk_latin_spacing"))))) {
                 return {ConfigLoadStatus::invalid, std::nullopt};
             }
 
             if (section == Section::general) {
-                if (key == "font_root" && !saw_font_root) {
-                    if (!is_safe_relative_path(std::filesystem::path(value))) {
-                        return {ConfigLoadStatus::invalid, std::nullopt};
-                    }
-                    saw_font_root = true;
-                } else if (key == "log_level") {
+                if (key_is("log_level")) {
                     if (value == "debug") config.log_level_ = LogSeverity::debug;
                     else if (value == "info") config.log_level_ = LogSeverity::info;
                     else if (value == "warning") config.log_level_ = LogSeverity::warning;
                     else if (value == "error") config.log_level_ = LogSeverity::error;
                     else return {ConfigLoadStatus::invalid, std::nullopt};
-                } else if (key == "ui_textures_root" && relative_ui_textures_root.empty()) {
+                } else if (key_is("ui_textures_root") && relative_ui_textures_root.empty()) {
                     relative_ui_textures_root = std::filesystem::path(value);
                     if (!is_strict_safe_relative_path(relative_ui_textures_root) ||
                         value.find(':') != std::string_view::npos) {
                         return {ConfigLoadStatus::invalid, std::nullopt};
                     }
-                } else if (key == "locale_root" && !saw_locale_root) {
+                } else if (key_is("locale_root") && !saw_locale_root) {
                     relative_locale_root = std::filesystem::path(value);
                     if (!is_strict_safe_relative_path(relative_locale_root)) {
                         return {ConfigLoadStatus::invalid, std::nullopt};
                     }
                     saw_locale_root = true;
-                } else if (key == "locale_initial" && !saw_locale_initial) {
+                } else if (key_is("locale_initial") && !saw_locale_initial) {
                     if (!parse_locale_mode(value, locale_config.initial_mode)) {
                         return {ConfigLoadStatus::invalid, std::nullopt};
                     }
                     saw_locale_initial = true;
-                } else if ((key == "toggle_key" || key == "locale_toggle") && !saw_locale_toggle) {
+                } else if ((key_is("toggle_key") || key_is("locale_toggle")) && !saw_locale_toggle) {
                     // A single digit in a legacy key names the corresponding keyboard key.
                     const auto parsed = value.size() == 1 && value.front() >= '0' && value.front() <= '9'
                         ? static_cast<std::uint8_t>(value.front()) : parse_toggle_key(value);
                     if (parsed) locale_config.toggle_virtual_key = parsed;
                     saw_locale_toggle = true;
-                } else if (key == "combat_zh_punctuation_cleanup" &&
-                           !saw_combat_zh_punctuation_cleanup) {
-                    if (value == "on") {
-                        config.combat_zh_punctuation_cleanup_enabled_ = true;
-                    } else if (value == "off") {
-                        config.combat_zh_punctuation_cleanup_enabled_ = false;
-                    } else {
+                } else if (key_is("combat_zh_punctuation_cleanup") && !saw_combat_zh_punctuation_cleanup) {
+                    if (!parse_on_off(value, config.combat_zh_punctuation_cleanup_enabled_))
                         return {ConfigLoadStatus::invalid, std::nullopt};
-                    }
                     saw_combat_zh_punctuation_cleanup = true;
-                } else if (key == "ui_text_localization" && !saw_ui_text_localization) {
-                    if (value != "on" && value != "off")
+                } else if (key_is("ui_text_localization") && !saw_ui_text_localization) {
+                    if (!parse_on_off(value, config.ui_text_localization_enabled_))
                         return {ConfigLoadStatus::invalid, std::nullopt};
-                    config.ui_text_localization_enabled_ = value == "on";
                     saw_ui_text_localization = true;
-                } else if (key == "ui_text_capture" && !saw_ui_text_capture) {
-                    if (value != "on" && value != "off")
+                } else if (key_is("ui_text_capture") && !saw_ui_text_capture) {
+                    if (!parse_on_off(value, config.ui_text_capture_enabled_))
                         return {ConfigLoadStatus::invalid, std::nullopt};
-                    config.ui_text_capture_enabled_ = value == "on";
                     saw_ui_text_capture = true;
-                } else if (equals_ascii_ci(key, "high_dpi") && !saw_high_dpi) {
-                    if (equals_ascii_ci(value, "off")) config.high_dpi_ = false;
-                    else if (!equals_ascii_ci(value, "on")) return {ConfigLoadStatus::invalid, std::nullopt};
+                } else if (key_is("high_dpi") && !saw_high_dpi) {
+                    if (!parse_on_off(value, config.high_dpi_)) return {ConfigLoadStatus::invalid, std::nullopt};
                     saw_high_dpi = true;
-                } else if (equals_ascii_ci(key, "font_subpixel") && !saw_font_subpixel) {
+                } else if (key_is("font_subpixel") && !saw_font_subpixel) {
                     if (equals_ascii_ci(value, "rgb")) config.font_subpixel_ = FontSubpixel::rgb;
                     else if (equals_ascii_ci(value, "bgr")) config.font_subpixel_ = FontSubpixel::bgr;
                     else if (!equals_ascii_ci(value, "off")) return {ConfigLoadStatus::invalid, std::nullopt};
                     saw_font_subpixel = true;
-                } else if (key == "kinsoku_mode" && !saw_kinsoku_mode) {
+                } else if (key_is("kinsoku_mode") && !saw_kinsoku_mode) {
                     if (equals_ascii_ci(value, "loose")) config.kinsoku_mode_ = KinsokuMode::loose;
                     saw_kinsoku_mode = true;
-                } else if (key == "typography_mode" && !saw_typography_mode) {
+                } else if (key_is("typography_mode") && !saw_typography_mode) {
                     if (equals_ascii_ci(value, "off")) config.typography_mode_ = TypographyMode::off;
                     else if (equals_ascii_ci(value, "strict")) config.typography_mode_ = TypographyMode::strict_mode;
                     saw_typography_mode = true;
-                } else if (key == "cjk_latin_spacing" && !saw_cjk_latin_spacing) {
-                    if (equals_ascii_ci(value, "on")) cjk_latin_spacing = true;
-                    else if (equals_ascii_ci(value, "off")) cjk_latin_spacing = false;
+                } else if (key_is("cjk_latin_spacing") && !saw_cjk_latin_spacing) {
+                    bool enabled;
+                    if (parse_on_off(value, enabled)) cjk_latin_spacing = enabled;
                     saw_cjk_latin_spacing = true;
-                } else if (key == "body_italic_style" && !saw_body_italic_style) {
-                    if (value.size() == sizeof("bold_italic") - 1 &&
-                        _strnicmp(value.data(), "bold_italic", value.size()) == 0) {
+                } else if (key_is("body_italic_style") && !saw_body_italic_style) {
+                    if (equals_ascii_ci(value, "bold_italic")) {
                         config.body_italic_style_ = BodyItalicStyle::bold_italic;
-                    } else if (value.size() == sizeof("italic") - 1 &&
-                               _strnicmp(value.data(), "italic", value.size()) == 0) {
+                    } else if (equals_ascii_ci(value, "italic")) {
                         config.body_italic_style_ = BodyItalicStyle::italic;
                     }
                     saw_body_italic_style = true;
-                } else if (key == "font_scale" && !saw_font_scale) {
+                } else if (key_is("font_scale") && !saw_font_scale) {
                     float scale{};
                     const auto parsed = std::from_chars(value.data(), value.data() + value.size(), scale);
                     if (parsed.ec == std::errc{} && parsed.ptr == value.data() + value.size() &&
@@ -650,7 +576,7 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
                         config.font_scale_ = scale;
                     }
                     saw_font_scale = true;
-                } else if (key == "map_label_scale" && !saw_map_label_scale) {
+                } else if (key_is("map_label_scale") && !saw_map_label_scale) {
                     float scale{};
                     const auto parsed = std::from_chars(value.data(), value.data() + value.size(), scale);
                     if (parsed.ec == std::errc{} && parsed.ptr == value.data() + value.size() &&
@@ -658,7 +584,7 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
                         config.map_label_scale_ = scale;
                     }
                     saw_map_label_scale = true;
-                } else if (key == "max_resource_bytes" && !saw_max_resource_bytes) {
+                } else if (key_is("max_resource_bytes") && !saw_max_resource_bytes) {
                     if (!parse_size(value, config.max_resource_bytes_)) {
                         return {ConfigLoadStatus::invalid, std::nullopt};
                     }
@@ -680,7 +606,8 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
                 mapping.replacement_name = value;
                 config.mappings_.push_back(std::move(mapping));
             } else if (section == Section::vector_fonts) {
-                const auto index = vector_font_profile_index(key);
+                std::size_t index = 0;
+                while (index < vector_font_profiles.size() && !key_is(vector_font_profiles[index])) ++index;
                 if (index == vector_font_profiles.size() || saw_vector_font_binding[index]) {
                     return {ConfigLoadStatus::invalid, std::nullopt};
                 }
@@ -704,7 +631,7 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
                 return {ConfigLoadStatus::invalid, std::nullopt};
             }
         }
-        if (!input.eof() || !saw_general || !saw_fonts || !saw_max_resource_bytes) {
+        if (!input.eof() || !saw_general || !saw_max_resource_bytes) {
             return {ConfigLoadStatus::invalid, std::nullopt};
         }
         config.cjk_latin_spacing_ = cjk_latin_spacing.value_or(config.typography_mode_ != TypographyMode::off);
@@ -724,40 +651,20 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
                                                relative_ui_textures_root)) {
                 return {ConfigLoadStatus::invalid, std::nullopt};
             }
-            const auto ui_textures_root = std::filesystem::weakly_canonical(
-                canonical_dll_directory / relative_ui_textures_root, error);
-            if (error || !is_allowed_resolved_path(canonical_dll_directory,
-                    canonical_dll_directory / relative_ui_textures_root, ui_textures_root)) {
-                return {ConfigLoadStatus::invalid, std::nullopt};
-            }
-            config.ui_textures_root_ = ui_textures_root;
+            config.ui_textures_root_ = resolve_directory(canonical_dll_directory / relative_ui_textures_root);
+            if (!config.ui_textures_root_) return {ConfigLoadStatus::invalid, std::nullopt};
         }
         if (saw_locale_root) {
-            const auto locale_root = std::filesystem::weakly_canonical(
-                canonical_dll_directory / relative_locale_root, error);
-            if (error || !is_allowed_resolved_path(canonical_dll_directory,
-                    canonical_dll_directory / relative_locale_root, locale_root)) {
-                return {ConfigLoadStatus::invalid, std::nullopt};
-            }
-            config.locale_root_ = locale_root;
+            config.locale_root_ = resolve_directory(canonical_dll_directory / relative_locale_root);
+            if (!config.locale_root_) return {ConfigLoadStatus::invalid, std::nullopt};
         } else if (saw_locale_initial || saw_locale_toggle) {
             return {ConfigLoadStatus::invalid, std::nullopt};
         }
         if (saw_locale_root || original_language_profile || language_toggle_key || language_toggle_enabled)
             config.locale_ = locale_config;
 #if SFH_DEVELOPER_RULES
-        PunctuationRules developer_rules = compiled_punctuation_rules();
-        bool limit_exceeded = false;
-        (void)load_developer_punctuation_rules(raw_config, developer_rules, limit_exceeded);
-        if (limit_exceeded) {
-            Logger logger;
-            const auto path = dll_directory / L"SorceryFontHook.log";
-            if (logger.open(path.c_str()))
-                logger.write(LogSeverity::warning,
-                             "punctuation rules limit=%u exceeded, using compiled defaults",
-                             static_cast<unsigned>(maximum_punctuation_rules));
-        }
-        config.developer_punctuation_rules_ = std::move(developer_rules);
+        config.developer_punctuation_rules_ = compiled_punctuation_rules();
+        load_developer_punctuation_rules(raw_config, config.developer_punctuation_rules_);
 #endif
         return {ConfigLoadStatus::loaded, std::move(config)};
     } catch (...) {

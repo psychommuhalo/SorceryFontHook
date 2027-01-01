@@ -4,9 +4,9 @@ import re
 from collections import Counter
 from dataclasses import dataclass
 
-from .ast_schema import CONDITION_BRANCHES, RENDER_KEYS
 
-
+RENDER_KEYS = frozenset({"tag", "cycle", "random", "sequence"})
+CONDITION_BRANCHES = ("then", "otherwise")
 TOKEN = re.compile(r"⟦[^⟦⟧]+⟧")
 _BODY_SUFFIX = ".__body_template__"
 _CLIPPED_BODY = re.compile(r"(s[12]\.(?:stitches|buildingBlocks)\..+?\.\d+-\d+)(?:\..*)?")

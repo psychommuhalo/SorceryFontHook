@@ -2,12 +2,15 @@
 
 #include "sfh/external_resource_store.h"
 #include "sfh/hook_control.h"
+#include "sfh/locale_pak.h"
 #include "sfh/log.h"
 #include "sfh/runtime_bridge.h"
 
 #include <memory>
+#include <mutex>
 #include <optional>
 #include <string_view>
+#include <utility>
 
 namespace sfh {
 
@@ -27,21 +30,9 @@ struct PakLocaleLoader {
 
 PakLocaleLoader make_pak_locale_loader(const ExternalResourceStore& store) noexcept;
 
-class LocalePak;
-
-struct LocalePakBytes {
-    // Keeps the mapping or decoded buffer alive for the lifetime of the view.
-    std::shared_ptr<const void> owner;
-    std::span<const std::byte> bytes;
-};
-
-// A main locale.sfhpak also loads optional locale-s1.sfhpak through locale-s4.sfhpak siblings.
-// Resources prefer the main pak and use their book volume for missing entries.
-// Metadata is read from the main pak.
-std::shared_ptr<const LocalePak> open_locale_pak(const std::filesystem::path& path) noexcept;
-LocalePakBytes read_locale_pak_metadata(const std::shared_ptr<const LocalePak>& pak,
-                                       std::string_view name) noexcept;
-ObjcId localized_map_title(ObjcId title, LocaleMode mode) noexcept;
+// The main locale.sfhpak takes precedence over its locale-s1 through locale-s4
+// siblings. Metadata comes from the main pak. LocalePakBytes owns its view.
+class StoryRefreshHook;
 
 class PakRouteObserver {
 public:
@@ -59,6 +50,19 @@ public:
     void retire_after_rollback() noexcept;
 
 private:
+    friend class StoryRefreshHook;
+    inline static std::mutex install_mutex;
+    StoryRefreshHook* story_{};
+    Logger* logger() const noexcept;
+    const RuntimeApi& api() const noexcept;
+    const LocaleState* story_locale() const noexcept;
+    HookGate& gate() const noexcept;
+    std::recursive_mutex& knot_mutex() const noexcept;
+    bool knots_enabled() const noexcept;
+    std::optional<bool> ready_roots(LocaleMode mode) const noexcept;
+    ObjcId find_item(const char* path) const;
+    std::string_view container_for_item(ObjcId item) const;
+    std::pair<ObjcId, ObjcId> json_pair(ObjcId item, std::string_view container, const char* resource) const;
     std::shared_ptr<State> state_;
 };
 

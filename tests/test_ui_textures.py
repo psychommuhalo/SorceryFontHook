@@ -11,8 +11,9 @@ from unittest.mock import patch
 
 from PIL import Image
 
-from compiler.packager.apply import pack_obb
-from compiler.template_lab.ui_textures import TEXTURES, main
+from compiler.template_lab.__main__ import main
+from compiler.template_lab.ui_textures import TEXTURES
+from tests.obb_test_helper import pack_obb
 
 
 class UiTexturesTests(unittest.TestCase):
@@ -34,8 +35,12 @@ class UiTexturesTests(unittest.TestCase):
     def run_cli(self, command):
         stdout = io.StringIO()
         stderr = io.StringIO()
+        if command == "export":
+            args = ["export-ui-textures", "--output-dir"]
+        else:
+            args = ["verify-ui-textures", "--input-dir"]
         with redirect_stdout(stdout), redirect_stderr(stderr):
-            status = main([command, str(self.preview), "--obb", str(self.obb)])
+            status = main([*args, str(self.preview), "--obb", str(self.obb)])
         return status, stdout.getvalue(), stderr.getvalue()
 
     def test_export_preserves_canvas_and_original_img(self):

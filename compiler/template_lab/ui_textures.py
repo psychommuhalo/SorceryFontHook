@@ -1,15 +1,12 @@
 """Export and verify the ten text-bearing UI textures from common.obb."""
 
-import argparse
 import json
 import struct
-import sys
-import zlib
 from pathlib import Path
 
 from PIL import Image  # Pillow (MIT-CMU), PNG encoding and validation.
 
-from compiler.packager.apply import read_obb_index
+from compiler.packager.io_utils import read_obb_index, read_obb_member
 
 
 TEXTURES = (
@@ -24,19 +21,6 @@ TEXTURES = (
     "settings-reset-button",
     "settings-signup-button",
 )
-DEFAULT_OBB = Path("../common.obb")
-DEFAULT_PREVIEW = Path(".generated/m8-deliverables/textures-preview")
-DEFAULT_REPLACEMENTS = Path("mods/textures/zh")
-
-
-def _read_entry(stream, entry):
-    stream.seek(entry.data_offset)
-    data = stream.read(entry.packed_size)
-    if entry.compressed:
-        data = zlib.decompress(data)
-    if len(data) != entry.original_size:
-        raise ValueError(f"{entry.name}: OBB size mismatch")
-    return data
 
 
 def _read_textures(obb):
@@ -48,8 +32,8 @@ def _read_textures(obb):
             for filename in (source, img_name):
                 if filename not in entries:
                     raise ValueError(f"{obb}: missing {filename}")
-            texture = _read_entry(stream, entries[source])
-            img = _read_entry(stream, entries[img_name])
+            texture = read_obb_member(stream, entries[source])
+            img = read_obb_member(stream, entries[img_name])
 
             # These .ktx entries use the Crunch crn_packed_int header, not KTX1.
             # Width and height are big-endian, followed by mip count, faces and format.
@@ -135,34 +119,3 @@ def verify_textures(obb: Path, directory: Path) -> list[str]:
         except (OSError, SyntaxError, ValueError) as error:
             errors.append(f"{path}: {error}")
     return errors
-
-
-def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
-    commands = parser.add_subparsers(dest="command", required=True)
-    export = commands.add_parser("export", help="write original PNGs, .img files and frames.json")
-    export.add_argument("directory", type=Path, nargs="?", default=DEFAULT_PREVIEW)
-    verify = commands.add_parser("verify", help="check the ten replacement PNGs in a flat directory")
-    verify.add_argument("directory", type=Path, nargs="?", default=DEFAULT_REPLACEMENTS)
-    for command in (export, verify):
-        command.add_argument("--obb", type=Path, default=DEFAULT_OBB, help="read-only source archive")
-    args = parser.parse_args(argv)
-
-    try:
-        if args.command == "export":
-            count = export_textures(args.obb, args.directory)
-            print(f"Exported {count} textures to {args.directory}")
-        else:
-            errors = verify_textures(args.obb, args.directory)
-            if errors:
-                print("\n".join(errors), file=sys.stderr)
-                return 1
-            print(f"Verified {len(TEXTURES)} PNGs in {args.directory}")
-    except (OSError, ValueError, zlib.error) as error:
-        print(error, file=sys.stderr)
-        return 1
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

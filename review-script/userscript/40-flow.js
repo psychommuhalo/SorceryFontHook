@@ -946,39 +946,6 @@
     return copy;
   }
 
-  function mermaidDefinition(root) {
-    const definition = ['flowchart TB',
-      'classDef textNode fill:#FFFFFF,stroke:#8A9690,color:#17211D,stroke-width:1.25px;',
-      'classDef junction fill:#17211D,stroke:#17211D,color:#17211D,stroke-width:1px;'];
-    let mermaidNode = 0;
-    let junction = 0;
-    const mermaidLabel = (record) => escape(record?.node?.type === 'token' ? `⟦${record.node.value}⟧` : record?.node?.value || '[空]').replace(/\r?\n/g, '<br/>');
-    function emit(node) {
-      if (!node) return null;
-      if (node.type === 'text' || node.type === 'token') {
-        const id = `text_${mermaidNode++}`;
-        definition.push(`${id}["${mermaidLabel(node)}"]:::textNode`);
-        return id;
-      }
-      if (node.type === 'sequence') {
-        let previous = null;
-        (node.children || []).forEach((child) => {
-          const id = emit(child); if (previous && id) definition.push(`${previous} --> ${id}`); previous = id || previous;
-        });
-        return previous;
-      }
-      if (node.type === 'choice' || node.type === 'branch') {
-        const fork = `junction_${junction++}`, merge = `junction_${junction++}`;
-        definition.push(`${fork}((" ")):::junction`, `${merge}((" ")):::junction`);
-        (node.options || []).forEach((option) => { const child = emit(option); if (child) definition.push(`${fork} --> ${child}`, `${child} --> ${merge}`); else definition.push(`${fork} --> ${merge}`); });
-        return merge;
-      }
-      return null;
-    }
-    emit(root);
-    return definition.join('\n');
-  }
-
   function buildFlowModel(value) {
     const root = annotateFlow(asAst(value));
     const nodes = [];
@@ -1016,9 +983,7 @@
       }
     }
     visit(root, 0, 0);
-    let definition;
-    return { root, nodes, edges, byPath, orientation: 'vertical', forkDirection: 'horizontal',
-      get definition() { return definition ??= mermaidDefinition(root); } };
+    return { root, nodes, edges, byPath, orientation: 'vertical', forkDirection: 'horizontal' };
   }
 
   function createSelectionState(initial = {}) {
@@ -1031,22 +996,8 @@
     return { selections };
   }
 
-  function selectOption(state, path, index) {
-    if (!state || typeof state !== 'object') throw new TypeError('selection state is required');
-    const number = Number(index);
-    if (!Number.isInteger(number) || number < 0) throw new TypeError('selection index must be non-negative');
-    if (!state.selections || typeof state.selections !== 'object') state.selections = {};
-    state.selections[String(path)] = number;
-    return state;
-  }
-
   function serializeSelection(state) {
     return JSON.stringify({ selections: { ...((state && state.selections) || {}) } });
-  }
-
-  function deserializeSelection(value) {
-    if (typeof value !== 'string') return createSelectionState(value);
-    try { return createSelectionState(JSON.parse(value)); } catch (_) { return createSelectionState(); }
   }
 
   function resolveSelection(astOrSource, state = {}) {
@@ -3252,7 +3203,6 @@
     templateCompleteText,
     buildModel,
     render: createGraph,
-    buildFlowModel,
     tokenHue,
     tokenColor,
     templateColor,
@@ -3260,11 +3210,6 @@
     zoomScrollPosition,
     flowLayoutSettings,
     flowSceneGeometryValid,
-    createSelectionState,
-    selectOption,
-    resolveSelection,
-    serializeSelection,
-    deserializeSelection,
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   const namespace = host.SorceryParaTranz || (host.SorceryParaTranz = {});

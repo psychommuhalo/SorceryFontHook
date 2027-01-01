@@ -8,6 +8,9 @@ struct IDWriteFontFace;
 
 namespace sfh {
 
+// Measure once per face. The result is the vertical / horizontal expansion ratio.
+float measure_stem_ratio(IDWriteFontFace& face) noexcept;
+
 struct MsdfBitmap {
     int left{}, top{}, width{}, height{};
     std::vector<uint8_t> rgba;
@@ -21,7 +24,7 @@ struct MsdfBitmap {
 // Synthetic bold expands the upright outline before shear. Pass a measured
 // vertical/horizontal stem ratio and the extra advance in pixels to enable it.
 std::optional<MsdfBitmap> generate_msdf(IDWriteFontFace& face, uint16_t glyph,
-    float em, bool italic, int border, float distance_range, bool parallel_rows = false,
+    float em, bool italic, int border, float distance_range,
     float bold_ratio = 0.f, float bold_advance_x = 0.f);
 
 }

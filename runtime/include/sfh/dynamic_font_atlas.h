@@ -71,13 +71,6 @@ struct DynamicAtlasGlyph {
     GlyphMetricsCache metrics{};
 };
 
-struct DynamicSystemFont {
-    std::wstring family;
-    bool has_cjk{};
-};
-
-std::vector<DynamicSystemFont> enumerate_dynamic_system_fonts() noexcept;
-
 class DynamicFontAtlas {
 public:
     static constexpr uint16_t page_size = 2048;
@@ -118,7 +111,6 @@ public:
     static void* current_context() noexcept;
     static bool has_current_context() noexcept;
     static ViewportInfo viewport_info() noexcept;
-    static int viewport_height() noexcept;
     static float display_scale() noexcept;
     static uint32_t bound_texture_2d() noexcept;
     static void bind_texture_2d(uint32_t texture) noexcept;

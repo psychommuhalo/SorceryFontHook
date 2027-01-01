@@ -41,47 +41,48 @@ jobs:
           & $env:SFH_RELEASE_PYTHON -m pip install orjson -r requirements-font-converter.txt
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           @'
-          import json, os, shutil, zlib
+          import json, os, shutil
           from pathlib import Path
-          from compiler.packager.apply import read_obb_index
+          from compiler.packager.io_utils import read_obb_index, read_obb_member
 
           inputs = Path(os.environ["SFH_RELEASE_INPUTS"]) / os.environ["GITHUB_REF_NAME"]
           game = Path.cwd().parent
           config = json.loads(Path("config/sources.json").read_bytes())
           for name in ("Sorcery!.exe", "zlib1.dll", "objc2.dll", "pthreadVC2.dll"):
               shutil.copyfile(inputs / "game" / name, game / name)
-          fights = Path("Localization/Sorcery1/FightScenes")
-          (game / fights).mkdir(parents=True)
-          for name in ("elvin_extract.csv.json", "assassin_extract.csv.json"):
-              shutil.copyfile(inputs / "game" / fights / name, game / fights / name)
+          textures = inputs / "textures"
+          if textures.is_dir():
+              dest = shutil.copytree(textures, Path("mods/textures/zh"), dirs_exist_ok=True)
+              if not any(p.is_file() and p.suffix in {".png", ".ktx"} and p.stat().st_size for p in dest.iterdir()):
+                  raise ValueError("mods/textures/zh 中缺少非空的 .png 或 .ktx 中文 UI 贴图")
+          else:
+              print("::warning::私有输入缺少 textures 目录，跳过中文 UI 贴图复制。")
           for folder in ("font-shared", "font-profiles"):
               for file in (inputs / folder).rglob("*"):
                   target = Path("config") / file.relative_to(inputs)
                   if file.is_file() and not target.exists():
                       target.parent.mkdir(parents=True, exist_ok=True)
                       shutil.copyfile(file, target)
-          for index, folder in enumerate(config["containers"]):
+          for folder in config["containers"]:
               archive = game / (folder + ".obb")
               shutil.copyfile(inputs / "game" / archive.name, archive)
               entries = {item.name: item for item in read_obb_index(archive)}
               with archive.open("rb") as stream:
-                  for _, adapter, container, path in config["documents"]:
-                      if container != index:
+                  for doc in config["documents"]:
+                      if doc["container"] != folder:
                           continue
+                      path = doc["member"]
                       paths = [path]
-                      if adapter == "story":
-                          paths = [path.replace("Reference.json", ext) for ext in (".json", ".inkcontent")]
+                      if doc["adapter"] == "story":
+                          paths.append(Path(path).with_suffix(".inkcontent").as_posix())
                       for name in paths:
-                          item = entries[name]
-                          stream.seek(item.data_offset)
-                          data = stream.read(item.packed_size)
                           target = Path("localization/source") / folder / name
                           target.parent.mkdir(parents=True, exist_ok=True)
-                          target.write_bytes(zlib.decompress(data) if item.compressed else data)
+                          target.write_bytes(read_obb_member(stream, entries[name]))
           '@ | & $env:SFH_RELEASE_PYTHON -
           exit $LASTEXITCODE
 
-      - name: 用已安装译文核对精灵与刺客两场战斗
+      - name: 用仓内译文核对精灵与刺客两场战斗
         working-directory: ${{ env.SFH_JOB_DIR }}/SorceryFontHook
         env:
           SORCERY_REVIEW_TEST_BUNDLE: review-script/userscript/sorcery-paratranz-review.user.js

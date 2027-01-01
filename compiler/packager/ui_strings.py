@@ -6,30 +6,24 @@ from typing import Any
 
 
 _FORMAT_SPEC = re.compile(
-    r"%(?:([1-9][0-9]*)\$)?([-+ #0']*)([0-9]*)(\.[0-9]*)?"
-    r"(hh|ll|[hlz])?([@diuoxXfFeEgGaAcsp])"
+    r"%%|%(?:([1-9][0-9]*)\$)?([-+ #0']*)[0-9]*(?:\.[0-9]*)?"
+    r"(hh|ll|[hlz])?([@diuoxXfFeEgGaAcsp])|%"
 )
 
 
 def has_format_arguments(text: str) -> bool:
-    for percent in re.finditer(r"%%|%", text):
-        if percent[0] == "%%":
-            continue
-        spec = _FORMAT_SPEC.match(text, percent.start())
-        if spec and (spec[6] not in "@csp" or not spec[2].strip("-")):
-            return True
-    return False
+    return any(spec[4] and (spec[4] not in "@csp" or not spec[2].strip("-"))
+               for spec in _FORMAT_SPEC.finditer(text))
 
 
 def _format_arguments(text: str) -> list[tuple[str | None, str]]:
     arguments = []
-    for percent in re.finditer(r"%%|%", text):
-        if percent[0] == "%%":
+    for match in _FORMAT_SPEC.finditer(text):
+        if match[0] == "%%":
             continue
-        match = _FORMAT_SPEC.match(text, percent.start())
-        if not match:
+        position, flags, length, conversion = match.groups()
+        if not conversion:
             raise ValueError("invalid or unsupported format specifier")
-        position, flags, _, _, length, conversion = match.groups()
         if conversion in "@csp" and flags.strip("-"):
             raise ValueError("invalid flags on a non-numeric format argument")
         if length and conversion not in "diuoxX":
@@ -49,6 +43,7 @@ def _format_arguments(text: str) -> list[tuple[str | None, str]]:
 
 
 PRONOUN_PREFIX = "combat.pronoun."
+_TSV_ESCAPE = str.maketrans({"\\": "\\\\", "\t": "\\t", "\n": "\\n", "\r": "\\r"})
 
 
 def combat_pronouns_tsv(rows: Iterable[Mapping[str, Any]]) -> bytes:
@@ -73,14 +68,12 @@ def compile_ui_strings(
     rows: Iterable[Mapping[str, Any]],
     *,
     spirit_rows: Iterable[Mapping[str, Any]] = (),
-) -> tuple[dict, list[dict[str, str]]]:
-    dictionary = {"exact": {}, "format": {}}
+) -> tuple[bytes, list[dict[str, str]]]:
+    exact, formats = {}, {}
     rejected = []
     for row in rows:
-        key, original, translation, stage = (
-            row["key"], row["original"], row["translation"], row["stage"]
-        )
-        if stage <= 0 or key.startswith(PRONOUN_PREFIX):
+        key, original, translation = row["key"], row["original"], row["translation"]
+        if row["stage"] <= 0 or key.startswith(PRONOUN_PREFIX):
             continue
         text = translation.strip()
         if not text or text == original.strip():
@@ -96,22 +89,21 @@ def compile_ui_strings(
             except ValueError as exc:
                 rejected.append({"key": key, "reason": str(exc)})
                 continue
-            dictionary["format"][original] = translation
+            formats[original] = translation
         else:
-            dictionary["exact"][original] = translation
+            exact[original] = translation
 
-    exact = dictionary["exact"]
     for row in spirit_rows:
-        if not row["key"].endswith("_name"):
+        if not row["key"].endswith("_name") or row["stage"] <= 0:
             continue
-        original, translation, stage = row["original"], row["translation"], row["stage"]
-        if stage <= 0:
-            continue
+        original, translation = row["original"], row["translation"]
         text = translation.strip()
-        if not original or not text or text == original.strip():
-            continue
-        if "\0" in original or "\0" in translation:
+        if not original or not text or text == original.strip() or "\0" in original or "\0" in translation:
             continue
         exact.setdefault(original, translation)
         exact.setdefault(original.upper(), translation)
-    return dictionary, rejected
+
+    lines = (f"{kind}\t{key.translate(_TSV_ESCAPE)}\t{value.translate(_TSV_ESCAPE)}\n"
+             for kind, table in (("exact", exact), ("format", formats))
+             for key, value in table.items())
+    return "".join(lines).encode(), rejected
