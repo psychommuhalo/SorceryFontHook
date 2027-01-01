@@ -80,10 +80,7 @@ Imp fake_method_set_implementation(ObjcMethod method, Imp value) {
 }
 
 Imp fake_failed_method_set_implementation(ObjcMethod method, Imp value) {
-    set_order.push_back(method);
-    auto& current = current_imps[method_index(method)];
-    const auto previous = current;
-    current = value;
+    const auto previous = fake_method_set_implementation(method, value);
     return value == &replacement ? nullptr : previous;
 }
 
@@ -179,6 +176,35 @@ Imp fake_objc_msg_lookup(ObjcId receiver, Selector selector) {
         ? &imp_one
         : nullptr;
 }
+
+constexpr std::array<Imp, 3> original_imps{&imp_one, &imp_two, &imp_three};
+
+RuntimeApi transaction_api(decltype(&fake_method_set_implementation) setter = &fake_method_set_implementation) {
+    current_imps = original_imps;
+    set_order.clear();
+    RuntimeApi api{};
+    api.method_getTypeEncoding = &fake_method_get_type_encoding;
+    api.method_getImplementation = &fake_method_get_implementation;
+    api.method_setImplementation = setter;
+    return api;
+}
+
+void commit_three(HookTransaction& transaction, std::array<OriginalImpSlot, 3>& slots) {
+    for (size_t i = 0; i < slots.size(); ++i) {
+        SFH_REQUIRE(transaction.stage(method_at(i + 1), "v8@0:4", &replacement, slots[i]));
+    }
+    transaction.commit();
+    set_order.clear();
+}
+
+HANDLE start_waiter(SlotWaitCall& call) {
+    SFH_REQUIRE(call.started != nullptr);
+    const auto wait_thread = CreateThread(nullptr, 0, &wait_for_original, &call, 0, nullptr);
+    SFH_REQUIRE(wait_thread != nullptr);
+    SFH_REQUIRE(WaitForSingleObject(call.started, 1000) == WAIT_OBJECT_0);
+    SFH_REQUIRE(WaitForSingleObject(wait_thread, 10) == WAIT_TIMEOUT);
+    return wait_thread;
+}
 }
 
 SFH_TEST(runtime_bridge_resolves_all_bundled_runtime_exports) {
@@ -250,37 +276,31 @@ SFH_TEST(runtime_bridge_resolves_all_bundled_runtime_exports) {
         SFH_REQUIRE(api.class_getInstanceMethod(child_cls, dealloc_sel) ==
                     api.class_getInstanceMethod(parent_cls, dealloc_sel));
 
+        const auto dispatch = [&](RealObjcObject& object, auto expected) {
+            const auto receiver = reinterpret_cast<ObjcId>(&object);
+            const auto imp = api.objc_msg_lookup(receiver, dealloc_sel);
+            SFH_REQUIRE(imp == reinterpret_cast<sfh::Imp>(expected));
+            reinterpret_cast<void (*)(sfh::ObjcId, sfh::Selector)>(imp)(receiver, dealloc_sel);
+        };
         {
             sfh::HookTransaction tx(api);
             SFH_REQUIRE(real_cleanup.stage(api, tx, child_cls, reinterpret_cast<sfh::Imp>(child_dealloc)));
             SFH_REQUIRE(api.class_getInstanceMethod(child_cls, dealloc_sel) !=
                         api.class_getInstanceMethod(parent_cls, dealloc_sel));
-            const auto child_imp = api.objc_msg_lookup(reinterpret_cast<sfh::ObjcId>(&child_obj), dealloc_sel);
-            SFH_REQUIRE(child_imp == reinterpret_cast<sfh::Imp>(child_dealloc));
-            reinterpret_cast<void (*)(sfh::ObjcId, sfh::Selector)>(child_imp)(
-                reinterpret_cast<sfh::ObjcId>(&child_obj), dealloc_sel);
+            dispatch(child_obj, child_dealloc);
             SFH_REQUIRE(real_child_deallocs == 1 && real_parent_deallocs == 1);
 
-            const auto parent_imp = api.objc_msg_lookup(reinterpret_cast<sfh::ObjcId>(&parent_obj), dealloc_sel);
-            SFH_REQUIRE(parent_imp == reinterpret_cast<sfh::Imp>(parent_dealloc));
-            reinterpret_cast<void (*)(sfh::ObjcId, sfh::Selector)>(parent_imp)(
-                reinterpret_cast<sfh::ObjcId>(&parent_obj), dealloc_sel);
+            dispatch(parent_obj, parent_dealloc);
             SFH_REQUIRE(real_child_deallocs == 1 && real_parent_deallocs == 2);
 
             SFH_REQUIRE(tx.rollback());
-            const auto restored = api.objc_msg_lookup(reinterpret_cast<sfh::ObjcId>(&child_obj), dealloc_sel);
-            SFH_REQUIRE(restored == reinterpret_cast<sfh::Imp>(parent_dealloc));
-            reinterpret_cast<void (*)(sfh::ObjcId, sfh::Selector)>(restored)(
-                reinterpret_cast<sfh::ObjcId>(&child_obj), dealloc_sel);
+            dispatch(child_obj, parent_dealloc);
             SFH_REQUIRE(real_child_deallocs == 1 && real_parent_deallocs == 3);
         }
         {
             sfh::HookTransaction retry_tx(api);
             SFH_REQUIRE(real_cleanup.stage(api, retry_tx, child_cls, reinterpret_cast<sfh::Imp>(child_dealloc)));
-            const auto child_imp = api.objc_msg_lookup(reinterpret_cast<sfh::ObjcId>(&child_obj), dealloc_sel);
-            SFH_REQUIRE(child_imp == reinterpret_cast<sfh::Imp>(child_dealloc));
-            reinterpret_cast<void (*)(sfh::ObjcId, sfh::Selector)>(child_imp)(
-                reinterpret_cast<sfh::ObjcId>(&child_obj), dealloc_sel);
+            dispatch(child_obj, child_dealloc);
             SFH_REQUIRE(real_child_deallocs == 2 && real_parent_deallocs == 4);
             SFH_REQUIRE(retry_tx.rollback());
         }
@@ -300,11 +320,7 @@ SFH_TEST(runtime_bridge_compares_method_encodings_exactly) {
 }
 
 SFH_TEST(runtime_bridge_gate_and_original_slot_timing) {
-    RuntimeApi api{};
-    api.method_getTypeEncoding = &fake_method_get_type_encoding;
-    api.method_getImplementation = &fake_method_get_implementation;
-    api.method_setImplementation = &fake_method_set_implementation;
-    current_imps[0] = &imp_one;
+    const auto api = transaction_api();
     OriginalImpSlot slot;
     HookTransaction transaction(api);
     SFH_REQUIRE(transaction.stage(method_at(1), "v8@0:4", &replacement, slot) == &imp_one);
@@ -397,42 +413,20 @@ SFH_TEST(runtime_bridge_validates_ivar_storage_bounds) {
 }
 
 SFH_TEST(runtime_bridge_rolls_back_three_methods_in_reverse_order) {
-    sfh::RuntimeApi api{};
-    api.method_getTypeEncoding = &fake_method_get_type_encoding;
-    api.method_getImplementation = &fake_method_get_implementation;
-    api.method_setImplementation = &fake_method_set_implementation;
-    current_imps = {&imp_one, &imp_two, &imp_three};
-    set_order.clear();
+    const auto api = transaction_api();
 
-    sfh::HookTransaction transaction{api};
-    sfh::OriginalImpSlot slot_one;
-    sfh::OriginalImpSlot slot_two;
-    sfh::OriginalImpSlot slot_three;
-    SFH_REQUIRE(transaction.stage(method_at(1u), "v8@0:4", &replacement, slot_one));
-    SFH_REQUIRE(transaction.stage(method_at(2u), "v8@0:4", &replacement, slot_two));
-    SFH_REQUIRE(transaction.stage(method_at(3u), "v8@0:4", &replacement, slot_three));
-    transaction.commit();
-    set_order.clear();
+    std::array<OriginalImpSlot, 3> slots;
+    HookTransaction transaction{api};
+    commit_three(transaction, slots);
 
     SFH_REQUIRE(transaction.rollback());
     SFH_REQUIRE(transaction.rollback());
-
-    SFH_REQUIRE(set_order.size() == 3u);
-    SFH_REQUIRE(set_order[0] == method_at(3u));
-    SFH_REQUIRE(set_order[1] == method_at(2u));
-    SFH_REQUIRE(set_order[2] == method_at(1u));
-    SFH_REQUIRE(current_imps[0] == &imp_one);
-    SFH_REQUIRE(current_imps[1] == &imp_two);
-    SFH_REQUIRE(current_imps[2] == &imp_three);
+    SFH_REQUIRE((set_order == std::vector{method_at(3u), method_at(2u), method_at(1u)}));
+    SFH_REQUIRE(current_imps == original_imps);
 }
 
 SFH_TEST(runtime_bridge_rolls_back_only_the_optional_batch_after_checkpoint) {
-    sfh::RuntimeApi api{};
-    api.method_getTypeEncoding = &fake_method_get_type_encoding;
-    api.method_getImplementation = &fake_method_get_implementation;
-    api.method_setImplementation = &fake_method_set_implementation;
-    current_imps = {&imp_one, &imp_two, &imp_three};
-    set_order.clear();
+    const auto api = transaction_api();
 
     sfh::HookTransaction transaction{api};
     sfh::OriginalImpSlot required;
@@ -460,42 +454,24 @@ SFH_TEST(runtime_bridge_rolls_back_only_the_optional_batch_after_checkpoint) {
 }
 
 SFH_TEST(runtime_bridge_reports_partial_rollback_and_retries_only_remaining_methods) {
-    sfh::RuntimeApi api{};
-    api.method_getTypeEncoding = &fake_method_get_type_encoding;
-    api.method_getImplementation = &fake_method_get_implementation;
-    api.method_setImplementation = &fake_selectively_failing_method_set_implementation;
-    current_imps = {&imp_one, &imp_two, &imp_three};
-    set_order.clear();
+    const auto api = transaction_api(&fake_selectively_failing_method_set_implementation);
     restore_failures_remaining = {};
 
-    sfh::HookTransaction transaction{api};
-    sfh::OriginalImpSlot slot_one;
-    sfh::OriginalImpSlot slot_two;
-    sfh::OriginalImpSlot slot_three;
-    SFH_REQUIRE(transaction.stage(method_at(1u), "v8@0:4", &replacement, slot_one));
-    SFH_REQUIRE(transaction.stage(method_at(2u), "v8@0:4", &replacement, slot_two));
-    SFH_REQUIRE(transaction.stage(method_at(3u), "v8@0:4", &replacement, slot_three));
-    transaction.commit();
-    set_order.clear();
+    std::array<OriginalImpSlot, 3> slots;
+    HookTransaction transaction{api};
+    commit_three(transaction, slots);
     restore_failures_remaining = {1, 0, 1};
 
     SFH_REQUIRE(!transaction.rollback());
-    SFH_REQUIRE(set_order.size() == 3u);
-    SFH_REQUIRE(set_order[0] == method_at(3u));
-    SFH_REQUIRE(set_order[1] == method_at(2u));
-    SFH_REQUIRE(set_order[2] == method_at(1u));
+    SFH_REQUIRE((set_order == std::vector{method_at(3u), method_at(2u), method_at(1u)}));
     SFH_REQUIRE(current_imps[0] == &replacement);
     SFH_REQUIRE(current_imps[1] == &imp_two);
     SFH_REQUIRE(current_imps[2] == &replacement);
     set_order.clear();
 
     SFH_REQUIRE(transaction.rollback());
-    SFH_REQUIRE(set_order.size() == 2u);
-    SFH_REQUIRE(set_order[0] == method_at(3u));
-    SFH_REQUIRE(set_order[1] == method_at(1u));
-    SFH_REQUIRE(current_imps[0] == &imp_one);
-    SFH_REQUIRE(current_imps[1] == &imp_two);
-    SFH_REQUIRE(current_imps[2] == &imp_three);
+    SFH_REQUIRE((set_order == std::vector{method_at(3u), method_at(1u)}));
+    SFH_REQUIRE(current_imps == original_imps);
     set_order.clear();
 
     SFH_REQUIRE(transaction.rollback());
@@ -503,21 +479,14 @@ SFH_TEST(runtime_bridge_reports_partial_rollback_and_retries_only_remaining_meth
 }
 
 SFH_TEST(runtime_bridge_rolls_back_the_implementation_displaced_by_the_setter) {
-    sfh::RuntimeApi api{};
-    api.method_getTypeEncoding = &fake_method_get_type_encoding;
+    auto api = transaction_api();
+    current_imps[0] = &imp_two;
     api.method_getImplementation = &fake_stale_method_get_implementation;
-    api.method_setImplementation = &fake_method_set_implementation;
-    current_imps = {&imp_two, &imp_two, &imp_three};
-    set_order.clear();
 
     sfh::HookTransaction transaction{api};
     sfh::OriginalImpSlot slot;
     SlotWaitCall call{&slot, CreateEventW(nullptr, TRUE, FALSE, nullptr), nullptr};
-    SFH_REQUIRE(call.started != nullptr);
-    const auto wait_thread = CreateThread(nullptr, 0, &wait_for_original, &call, 0, nullptr);
-    SFH_REQUIRE(wait_thread != nullptr);
-    SFH_REQUIRE(WaitForSingleObject(call.started, 1000) == WAIT_OBJECT_0);
-    SFH_REQUIRE(WaitForSingleObject(wait_thread, 10) == WAIT_TIMEOUT);
+    const auto wait_thread = start_waiter(call);
 
     const auto original = transaction.stage(method_at(1u), "v8@0:4", &replacement, slot);
 
@@ -532,11 +501,9 @@ SFH_TEST(runtime_bridge_rolls_back_the_implementation_displaced_by_the_setter) {
 }
 
 SFH_TEST(runtime_bridge_original_slot_waits_through_the_activation_window) {
-    sfh::RuntimeApi api{};
-    api.method_getTypeEncoding = &fake_method_get_type_encoding;
+    auto api = transaction_api(&fake_racing_method_set_implementation);
+    current_imps[0] = &imp_two;
     api.method_getImplementation = &fake_stale_method_get_implementation;
-    api.method_setImplementation = &fake_racing_method_set_implementation;
-    current_imps = {&imp_two, &imp_two, &imp_three};
 
     sfh::OriginalImpSlot slot;
     SlotWaitCall call{&slot, CreateEventW(nullptr, TRUE, FALSE, nullptr), nullptr};
@@ -561,21 +528,12 @@ SFH_TEST(runtime_bridge_original_slot_waits_through_the_activation_window) {
 }
 
 SFH_TEST(runtime_bridge_removes_provisional_record_when_setter_fails) {
-    sfh::RuntimeApi api{};
-    api.method_getTypeEncoding = &fake_method_get_type_encoding;
-    api.method_getImplementation = &fake_method_get_implementation;
-    api.method_setImplementation = &fake_failed_method_set_implementation;
-    current_imps = {&imp_one, &imp_two, &imp_three};
-    set_order.clear();
+    const auto api = transaction_api(&fake_failed_method_set_implementation);
 
     sfh::HookTransaction transaction{api};
     sfh::OriginalImpSlot slot;
     SlotWaitCall call{&slot, CreateEventW(nullptr, TRUE, FALSE, nullptr), nullptr};
-    SFH_REQUIRE(call.started != nullptr);
-    const auto wait_thread = CreateThread(nullptr, 0, &wait_for_original, &call, 0, nullptr);
-    SFH_REQUIRE(wait_thread != nullptr);
-    SFH_REQUIRE(WaitForSingleObject(call.started, 1000) == WAIT_OBJECT_0);
-    SFH_REQUIRE(WaitForSingleObject(wait_thread, 10) == WAIT_TIMEOUT);
+    const auto wait_thread = start_waiter(call);
 
     SFH_REQUIRE(!transaction.stage(method_at(1u), "v8@0:4", &replacement, slot));
     SFH_REQUIRE(WaitForSingleObject(wait_thread, 1000) == WAIT_OBJECT_0);
@@ -592,22 +550,13 @@ SFH_TEST(runtime_bridge_removes_provisional_record_when_setter_fails) {
 }
 
 SFH_TEST(runtime_bridge_retains_record_when_emergency_restore_fails) {
-    sfh::RuntimeApi api{};
-    api.method_getTypeEncoding = &fake_method_get_type_encoding;
-    api.method_getImplementation = &fake_method_get_implementation;
-    api.method_setImplementation = &fake_retrying_method_set_implementation;
-    current_imps = {&imp_one, &imp_two, &imp_three};
-    set_order.clear();
+    const auto api = transaction_api(&fake_retrying_method_set_implementation);
     retrying_set_calls = 0;
 
     sfh::HookTransaction transaction{api};
     sfh::OriginalImpSlot slot;
     SlotWaitCall call{&slot, CreateEventW(nullptr, TRUE, FALSE, nullptr), nullptr};
-    SFH_REQUIRE(call.started != nullptr);
-    const auto wait_thread = CreateThread(nullptr, 0, &wait_for_original, &call, 0, nullptr);
-    SFH_REQUIRE(wait_thread != nullptr);
-    SFH_REQUIRE(WaitForSingleObject(call.started, 1000) == WAIT_OBJECT_0);
-    SFH_REQUIRE(WaitForSingleObject(wait_thread, 10) == WAIT_TIMEOUT);
+    const auto wait_thread = start_waiter(call);
 
     SFH_REQUIRE(!transaction.stage(method_at(1u), "v8@0:4", &replacement, slot));
     SFH_REQUIRE(WaitForSingleObject(wait_thread, 1000) == WAIT_OBJECT_0);
@@ -626,12 +575,7 @@ SFH_TEST(runtime_bridge_retains_record_when_emergency_restore_fails) {
 }
 
 SFH_TEST(runtime_bridge_rejects_mismatched_hook_encoding) {
-    sfh::RuntimeApi api{};
-    api.method_getTypeEncoding = &fake_method_get_type_encoding;
-    api.method_getImplementation = &fake_method_get_implementation;
-    api.method_setImplementation = &fake_method_set_implementation;
-    current_imps = {&imp_one, &imp_two, &imp_three};
-    set_order.clear();
+    const auto api = transaction_api();
 
     sfh::HookTransaction transaction{api};
     sfh::OriginalImpSlot slot;
@@ -640,12 +584,7 @@ SFH_TEST(runtime_bridge_rejects_mismatched_hook_encoding) {
 }
 
 SFH_TEST(runtime_bridge_transaction_destructor_rolls_back_uncommitted_hook) {
-    sfh::RuntimeApi api{};
-    api.method_getTypeEncoding = &fake_method_get_type_encoding;
-    api.method_getImplementation = &fake_method_get_implementation;
-    api.method_setImplementation = &fake_method_set_implementation;
-    current_imps = {&imp_one, &imp_two, &imp_three};
-    set_order.clear();
+    const auto api = transaction_api();
 
     {
         sfh::HookTransaction transaction{api};
@@ -660,12 +599,7 @@ SFH_TEST(runtime_bridge_transaction_destructor_rolls_back_uncommitted_hook) {
 }
 
 SFH_TEST(runtime_bridge_transaction_commit_keeps_staged_hook) {
-    sfh::RuntimeApi api{};
-    api.method_getTypeEncoding = &fake_method_get_type_encoding;
-    api.method_getImplementation = &fake_method_get_implementation;
-    api.method_setImplementation = &fake_method_set_implementation;
-    current_imps = {&imp_one, &imp_two, &imp_three};
-    set_order.clear();
+    const auto api = transaction_api();
 
     {
         sfh::HookTransaction transaction{api};
@@ -680,12 +614,7 @@ SFH_TEST(runtime_bridge_transaction_commit_keeps_staged_hook) {
 }
 
 SFH_TEST(runtime_bridge_transaction_rejects_stage_after_commit) {
-    sfh::RuntimeApi api{};
-    api.method_getTypeEncoding = &fake_method_get_type_encoding;
-    api.method_getImplementation = &fake_method_get_implementation;
-    api.method_setImplementation = &fake_method_set_implementation;
-    current_imps = {&imp_one, &imp_two, &imp_three};
-    set_order.clear();
+    const auto api = transaction_api();
 
     sfh::HookTransaction transaction{api};
     sfh::OriginalImpSlot slot_one;
