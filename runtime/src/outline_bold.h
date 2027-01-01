@@ -3,13 +3,9 @@
 #include <cstddef>
 #include <span>
 
-struct IDWriteFontFace;
 typedef struct FT_Outline_ FT_Outline;
 
 namespace sfh {
-
-// Measure once per face. The result is the vertical / horizontal expansion ratio.
-float measure_stem_ratio(IDWriteFontFace& face) noexcept;
 
 // FreeType coordinates are 26.6, y up. Both em and bold_advance_x are in pixels.
 void embolden_outline(FT_Outline& outline, float em, float dy_ratio, float bold_advance_x);

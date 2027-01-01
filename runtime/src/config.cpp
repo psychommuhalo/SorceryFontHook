@@ -1,4 +1,5 @@
 #include "sfh/config.h"
+#include "sfh/runtime_util.h"
 #include "sfh/utf8.h"
 #include <Windows.h>
 #include <array>
@@ -9,32 +10,6 @@
 #include <sstream>
 #include <system_error>
 #include <utility>
-
-namespace sfh::detail {
-bool running_under_wine() noexcept {
-    static const bool detected = [] {
-        const auto ntdll = GetModuleHandleW(L"ntdll.dll");
-        return ntdll && GetProcAddress(ntdll, "wine_get_version");
-    }();
-    return detected;
-}
-
-bool wine_symlink_on_path(const std::filesystem::path& path) noexcept {
-    if (!running_under_wine()) return false;
-    try {
-        auto current = path.root_path();
-        for (const auto& component : path.relative_path()) {
-            current /= component;
-            const auto attributes = GetFileAttributesW(current.c_str());
-            if (attributes != INVALID_FILE_ATTRIBUTES && (attributes & FILE_ATTRIBUTE_REPARSE_POINT)) {
-                return true;
-            }
-        }
-    } catch (...) {
-    }
-    return false;
-}
-}
 
 namespace {
 #ifndef SFH_DEVELOPER_RULES
@@ -97,26 +72,6 @@ bool is_resource_name(std::string_view value) noexcept {
         }
     }
     return true;
-}
-
-bool is_contained(const std::filesystem::path& root, const std::filesystem::path& candidate) noexcept {
-    auto root_part = root.begin();
-    auto candidate_part = candidate.begin();
-    while (root_part != root.end()) {
-        if (candidate_part == candidate.end() || *root_part != *candidate_part) {
-            return false;
-        }
-        ++root_part;
-        ++candidate_part;
-    }
-    return true;
-}
-
-bool is_allowed_resolved_path(const std::filesystem::path& root,
-                              const std::filesystem::path& requested,
-                              const std::filesystem::path& resolved) {
-    return is_contained(root, requested.lexically_normal()) &&
-        (is_contained(root, resolved) || sfh::detail::wine_symlink_on_path(requested));
 }
 
 bool parse_size(std::string_view value, std::uint64_t& result) noexcept {
@@ -411,6 +366,13 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
         if (error || !std::filesystem::is_directory(dll_status)) {
             return {ConfigLoadStatus::invalid, std::nullopt};
         }
+        const auto resolve_directory = [&](const std::filesystem::path& requested)
+            -> std::optional<std::filesystem::path> {
+            auto resolved = std::filesystem::weakly_canonical(requested, error);
+            if (error || !detail::is_allowed_resolved_path(canonical_dll_directory, requested, resolved))
+                return std::nullopt;
+            return resolved;
+        };
         std::filesystem::path config_path;
         for (const auto* relative_directory : {L"mods", L"defaults/mods"}) {
             const auto directory = canonical_dll_directory / relative_directory;
@@ -419,11 +381,9 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
             if (error || !std::filesystem::is_directory(directory, error) || error) {
                 return {ConfigLoadStatus::invalid, std::nullopt};
             }
-            const auto canonical_directory = std::filesystem::weakly_canonical(directory, error);
-            if (error || !is_allowed_resolved_path(canonical_dll_directory, directory, canonical_directory)) {
-                return {ConfigLoadStatus::invalid, std::nullopt};
-            }
-            const auto path = canonical_directory / L"SorceryFontHook.ini";
+            const auto canonical_directory = resolve_directory(directory);
+            if (!canonical_directory) return {ConfigLoadStatus::invalid, std::nullopt};
+            const auto path = *canonical_directory / L"SorceryFontHook.ini";
             const auto status = detail::running_under_wine()
                 ? std::filesystem::status(path, error) : std::filesystem::symlink_status(path, error);
             if (status.type() == std::filesystem::file_type::not_found) continue;
@@ -691,22 +651,12 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
                                                relative_ui_textures_root)) {
                 return {ConfigLoadStatus::invalid, std::nullopt};
             }
-            const auto ui_textures_root = std::filesystem::weakly_canonical(
-                canonical_dll_directory / relative_ui_textures_root, error);
-            if (error || !is_allowed_resolved_path(canonical_dll_directory,
-                    canonical_dll_directory / relative_ui_textures_root, ui_textures_root)) {
-                return {ConfigLoadStatus::invalid, std::nullopt};
-            }
-            config.ui_textures_root_ = ui_textures_root;
+            config.ui_textures_root_ = resolve_directory(canonical_dll_directory / relative_ui_textures_root);
+            if (!config.ui_textures_root_) return {ConfigLoadStatus::invalid, std::nullopt};
         }
         if (saw_locale_root) {
-            const auto locale_root = std::filesystem::weakly_canonical(
-                canonical_dll_directory / relative_locale_root, error);
-            if (error || !is_allowed_resolved_path(canonical_dll_directory,
-                    canonical_dll_directory / relative_locale_root, locale_root)) {
-                return {ConfigLoadStatus::invalid, std::nullopt};
-            }
-            config.locale_root_ = locale_root;
+            config.locale_root_ = resolve_directory(canonical_dll_directory / relative_locale_root);
+            if (!config.locale_root_) return {ConfigLoadStatus::invalid, std::nullopt};
         } else if (saw_locale_initial || saw_locale_toggle) {
             return {ConfigLoadStatus::invalid, std::nullopt};
         }
