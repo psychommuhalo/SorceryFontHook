@@ -1,885 +1,317 @@
 #include "../runtime/src/resource_hook.h"
-#include "test_framework.h"
-
-#include <Windows.h>
-
+#include "../runtime/src/pak_route_hook.h"
+#include "sfh/hook_slot.h"
+#include "native_test_paths.h"
+#include "test_objc_stub.h"
 #include <array>
-#include <bit>
-#include <cstddef>
-#include <cstdint>
 #include <filesystem>
 #include <fstream>
-#include <memory>
+#include <future>
 #include <stdexcept>
-#include <string>
-#include <string_view>
-#include <vector>
 
 namespace {
+using namespace sfh;
+using namespace std::chrono_literals;
+using Id = ObjcId;
+using ResourceFn = Id (*)(Id, Selector, Id, Id);
+constexpr auto resource = "dataForResource:ofType:";
+constexpr auto encoding = "@16@0:4@8@12";
+const auto original = reinterpret_cast<Id>(1);
+const auto replacement = reinterpret_cast<Id>(2);
+const auto instance = reinterpret_cast<Id>(3);
 
-class TempDirectory {
-public:
-    TempDirectory() {
-        std::array<wchar_t, MAX_PATH> temp_path{};
-        std::array<wchar_t, MAX_PATH> temp_name{};
-        SFH_REQUIRE(GetTempPathW(static_cast<DWORD>(temp_path.size()), temp_path.data()) != 0);
-        SFH_REQUIRE(GetTempFileNameW(temp_path.data(), L"sfh", 0, temp_name.data()) != 0);
-        std::error_code error;
-        SFH_REQUIRE(std::filesystem::remove(temp_name.data(), error));
-        SFH_REQUIRE(!error);
-        SFH_REQUIRE(std::filesystem::create_directory(temp_name.data(), error));
-        SFH_REQUIRE(!error);
-        path_ = temp_name.data();
-    }
-
-    ~TempDirectory() {
-        std::error_code error;
-        std::filesystem::remove_all(path_, error);
-    }
-
-    const std::filesystem::path& path() const noexcept { return path_; }
-
-private:
-    std::filesystem::path path_;
+enum class Fault { none, missing, empty, oversized, name, type, throw_name, data, throw_data, recursive };
+struct Counts {
+    int delegated{}, loaded{}, strings{}, copies{};
+    bool operator==(const Counts&) const = default;
 };
+struct Calls {
+    Counts counts;
+    Fault fault{};
+    std::string copied;
+    Id inner{};
+    bool block{}, activate{}, fail_set{}, finished_inside{};
+    int setters{};
+    std::promise<void> entered, resume, started;
+    std::future<Id> callback;
+} calls;
 
-void write_file(const std::filesystem::path& path, std::string_view contents) {
-    std::ofstream output(path, std::ios::binary | std::ios::trunc);
-    SFH_REQUIRE(output.good());
-    output.write(contents.data(), static_cast<std::streamsize>(contents.size()));
-    SFH_REQUIRE(output.good());
-}
-
-template <typename Pointer>
-Pointer pointer_at(uintptr_t value) {
-    return reinterpret_cast<Pointer>(value);
-}
-
-template <typename Function>
-sfh::Imp as_imp(Function function) {
-    static_assert(sizeof(Function) == sizeof(sfh::Imp));
-    return std::bit_cast<sfh::Imp>(function);
-}
-
-using ResourceFn = sfh::ObjcId (*)(sfh::ObjcId, sfh::Selector, sfh::ObjcId, sfh::ObjcId);
-
-constexpr uintptr_t bundle_class_value = 10;
-constexpr uintptr_t bundle_meta_value = 11;
-constexpr uintptr_t string_class_value = 12;
-constexpr uintptr_t string_meta_value = 13;
-constexpr uintptr_t data_class_value = 14;
-constexpr uintptr_t data_meta_value = 15;
-constexpr uintptr_t resource_selector_value = 20;
-constexpr uintptr_t utf8_selector_value = 21;
-constexpr uintptr_t data_selector_value = 22;
-constexpr uintptr_t resource_name_value = 30;
-constexpr uintptr_t resource_type_value = 31;
-constexpr uintptr_t data_result_value = 32;
-constexpr uintptr_t original_result_value = 33;
-constexpr uintptr_t instance_result_value = 34;
-constexpr uintptr_t method_base_value = 100;
-
-std::array<sfh::Imp, 4> method_imps{};
-std::array<const char*, 4> method_encodings{};
-int original_calls{};
-int instance_calls{};
-int stale_calls{};
-int utf8_calls{};
-int data_calls{};
-int setter_calls{};
-bool stale_pre_read{};
-bool activate_during_setter{};
-bool activation_returned_inside_setter{};
-bool fail_set{};
-bool fail_name_utf8{};
-bool fail_type_utf8{};
-bool throw_name_utf8{};
-bool fail_data{};
-bool throw_data{};
-bool block_original{};
-const char* resource_name_utf8{"zh_Baskerville"};
-const char* resource_type_utf8{"ktx"};
-std::vector<std::byte> copied_data;
-HANDLE activation_started{};
-HANDLE activation_done{};
-HANDLE activation_thread{};
-HANDLE original_entered{};
-HANDLE original_release{};
-sfh::ObjcId activation_result{};
-
-enum class LoaderOutcome {
-    success,
-    missing,
-    empty,
-    oversized_rejected,
-};
-
-struct LoaderContext {
-    int calls{};
-    LoaderOutcome outcome{LoaderOutcome::success};
-    bool reenter{};
-    sfh::ObjcId inner_result{};
-    std::shared_ptr<std::vector<std::byte>> bytes{
-        std::make_shared<std::vector<std::byte>>(
-            std::initializer_list<std::byte>{std::byte{0x10}, std::byte{0x20}, std::byte{0x30}})};
-};
-
-sfh::ObjcClass bundle_class() {
-    return pointer_at<sfh::ObjcClass>(bundle_class_value);
-}
-
-sfh::ObjcClass bundle_meta() {
-    return pointer_at<sfh::ObjcClass>(bundle_meta_value);
-}
-
-sfh::ObjcClass string_class() {
-    return pointer_at<sfh::ObjcClass>(string_class_value);
-}
-
-sfh::ObjcClass string_meta() {
-    return pointer_at<sfh::ObjcClass>(string_meta_value);
-}
-
-sfh::ObjcClass data_class() {
-    return pointer_at<sfh::ObjcClass>(data_class_value);
-}
-
-sfh::ObjcClass data_meta() {
-    return pointer_at<sfh::ObjcClass>(data_meta_value);
-}
-
-sfh::Selector resource_selector() {
-    return pointer_at<sfh::Selector>(resource_selector_value);
-}
-
-sfh::Selector utf8_selector() {
-    return pointer_at<sfh::Selector>(utf8_selector_value);
-}
-
-sfh::Selector data_selector() {
-    return pointer_at<sfh::Selector>(data_selector_value);
-}
-
-sfh::ObjcId resource_name_object() {
-    return pointer_at<sfh::ObjcId>(resource_name_value);
-}
-
-sfh::ObjcId resource_type_object() {
-    return pointer_at<sfh::ObjcId>(resource_type_value);
-}
-
-sfh::ObjcMethod method_at(std::size_t index) {
-    return pointer_at<sfh::ObjcMethod>(method_base_value + index);
-}
-
-std::size_t method_index(sfh::ObjcMethod method) {
-    return reinterpret_cast<uintptr_t>(method) - method_base_value;
-}
-
-sfh::ObjcId original_resource(sfh::ObjcId, sfh::Selector, sfh::ObjcId, sfh::ObjcId) {
-    ++original_calls;
-    if (block_original) {
-        SetEvent(original_entered);
-        WaitForSingleObject(original_release, INFINITE);
-    }
-    return pointer_at<sfh::ObjcId>(original_result_value);
-}
-
-sfh::ObjcId instance_resource(sfh::ObjcId, sfh::Selector, sfh::ObjcId, sfh::ObjcId) {
-    ++instance_calls;
-    return pointer_at<sfh::ObjcId>(instance_result_value);
-}
-
-sfh::ObjcId stale_resource(sfh::ObjcId, sfh::Selector, sfh::ObjcId, sfh::ObjcId) {
-    ++stale_calls;
-    return nullptr;
-}
-
-const char* utf8_string(sfh::ObjcId self, sfh::Selector) {
-    ++utf8_calls;
-    if (self == resource_name_object()) {
-        if (throw_name_utf8) throw std::runtime_error("UTF8String failed");
-        return fail_name_utf8 ? nullptr : resource_name_utf8;
-    }
-    if (self == resource_type_object()) {
-        return fail_type_utf8 ? nullptr : resource_type_utf8;
-    }
-    return nullptr;
-}
-
-sfh::ObjcId data_with_bytes(sfh::ObjcId, sfh::Selector, const void* bytes, uint32_t size) {
-    ++data_calls;
-    if (throw_data) throw std::runtime_error("NSData failed");
-    if (fail_data) return nullptr;
-    const auto* begin = static_cast<const std::byte*>(bytes);
-    copied_data.assign(begin, begin + size);
-    return pointer_at<sfh::ObjcId>(data_result_value);
-}
-
-sfh::ObjcClass fake_get_class(const char* name) {
-    if (std::string_view{name} == "AP_Application") return nullptr;
-    if (std::string_view{name} == "AP_Bundle") return bundle_class();
-    if (std::string_view{name} == "NSString") return string_class();
-    if (std::string_view{name} == "NSData") return data_class();
-    return nullptr;
-}
-
-sfh::Selector fake_selector(const char* name) {
-    if (std::string_view{name} == "dataForResource:ofType:") return resource_selector();
-    if (std::string_view{name} == "UTF8String") return utf8_selector();
-    if (std::string_view{name} == "dataWithBytes:length:") return data_selector();
-    return nullptr;
-}
-
-sfh::ObjcClass fake_object_get_class(sfh::ObjcId object) {
-    if (object == reinterpret_cast<sfh::ObjcId>(bundle_class())) return bundle_meta();
-    if (object == reinterpret_cast<sfh::ObjcId>(string_class())) return string_meta();
-    if (object == reinterpret_cast<sfh::ObjcId>(data_class())) return data_meta();
-    if (object == resource_name_object() || object == resource_type_object()) return string_class();
-    return nullptr;
-}
-
-sfh::ObjcMethod fake_get_instance_method(sfh::ObjcClass cls, sfh::Selector selector) {
-    if (selector == resource_selector()) {
-        if (cls == bundle_meta()) return method_at(1);
-    }
-    if (cls == string_class() && selector == utf8_selector()) return method_at(2);
-    if (cls == data_meta() && selector == data_selector()) return method_at(3);
-    return nullptr;
-}
-
-const char* fake_get_encoding(sfh::ObjcMethod method) {
-    const auto index = method_index(method);
-    return index < method_encodings.size() ? method_encodings[index] : nullptr;
-}
-
-sfh::Imp fake_get_implementation(sfh::ObjcMethod method) {
-    const auto index = method_index(method);
-    if (index == 1 && stale_pre_read) return as_imp(&stale_resource);
-    return index < method_imps.size() ? method_imps[index] : nullptr;
-}
-
-DWORD WINAPI activation_entry(void* replacement_value) {
-    SetEvent(activation_started);
-    const auto replacement = std::bit_cast<ResourceFn>(static_cast<sfh::Imp>(replacement_value));
-    activation_result = replacement(reinterpret_cast<sfh::ObjcId>(bundle_class()),
-                                    resource_selector(), resource_name_object(),
-                                    resource_type_object());
-    SetEvent(activation_done);
-    return 0;
-}
-
-sfh::Imp fake_set_implementation(sfh::ObjcMethod method, sfh::Imp replacement) {
-    ++setter_calls;
-    const auto index = method_index(method);
-    if (index >= method_imps.size()) return nullptr;
-    if (fail_set && index == 1) return nullptr;
-    const auto displaced = method_imps[index];
-    method_imps[index] = replacement;
-    if (index == 1 && activate_during_setter) {
-        activation_thread = CreateThread(nullptr, 0, &activation_entry,
-                                         reinterpret_cast<void*>(replacement), 0, nullptr);
-        if (activation_thread) {
-            WaitForSingleObject(activation_started, INFINITE);
-            activation_returned_inside_setter =
-                WaitForSingleObject(activation_done, 25) == WAIT_OBJECT_0;
-        }
-    }
-    return displaced;
-}
-
-sfh::Imp fake_lookup(sfh::ObjcId receiver, sfh::Selector selector) {
-    if (selector == utf8_selector() &&
-        (receiver == resource_name_object() || receiver == resource_type_object())) {
-        return method_imps[2];
-    }
-    if (selector == data_selector() &&
-        receiver == reinterpret_cast<sfh::ObjcId>(data_class())) {
-        return method_imps[3];
-    }
-    return nullptr;
-}
-
-sfh::ResourceBytes fake_loader(const void* context, std::string_view resource,
-                               std::string_view type, sfh::LocaleMode) noexcept {
-    auto& loader = *static_cast<LoaderContext*>(const_cast<void*>(context));
-    ++loader.calls;
-    if (loader.reenter) {
-        loader.reenter = false;
-        const auto replacement = std::bit_cast<ResourceFn>(method_imps[1]);
-        loader.inner_result = replacement(reinterpret_cast<sfh::ObjcId>(bundle_class()),
-                                          resource_selector(), resource_name_object(),
-                                          resource_type_object());
-    }
-    if (resource != "zh_Baskerville" || type != "ktx") return {};
-    if (loader.outcome == LoaderOutcome::empty) {
-        return {std::make_shared<std::vector<std::byte>>()};
-    }
-    if (loader.outcome != LoaderOutcome::success) return {};
-    return {loader.bytes};
-}
-
-sfh::RuntimeApi fake_api() {
-    sfh::RuntimeApi api{};
-    api.objc_getClass = &fake_get_class;
-    api.sel_registerName = &fake_selector;
-    api.class_getInstanceMethod = &fake_get_instance_method;
-    api.method_getImplementation = &fake_get_implementation;
-    api.method_getTypeEncoding = &fake_get_encoding;
-    api.method_setImplementation = &fake_set_implementation;
-    api.object_getClass = &fake_object_get_class;
-    api.objc_msg_lookup = &fake_lookup;
-    return api;
-}
-
-void close_handle(HANDLE& handle) {
-    if (handle) {
-        CloseHandle(handle);
-        handle = nullptr;
-    }
-}
-
-void reset_fake() {
-    if (activation_thread) {
-        WaitForSingleObject(activation_thread, INFINITE);
-        close_handle(activation_thread);
-    }
-    close_handle(activation_started);
-    close_handle(activation_done);
-    close_handle(original_entered);
-    close_handle(original_release);
-    activation_started = CreateEventW(nullptr, TRUE, FALSE, nullptr);
-    activation_done = CreateEventW(nullptr, TRUE, FALSE, nullptr);
-    original_entered = CreateEventW(nullptr, TRUE, FALSE, nullptr);
-    original_release = CreateEventW(nullptr, TRUE, FALSE, nullptr);
-    SFH_REQUIRE(activation_started && activation_done && original_entered && original_release);
-
-    method_imps = {as_imp(&instance_resource), as_imp(&original_resource),
-                   as_imp(&utf8_string), as_imp(&data_with_bytes)};
-    method_encodings = {"@16@0:4@8@12", "@16@0:4@8@12", "r*8@0:4",
-                        "@16@0:4r^v8I12"};
-    original_calls = 0;
-    instance_calls = 0;
-    stale_calls = 0;
-    utf8_calls = 0;
-    data_calls = 0;
-    setter_calls = 0;
-    stale_pre_read = false;
-    activate_during_setter = false;
-    activation_returned_inside_setter = false;
-    fail_set = false;
-    fail_name_utf8 = false;
-    fail_type_utf8 = false;
-    throw_name_utf8 = false;
-    fail_data = false;
-    throw_data = false;
-    block_original = false;
-    resource_name_utf8 = "zh_Baskerville";
-    resource_type_utf8 = "ktx";
-    copied_data.clear();
-    activation_result = nullptr;
-}
-
-sfh::ObjcId invoke_class_resource(sfh::ObjcId resource_name = resource_name_object(),
-                                  sfh::ObjcId resource_type = resource_type_object()) {
-    const auto method = std::bit_cast<ResourceFn>(method_imps[1]);
-    return method(reinterpret_cast<sfh::ObjcId>(bundle_class()), resource_selector(),
-                  resource_name, resource_type);
-}
-
-void retire(sfh::ResourceHookState& hooks, sfh::HookTransaction& transaction,
-            sfh::HookGate& gate) {
-    gate.disable();
-    transaction.rollback();
-    SFH_REQUIRE(gate.wait_idle(1000));
-    hooks.retire_after_rollback();
-}
-
-DWORD WINAPI invoke_resource_entry(void*) {
-    invoke_class_resource();
-    return 0;
-}
-
-bool enter_isolated_resource_case(const wchar_t* case_name, const wchar_t* filter) {
-    std::array<wchar_t, 128> selected{};
-    const auto selected_length = GetEnvironmentVariableW(
-        L"SFH_TASK8_RESOURCE_CASE", selected.data(), static_cast<DWORD>(selected.size()));
-    if (selected_length != 0) {
-        SFH_REQUIRE(selected_length < selected.size());
-        return std::wstring_view{selected.data(), selected_length} == case_name;
-    }
-
-    std::array<wchar_t, MAX_PATH> executable{};
-    const auto executable_length = GetModuleFileNameW(
-        nullptr, executable.data(), static_cast<DWORD>(executable.size()));
-    SFH_REQUIRE(executable_length != 0 && executable_length < executable.size());
-    std::wstring command = L"\"" + std::wstring(executable.data(), executable_length) +
-        L"\" --filter " + filter;
-    SFH_REQUIRE(SetEnvironmentVariableW(L"SFH_TASK8_RESOURCE_CASE", case_name) != 0);
-    STARTUPINFOW startup{sizeof(startup)};
-    PROCESS_INFORMATION process{};
-    const auto created = CreateProcessW(nullptr, command.data(), nullptr, nullptr, FALSE,
-                                        CREATE_NO_WINDOW, nullptr, nullptr, &startup, &process);
-    SetEnvironmentVariableW(L"SFH_TASK8_RESOURCE_CASE", nullptr);
-    SFH_REQUIRE(created != 0);
-    SFH_REQUIRE(WaitForSingleObject(process.hProcess, INFINITE) == WAIT_OBJECT_0);
-    DWORD exit_code = 1;
-    SFH_REQUIRE(GetExitCodeProcess(process.hProcess, &exit_code) != 0);
-    CloseHandle(process.hThread);
-    CloseHandle(process.hProcess);
-    SFH_REQUIRE(exit_code == 0);
-    return false;
-}
-
-}
-
-SFH_TEST(resource_hook_ui_textures_follow_locale_without_shadowing_original_resources) {
-    reset_fake();
-    TempDirectory temp;
-    const auto mods = temp.path() / L"mods";
-    const auto textures = mods / L"textures" / L"zh";
-    SFH_REQUIRE(std::filesystem::create_directories(textures));
-    SFH_REQUIRE(std::filesystem::create_directory(mods / L"fonts"));
-    write_file(mods / L"SorceryFontHook.ini",
-               "[general]\nfont_root=mods/fonts\nui_textures_root=mods/textures/zh\n"
-               "max_resource_bytes=1024\n[fonts]\nBaskerville=zh_Baskerville\n");
-
-    constexpr std::string_view rgba_png_header{
-        "\x89PNG\r\n\x1a\n\0\0\0\x0d" "IHDR\0\0\0\x01\0\0\0\x01\x08\x06\0\0\0"
-        "\x1f\x15\xc4\x89", 33};
-    std::string ktx{"\xABKTX 11\xBB\r\n\x1A\n\x01\x02\x03\x04"};
-    ktx.resize(64, '\0');
-    write_file(textures / L"title.png", rgba_png_header);
-    write_file(textures / L"title.ktx", ktx);
-    write_file(textures / L"settings.ktx", ktx);
-    write_file(textures / L"bad.png", "broken PNG");
-    write_file(textures / L"bad-ktx.ktx", std::string(64, 'x'));
-    write_file(textures / L"too-large.ktx", ktx + std::string(1024, 'x'));
-    write_file(textures / L"Baskerville.ktx", ktx);
-    write_file(textures / L"zh_Baskerville.ktx", ktx);
-    write_file(textures / L"spellbook-01-left.ktx", ktx);
-    write_file(textures / L"spellbook-01-custom.ktx", ktx);
-    write_file(textures.parent_path() / L"title.ktx", ktx);
-
-    const auto loaded = sfh::load_config(temp.path());
-    SFH_REQUIRE(loaded.config.has_value());
-    const sfh::ExternalResourceStore store(*loaded.config);
-    for (const auto* invalid : {"../title", "..\\title", "bad", "bad-ktx", "too-large",
-                                "Baskerville", "zh_baskerville", "spellbook-01-custom"}) {
-        SFH_REQUIRE(!store.load_ui_texture(invalid, "ktx", sfh::LocaleMode::zh).bytes);
-    }
-
-    auto api = fake_api();
-    sfh::RuntimeBridge bridge(api);
-    sfh::HookGate gate;
-    sfh::LocaleState locale_state({});
-    sfh::ResourceHookState hooks(api, sfh::make_ui_texture_loader(store), &locale_state);
-    SFH_REQUIRE(hooks.prepare(bridge, gate));
-    sfh::HookTransaction transaction(api);
-    SFH_REQUIRE(hooks.stage(transaction));
-    transaction.commit();
-    gate.enable();
-
-    const auto data_result = pointer_at<sfh::ObjcId>(data_result_value);
-    const auto original_result = pointer_at<sfh::ObjcId>(original_result_value);
-    const auto received = [] {
-        return std::string_view(reinterpret_cast<const char*>(copied_data.data()), copied_data.size());
+Id invoke(const char* name = "zh_Baskerville", const char* type = "ktx", Imp captured = nullptr) {
+    auto& stub = *test::StubRuntime::active;
+    const auto bundle = reinterpret_cast<Id>(&stub.classes.at("AP_Bundle").cls);
+    const auto selector = stub.selector(resource);
+    auto& strings = stub.classes.at("NSString").cls;
+    const auto string_object = [&](const char* text) {
+        const auto object = reinterpret_cast<Id>(const_cast<char*>(text));
+        if (object) stub.objects[object] = &strings;
+        return object;
     };
-
-    resource_name_utf8 = "title";
-    SFH_REQUIRE(invoke_class_resource() == data_result);
-    SFH_REQUIRE(received() == rgba_png_header);
-    resource_name_utf8 = "title.png";
-    SFH_REQUIRE(invoke_class_resource(resource_name_object(), nullptr) == data_result);
-    SFH_REQUIRE(received() == rgba_png_header);
-    resource_name_utf8 = "settings";
-    SFH_REQUIRE(invoke_class_resource() == data_result);
-    SFH_REQUIRE(received() == ktx);
-
-    resource_name_utf8 = "bad";
-    SFH_REQUIRE(invoke_class_resource() == original_result);
-    resource_name_utf8 = "title";
-    locale_state.set_mode(sfh::LocaleMode::en);
-    SFH_REQUIRE(invoke_class_resource() == original_result);
-    resource_name_utf8 = "title.png";
-    SFH_REQUIRE(invoke_class_resource(resource_name_object(), nullptr) == original_result);
-
-    locale_state.set_mode(sfh::LocaleMode::zh);
-    resource_name_utf8 = "zh_Baskerville";
-    SFH_REQUIRE(invoke_class_resource() == original_result);
-    resource_name_utf8 = "spellbook-01-left.ktx";
-    SFH_REQUIRE(invoke_class_resource(resource_name_object(), nullptr) == original_result);
-
-    retire(hooks, transaction, gate);
+    const auto method = captured ? captured : stub.lookup(stub.object_class(bundle), selector);
+    return typed_imp<ResourceFn>(method)(bundle, selector, string_object(name), string_object(type));
 }
 
-SFH_TEST(resource_hook_prepare_validates_resource_and_object_helper_encodings) {
-    for (const auto invalid_index : {1u, 2u, 3u}) {
-        reset_fake();
-        method_encodings[invalid_index] = "invalid";
-        auto api = fake_api();
-        sfh::RuntimeBridge bridge(api);
-        sfh::HookGate gate;
-        LoaderContext loader;
-        sfh::ResourceHookState hooks(api, {&loader, &fake_loader});
-        SFH_REQUIRE(!hooks.prepare(bridge, gate));
-        SFH_REQUIRE(setter_calls == 0);
+Id delegate(Id, Selector, Id, Id) {
+    ++calls.counts.delegated;
+    if (calls.block) {
+        calls.entered.set_value();
+        calls.resume.get_future().wait();
     }
+    return original;
+}
+Id instance_method(Id, Selector, Id, Id) { return instance; }
+Id stale_method(Id, Selector, Id, Id) { return nullptr; }
+const char* utf8(Id object, Selector) {
+    ++calls.counts.strings;
+    const auto text = reinterpret_cast<const char*>(object);
+    if (calls.fault == Fault::throw_name) throw std::runtime_error("UTF8String");
+    const bool type = std::string_view(text) == "ktx";
+    return calls.fault == (type ? Fault::type : Fault::name) ? nullptr : text;
+}
+Id copy_bytes(Id, Selector, const void* bytes, uint32_t size) {
+    ++calls.counts.copies;
+    if (calls.fault == Fault::throw_data) throw std::runtime_error("NSData");
+    if (calls.fault == Fault::data) return nullptr;
+    calls.copied.assign(static_cast<const char*>(bytes), size);
+    return replacement;
+}
+ResourceBytes load(const void*, std::string_view name, std::string_view type, LocaleMode) noexcept {
+    ++calls.counts.loaded;
+    if (name != "zh_Baskerville" || type != "ktx") return {};
+    if (calls.fault == Fault::recursive) {
+        calls.fault = Fault::none;
+        calls.inner = invoke();
+    }
+    if (calls.fault == Fault::missing || calls.fault == Fault::oversized) return {};
+    auto bytes = std::make_shared<std::vector<std::byte>>();
+    if (calls.fault != Fault::empty) *bytes = {std::byte{16}, std::byte{32}, std::byte{48}};
+    return {bytes};
 }
 
-SFH_TEST(resource_hook_stages_only_metaclass_and_publishes_before_setter_activation) {
-    if (!enter_isolated_resource_case(
-            L"staging", L"resource_hook_stages_only_metaclass_and_publishes")) return;
-    reset_fake();
-    auto api = fake_api();
-    sfh::RuntimeBridge bridge(api);
-    sfh::HookGate gate;
-    LoaderContext loader;
-    sfh::ResourceHookState hooks(api, {&loader, &fake_loader});
-    SFH_REQUIRE(hooks.prepare(bridge, gate));
+Imp install(ObjcMethod method, Imp next) {
+    ++calls.setters;
+    if (calls.fail_set) return nullptr;
+    auto previous = std::exchange(method->implementation, next);
+    if (std::exchange(calls.activate, false)) {
+        calls.callback = std::async(std::launch::async, [next] {
+            calls.started.set_value();
+            return invoke("zh_Baskerville", "ktx", next);
+        });
+        calls.started.get_future().wait();
+        calls.finished_inside = calls.callback.wait_for(25ms) == std::future_status::ready;
+    }
+    return previous;
+}
 
-    stale_pre_read = true;
-    activate_during_setter = true;
-    sfh::HookTransaction transaction(api);
-    SFH_REQUIRE(hooks.stage(transaction));
-    SFH_REQUIRE(WaitForSingleObject(activation_done, 1000) == WAIT_OBJECT_0);
-    SFH_REQUIRE(!activation_returned_inside_setter);
-    SFH_REQUIRE(activation_result == pointer_at<sfh::ObjcId>(original_result_value));
-    SFH_REQUIRE(original_calls == 1);
-    SFH_REQUIRE(stale_calls == 0);
-    SFH_REQUIRE(method_imps[0] == as_imp(&instance_resource));
-    SFH_REQUIRE(method_imps[1] != as_imp(&original_resource));
+struct Resources {
+    test::StubRuntime stub;
+    ObjcClass bundle = stub.add_class("AP_Bundle");
+    ObjcMethod local = stub.add_method(bundle, resource, callback_imp(instance_method), encoding);
+    ObjcMethod target = stub.add_class_method(bundle, resource, callback_imp(delegate), encoding);
+    ObjcMethod string = stub.add_method(stub.add_class("NSString"), "UTF8String", callback_imp(utf8), "r*8@0:4");
+    ObjcMethod data = stub.add_class_method(stub.add_class("NSData"), "dataWithBytes:length:",
+                                            callback_imp(copy_bytes), "@16@0:4r^v8I12");
+    RuntimeApi api = stub.api();
+    RuntimeBridge bridge{api};
+    HookGate gate;
+    LocaleState locale{{}};
+    HookTransaction transaction{api};
+    Resources() {
+        calls = {};
+        api.method_setImplementation = install;
+    }
+    void start(ResourceHookState& hooks) {
+        SFH_REQUIRE(hooks.prepare(bridge, gate));
+        SFH_REQUIRE(hooks.stage(transaction));
+        transaction.commit();
+        gate.enable();
+    }
+    void retire(ResourceHookState& hooks) {
+        gate.disable();
+        SFH_REQUIRE(transaction.rollback());
+        SFH_REQUIRE(gate.wait_idle(1000));
+        hooks.retire_after_rollback();
+        SFH_REQUIRE(target->implementation == callback_imp(delegate));
+    }
+};
 
-    SFH_REQUIRE(invoke_class_resource() == pointer_at<sfh::ObjcId>(original_result_value));
-    SFH_REQUIRE(original_calls == 2);
-    SFH_REQUIRE(loader.calls == 0);
-    SFH_REQUIRE(utf8_calls == 0);
-    SFH_REQUIRE(data_calls == 0);
-
-    retire(hooks, transaction, gate);
-    SFH_REQUIRE(method_imps[0] == as_imp(&instance_resource));
-    SFH_REQUIRE(method_imps[1] == as_imp(&original_resource));
-    SFH_REQUIRE(std::bit_cast<ResourceFn>(method_imps[0])(
-                    reinterpret_cast<sfh::ObjcId>(bundle_class()), resource_selector(),
-                    resource_name_object(), resource_type_object()) ==
-                pointer_at<sfh::ObjcId>(instance_result_value));
-    SFH_REQUIRE(instance_calls == 1);
+SFH_TEST(resource_hook_validates_encodings_and_retries_failed_stage) {
+    Resources r;
+    for (auto method : {r.target, r.string, r.data}) {
+        auto valid = std::exchange(method->encoding, "invalid");
+        ResourceHookState hooks(r.api, {nullptr, load});
+        SFH_REQUIRE(!hooks.prepare(r.bridge, r.gate) && calls.setters == 0);
+        method->encoding = valid;
+    }
+    ResourceHookState first(r.api, {nullptr, load});
+    SFH_REQUIRE(first.prepare(r.bridge, r.gate));
+    calls.fail_set = true;
+    SFH_REQUIRE(!first.stage(r.transaction));
+    calls.fail_set = false;
+    r.retire(first);
+    r.api.method_getImplementation = [](ObjcMethod) { return callback_imp(stale_method); };
+    ResourceHookState hooks(r.api, {nullptr, load});
+    SFH_REQUIRE(hooks.prepare(r.bridge, r.gate));
+    calls.activate = true;
+    SFH_REQUIRE(hooks.stage(r.transaction));
+    SFH_REQUIRE(calls.callback.wait_for(1s) == std::future_status::ready);
+    SFH_REQUIRE(!calls.finished_inside && calls.callback.get() == original);
+    SFH_REQUIRE(r.local->implementation == callback_imp(instance_method));
+    SFH_REQUIRE(r.target->implementation != callback_imp(delegate));
+    SFH_REQUIRE(invoke() == original && calls.counts == Counts{2});
+    SFH_REQUIRE(invoke("name", "ktx", r.local->implementation) == instance);
+    r.transaction.commit();
+    r.gate.enable();
+    const auto captured = r.target->implementation;
+    r.gate.disable();
+    calls.block = true;
+    auto worker = std::async(std::launch::async, [] { return invoke(); });
+    SFH_REQUIRE(calls.entered.get_future().wait_for(1s) == std::future_status::ready);
+    SFH_REQUIRE(r.transaction.rollback() && !r.gate.wait_idle(0));
+    calls.resume.set_value();
+    SFH_REQUIRE(worker.wait_for(1s) == std::future_status::ready && worker.get() == original);
+    SFH_REQUIRE(r.gate.wait_idle(1000));
+    hooks.retire_after_rollback();
+    calls.block = false;
+    SFH_REQUIRE(r.target->implementation == callback_imp(delegate));
+    SFH_REQUIRE(invoke() == original && invoke("name", "ktx", captured) == original);
+    SFH_REQUIRE(calls.counts == Counts{5});
 }
 
 SFH_TEST(resource_hook_success_and_all_failures_delegate_with_exact_counts) {
-    if (!enter_isolated_resource_case(
-            L"success", L"resource_hook_success_and_all_failures")) return;
-    reset_fake();
-    auto api = fake_api();
-    sfh::RuntimeBridge bridge(api);
-    sfh::HookGate gate;
-    LoaderContext loader;
-    sfh::ResourceHookState hooks(api, {&loader, &fake_loader});
-    SFH_REQUIRE(hooks.prepare(bridge, gate));
-    sfh::HookTransaction transaction(api);
-    SFH_REQUIRE(hooks.stage(transaction));
-    transaction.commit();
-    gate.enable();
-
-    SFH_REQUIRE(invoke_class_resource() == pointer_at<sfh::ObjcId>(data_result_value));
-    SFH_REQUIRE(loader.calls == 1);
-    SFH_REQUIRE(original_calls == 0);
-    SFH_REQUIRE(utf8_calls == 2);
-    SFH_REQUIRE(data_calls == 1);
-    SFH_REQUIRE(copied_data == *loader.bytes);
-
-    resource_name_utf8 = "zh_Baskerville.ktx";
-    {
-        const auto original_before = original_calls;
-        const auto loader_before = loader.calls;
-        const auto utf8_before = utf8_calls;
-        const auto data_before = data_calls;
-        SFH_REQUIRE(invoke_class_resource(resource_name_object(), nullptr) ==
-                    pointer_at<sfh::ObjcId>(data_result_value));
-        SFH_REQUIRE(original_calls == original_before);
-        SFH_REQUIRE(loader.calls == loader_before + 1);
-        SFH_REQUIRE(utf8_calls == utf8_before + 1);
-        SFH_REQUIRE(data_calls == data_before + 1);
-    }
-
-    for (const auto* name : {"zh_Baskerville", "zh_Baskerville.KTX", "zh_Baskerville.ktx.bak", ".ktx", ""}) {
-        resource_name_utf8 = name;
-        const auto original_before = original_calls;
-        const auto loader_before = loader.calls;
-        const auto data_before = data_calls;
-        SFH_REQUIRE(invoke_class_resource(resource_name_object(), nullptr) ==
-                    pointer_at<sfh::ObjcId>(original_result_value));
-        SFH_REQUIRE(original_calls == original_before + 1);
-        SFH_REQUIRE(loader.calls == loader_before);
-        SFH_REQUIRE(data_calls == data_before);
-    }
-    {
-        const auto original_before = original_calls;
-        const auto loader_before = loader.calls;
-        const auto utf8_before = utf8_calls;
-        SFH_REQUIRE(invoke_class_resource(nullptr, nullptr) ==
-                    pointer_at<sfh::ObjcId>(original_result_value));
-        SFH_REQUIRE(original_calls == original_before + 1);
-        SFH_REQUIRE(loader.calls == loader_before);
-        SFH_REQUIRE(utf8_calls == utf8_before);
-    }
-
-    const std::array variants{
-        std::pair{"Baskerville", "ktx"},
-        std::pair{"zh_Baskerville.ktx", "ktx"},
-        std::pair{"zh_Baskerville", "png"},
-        std::pair{"prefix_zh_Baskerville", "ktx"},
-        std::pair{"zh_Baskerville_suffix", "ktx"},
+    Resources r;
+    ResourceHookState hooks(r.api, {nullptr, load});
+    r.start(hooks);
+    const auto check = [](const char* name, const char* type, Id expected, Counts counts, Fault fault = {}) {
+        calls.fault = fault;
+        calls.counts = {};
+        SFH_REQUIRE(invoke(name, type) == expected);
+        SFH_REQUIRE(calls.counts == counts);
     };
-    for (const auto& [name, type] : variants) {
-        resource_name_utf8 = name;
-        resource_type_utf8 = type;
-        const auto original_before = original_calls;
-        const auto data_before = data_calls;
-        SFH_REQUIRE(invoke_class_resource() == pointer_at<sfh::ObjcId>(original_result_value));
-        SFH_REQUIRE(original_calls == original_before + 1);
-        SFH_REQUIRE(data_calls == data_before);
+    constexpr auto font = "zh_Baskerville";
+    check(font, "ktx", replacement, {0, 1, 2, 1});
+    SFH_REQUIRE(calls.copied == "\x10\x20\x30");
+    check("zh_Baskerville.ktx", nullptr, replacement, {0, 1, 1, 1});
+    check(nullptr, nullptr, original, {1});
+    for (auto name : {font, "zh_Baskerville.KTX", "zh_Baskerville.ktx.bak", ".ktx", "", "Sorcery1.inkcontent", "credits.html"})
+        check(name, nullptr, original, {1, 0, 1});
+    for (auto [name, type] : {std::pair{"credits", "html"}, {"Sorcery1", "inkcontent"}, {"FightScenes/ogre", "json"}}) {
+        const auto file = std::string(name) + "." + type;
+        const auto request = normalize_locale_resource_request(file);
+        SFH_REQUIRE(request && request->resource == name && request->type == type);
+        check(name, type, original, {1, 0, 2});
     }
+    for (auto name : {"zh_Baskerville.ktx", ".json"}) SFH_REQUIRE(!normalize_locale_resource_request(name));
+    for (auto name : {"Baskerville", "zh_Baskerville.ktx", "prefix_zh_Baskerville", "zh_Baskerville_suffix"})
+        check(name, "ktx", original, {1, 1, 2});
+    check(font, "png", original, {1, 1, 2});
+    for (auto fault : {Fault::missing, Fault::empty, Fault::oversized})
+        check(font, "ktx", original, {1, 1, 2}, fault);
+    for (auto fault : {Fault::name, Fault::throw_name, Fault::type})
+        check(font, "ktx", original, {1, 0, fault == Fault::type ? 2 : 1}, fault);
+    for (auto fault : {Fault::data, Fault::throw_data})
+        check(font, "ktx", original, {1, 1, 2, 1}, fault);
+    check(font, "ktx", replacement, {1, 1, 2, 1}, Fault::recursive);
+    SFH_REQUIRE(calls.inner == original);
+    check(font, "ktx", replacement, {0, 1, 2, 1});
+    r.retire(hooks);
+}
+} // namespace
 
-    resource_name_utf8 = "zh_Baskerville";
-    resource_type_utf8 = "ktx";
-    for (const auto outcome : {LoaderOutcome::missing, LoaderOutcome::empty,
-                               LoaderOutcome::oversized_rejected}) {
-        loader.outcome = outcome;
-        const auto original_before = original_calls;
-        const auto data_before = data_calls;
-        SFH_REQUIRE(invoke_class_resource() == pointer_at<sfh::ObjcId>(original_result_value));
-        SFH_REQUIRE(original_calls == original_before + 1);
-        SFH_REQUIRE(data_calls == data_before);
+namespace sfh::test {
+void write_pak(const std::filesystem::path& path,
+               std::initializer_list<std::pair<std::string_view, std::string_view>> entries, uint32_t decoded) {
+    using Row = std::array<uint32_t, 6>;
+    std::vector<Row> rows;
+    std::string pak = "SFHPAK01";
+    pak.resize(16 + entries.size() * sizeof(Row));
+    for (auto [key, bytes] : entries) {
+        rows.push_back({pak.size(), key.size(), 0, bytes.size(), decoded ? decoded : bytes.size(), decoded ? 1u : 0u});
+        pak.append(key);
     }
-
-    loader.outcome = LoaderOutcome::success;
-    fail_name_utf8 = true;
-    auto original_before = original_calls;
-    auto loader_before = loader.calls;
-    auto data_before = data_calls;
-    SFH_REQUIRE(invoke_class_resource() == pointer_at<sfh::ObjcId>(original_result_value));
-    SFH_REQUIRE(original_calls == original_before + 1);
-    SFH_REQUIRE(loader.calls == loader_before);
-    SFH_REQUIRE(data_calls == data_before);
-    fail_name_utf8 = false;
-
-    fail_type_utf8 = true;
-    original_before = original_calls;
-    loader_before = loader.calls;
-    data_before = data_calls;
-    SFH_REQUIRE(invoke_class_resource() == pointer_at<sfh::ObjcId>(original_result_value));
-    SFH_REQUIRE(original_calls == original_before + 1);
-    SFH_REQUIRE(loader.calls == loader_before);
-    SFH_REQUIRE(data_calls == data_before);
-    fail_type_utf8 = false;
-
-    throw_name_utf8 = true;
-    original_before = original_calls;
-    loader_before = loader.calls;
-    data_before = data_calls;
-    SFH_REQUIRE(invoke_class_resource() == pointer_at<sfh::ObjcId>(original_result_value));
-    SFH_REQUIRE(original_calls == original_before + 1);
-    SFH_REQUIRE(loader.calls == loader_before);
-    SFH_REQUIRE(data_calls == data_before);
-    throw_name_utf8 = false;
-
-    fail_data = true;
-    original_before = original_calls;
-    loader_before = loader.calls;
-    data_before = data_calls;
-    SFH_REQUIRE(invoke_class_resource() == pointer_at<sfh::ObjcId>(original_result_value));
-    SFH_REQUIRE(original_calls == original_before + 1);
-    SFH_REQUIRE(loader.calls == loader_before + 1);
-    SFH_REQUIRE(data_calls == data_before + 1);
-    fail_data = false;
-
-    throw_data = true;
-    original_before = original_calls;
-    loader_before = loader.calls;
-    data_before = data_calls;
-    SFH_REQUIRE(invoke_class_resource() == pointer_at<sfh::ObjcId>(original_result_value));
-    SFH_REQUIRE(original_calls == original_before + 1);
-    SFH_REQUIRE(loader.calls == loader_before + 1);
-    SFH_REQUIRE(data_calls == data_before + 1);
-    throw_data = false;
-
-    retire(hooks, transaction, gate);
-}
-
-SFH_TEST(resource_hook_failed_stage_can_be_retired_and_prepared_again) {
-    if (!enter_isolated_resource_case(
-            L"stage_failure_retry", L"resource_hook_failed_stage_can_be_retired_and_prepared_again")) {
-        return;
+    size_t index = 0;
+    for (auto entry : entries) {
+        pak.resize((pak.size() + 15) & ~size_t{15});
+        rows[index++][2] = pak.size();
+        pak.append(entry.second);
     }
-    reset_fake();
-    auto api = fake_api();
-    sfh::RuntimeBridge bridge(api);
-    sfh::HookGate gate;
-    LoaderContext loader;
-    sfh::ResourceHookState first(api, {&loader, &fake_loader});
-    SFH_REQUIRE(first.prepare(bridge, gate));
-    sfh::HookTransaction transaction(api);
-    fail_set = true;
-    SFH_REQUIRE(!first.stage(transaction));
-    fail_set = false;
-    retire(first, transaction, gate);
-
-    sfh::ResourceHookState retry(api, {&loader, &fake_loader});
-    SFH_REQUIRE(retry.prepare(bridge, gate));
+    const uint32_t header[]{rows.size(), rows.front()[2]};
+    std::memcpy(pak.data() + 8, header, sizeof header);
+    std::memcpy(pak.data() + 16, rows.data(), rows.size() * sizeof(Row));
+    const auto staged = path.wstring() + L".new";
+    SFH_REQUIRE(std::ofstream(staged, std::ios::binary).write(pak.data(), pak.size()));
+    SFH_REQUIRE(MoveFileExW(staged.c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH));
+}
 }
 
-SFH_TEST(resource_hook_locale_store_allows_only_json_and_inkcontent) {
-    TempDirectory temp;
-    std::error_code error;
-    SFH_REQUIRE(std::filesystem::create_directories(temp.path() / L"mods" / L"fonts", error));
-    SFH_REQUIRE(!error);
-    SFH_REQUIRE(std::filesystem::create_directories(
-        temp.path() / L"mods" / L"locales" / L"zh" / L"common", error));
-    SFH_REQUIRE(!error);
-    write_file(temp.path() / L"mods" / L"SorceryFontHook.ini",
-               "[general]\nfont_root=mods/fonts\nlocale_root=mods/locales\n"
-               "max_resource_bytes=1024\n[fonts]\nBaskerville=zh_Baskerville\n");
-    write_file(temp.path() / L"mods" / L"locales" / L"zh" / L"common" / L"Sorcery1.inkcontent",
-               "story");
-    const auto loaded = sfh::load_config(temp.path());
-    SFH_REQUIRE(loaded.config.has_value());
-    const sfh::ExternalResourceStore store(*loaded.config);
-
-    const auto story = store.load_locale_json("Sorcery1", "inkcontent", sfh::LocaleMode::zh,
-                                              "common");
-    SFH_REQUIRE(story.bytes != nullptr);
-    SFH_REQUIRE(story.bytes->size() == 5);
-    SFH_REQUIRE(!store.load_locale_json("Sorcery1", "bin", sfh::LocaleMode::zh, "common").bytes);
-    SFH_REQUIRE(!store.load_locale_json("Sorcery1", "inkcontent", sfh::LocaleMode::zh,
-                                        "unknown").bytes);
-}
-
-SFH_TEST(resource_hook_delegates_localization_to_the_game_pak_loader) {
-    if (!enter_isolated_resource_case(
-            L"locale_delegates", L"resource_hook_delegates_localization_to_the_game_pak_loader")) return;
-    reset_fake();
-    auto api = fake_api();
-    sfh::RuntimeBridge bridge(api);
-    sfh::HookGate gate;
-    LoaderContext loader;
-    sfh::ResourceHookState hooks(api, {&loader, &fake_loader});
-    SFH_REQUIRE(hooks.prepare(bridge, gate));
-    sfh::HookTransaction transaction(api);
-    SFH_REQUIRE(hooks.stage(transaction));
-    transaction.commit();
-    gate.enable();
-
-    for (const auto& [resource, type] : std::array{
-             std::pair{"Sorcery1", "inkcontent"}, std::pair{"credits", "html"},
-             std::pair{"Sorcery1.inkcontent", static_cast<const char*>(nullptr)},
-             std::pair{"credits.html", static_cast<const char*>(nullptr)}}) {
-        resource_name_utf8 = resource;
-        resource_type_utf8 = type;
-        SFH_REQUIRE(invoke_class_resource(resource_name_object(),
-                        type ? resource_type_object() : nullptr) ==
-                    pointer_at<sfh::ObjcId>(original_result_value));
+namespace {
+SFH_TEST(resource_hook_replaces_mapped_metadata_and_reads_compressed_entries) {
+    using namespace std::filesystem;
+    const auto name = temp_directory_path() / ("sfh-zlib-" + std::to_string(GetCurrentProcessId()));
+    constexpr auto key = "font-coverage.txt";
+    test::write_pak(name, {{key, "old"}}, 0);
+    auto old = read_locale_pak_metadata(open_locale_pak(name), key);
+    test::write_pak(name, {{key, "new"}}, 0);
+    auto current = read_locale_pak_metadata(open_locale_pak(name), key);
+    SFH_REQUIRE(old.bytes.size() == 3 && std::memcmp(old.bytes.data(), "old", 3) == 0);
+    SFH_REQUIRE(current.bytes.size() == 3 && std::memcmp(current.bytes.data(), "new", 3) == 0);
+    const auto dll = test::game_directory() / "zlib1.dll";
+    if (is_regular_file(dll)) {
+        auto zlib = LoadLibraryW(dll.c_str());
+        SFH_REQUIRE(zlib);
+        test::write_pak(name, {{key, {"\x78\x9c\xab\xae\x05\x00\x01\x75\x00\xf9", 10}}}, 2);
+        auto data = read_locale_pak_metadata(open_locale_pak(name), key);
+        SFH_REQUIRE(data.owner && data.bytes.size() == 2 && std::memcmp(data.bytes.data(), "{}", 2) == 0);
+        FreeLibrary(zlib);
     }
-    SFH_REQUIRE(loader.calls == 0);
-    SFH_REQUIRE(original_calls == 4);
-    SFH_REQUIRE(data_calls == 0);
-    retire(hooks, transaction, gate);
+    remove(name);
 }
-
-SFH_TEST(resource_hook_recursive_loader_delegates_inner_and_restores_tls) {
-    if (!enter_isolated_resource_case(
-            L"recursion", L"resource_hook_recursive_loader")) return;
-    reset_fake();
-    auto api = fake_api();
-    sfh::RuntimeBridge bridge(api);
-    sfh::HookGate gate;
-    LoaderContext loader;
-    loader.reenter = true;
-    sfh::ResourceHookState hooks(api, {&loader, &fake_loader});
-    SFH_REQUIRE(hooks.prepare(bridge, gate));
-    sfh::HookTransaction transaction(api);
-    SFH_REQUIRE(hooks.stage(transaction));
-    transaction.commit();
-    gate.enable();
-
-    SFH_REQUIRE(invoke_class_resource() == pointer_at<sfh::ObjcId>(data_result_value));
-    SFH_REQUIRE(loader.calls == 1);
-    SFH_REQUIRE(loader.inner_result == pointer_at<sfh::ObjcId>(original_result_value));
-    SFH_REQUIRE(original_calls == 1);
-    SFH_REQUIRE(utf8_calls == 2);
-    SFH_REQUIRE(data_calls == 1);
-
-    SFH_REQUIRE(invoke_class_resource() == pointer_at<sfh::ObjcId>(data_result_value));
-    SFH_REQUIRE(loader.calls == 2);
-    SFH_REQUIRE(original_calls == 1);
-    SFH_REQUIRE(utf8_calls == 4);
-    SFH_REQUIRE(data_calls == 2);
-
-    retire(hooks, transaction, gate);
+SFH_TEST(resource_hook_ui_textures_follow_locale_without_shadowing_original_resources) {
+    const auto root = std::filesystem::temp_directory_path() / ("sfh-resource-" + std::to_string(GetCurrentProcessId()));
+    const auto mods = root / "mods";
+    const auto textures = mods / "textures/zh";
+    const auto common = mods / "locales/zh/common";
+    for (auto path : {textures, common, mods / "fonts"}) SFH_REQUIRE(std::filesystem::create_directories(path));
+    const auto write = [](const std::filesystem::path& path, std::string_view bytes) {
+        SFH_REQUIRE(std::ofstream(path, std::ios::binary).write(bytes.data(), bytes.size()));
+    };
+    write(mods / "SorceryFontHook.ini", "[general]\nfont_root=mods/fonts\nlocale_root=mods/locales\n"
+          "ui_textures_root=mods/textures/zh\nmax_resource_bytes=1024\n[fonts]\nBaskerville=zh_Baskerville\n");
+    write(common / "Sorcery1.inkcontent", "story");
+    constexpr std::string_view png{"\x89PNG\r\n\x1a\n\0\0\0\x0d" "IHDR\0\0\0\x01\0\0\0\x01\x08\x06\0\0\0"
+                                   "\x1f\x15\xc4\x89", 33};
+    std::string ktx{"\xABKTX 11\xBB\r\n\x1A\n\x01\x02\x03\x04"};
+    ktx.resize(64);
+    for (auto file : {"title.ktx", "settings.ktx", "Baskerville.ktx", "zh_Baskerville.ktx",
+                      "spellbook-01-left.ktx", "spellbook-01-custom.ktx"}) write(textures / file, ktx);
+    write(textures.parent_path() / "title.ktx", ktx);
+    write(textures / "title.png", png);
+    write(textures / "bad.png", "broken PNG");
+    write(textures / "bad-ktx.ktx", std::string(64, 'x'));
+    write(textures / "too-large.ktx", ktx + std::string(1024, 'x'));
+    const auto config = load_config(root);
+    SFH_REQUIRE(config.config);
+    const ExternalResourceStore store(*config.config);
+    const auto story = store.load_locale_json("Sorcery1", "inkcontent", LocaleMode::zh, "common");
+    SFH_REQUIRE(story.bytes && story.bytes->size() == 5);
+    SFH_REQUIRE(!store.load_locale_json("Sorcery1", "bin", LocaleMode::zh, "common").bytes);
+    SFH_REQUIRE(!store.load_locale_json("Sorcery1", "inkcontent", LocaleMode::zh, "unknown").bytes);
+    for (auto invalid : {"../title", "..\\title", "bad", "bad-ktx", "too-large",
+                         "Baskerville", "zh_baskerville", "spellbook-01-custom"})
+        SFH_REQUIRE(!store.load_ui_texture(invalid, "ktx", LocaleMode::zh).bytes);
+    Resources r;
+    ResourceHookState hooks(r.api, make_ui_texture_loader(store), &r.locale);
+    r.start(hooks);
+    for (auto mode : {LocaleMode::zh, LocaleMode::en, LocaleMode::zh}) {
+        r.locale.set_mode(mode);
+        calls.counts = {};
+        for (std::string_view file : {"title", "title.png", "settings", "bad", "zh_Baskerville", "spellbook-01-left.ktx"}) {
+            const bool replace = mode == LocaleMode::zh && (file.starts_with("title") || file == "settings");
+            SFH_REQUIRE(invoke(file.data(), file.find('.') == file.npos ? "ktx" : nullptr) == (replace ? replacement : original));
+            if (replace) SFH_REQUIRE(calls.copied == (file == "settings" ? std::string_view(ktx) : png));
+        }
+        if (mode == LocaleMode::en) SFH_REQUIRE((calls.counts == Counts{6, 0, 6, 0}));
+    }
+    r.retire(hooks);
+    std::filesystem::remove_all(root);
 }
-
-SFH_TEST(resource_hook_committed_rollback_waits_idle_before_retirement) {
-    if (!enter_isolated_resource_case(
-            L"rollback", L"resource_hook_committed_rollback")) return;
-    reset_fake();
-    auto api = fake_api();
-    sfh::RuntimeBridge bridge(api);
-    sfh::HookGate gate;
-    LoaderContext loader;
-    sfh::ResourceHookState hooks(api, {&loader, &fake_loader});
-    SFH_REQUIRE(hooks.prepare(bridge, gate));
-    sfh::HookTransaction transaction(api);
-    SFH_REQUIRE(hooks.stage(transaction));
-    transaction.commit();
-    gate.enable();
-    gate.disable();
-
-    block_original = true;
-    HANDLE callback_thread = CreateThread(nullptr, 0, &invoke_resource_entry, nullptr, 0, nullptr);
-    SFH_REQUIRE(callback_thread != nullptr);
-    SFH_REQUIRE(WaitForSingleObject(original_entered, 1000) == WAIT_OBJECT_0);
-    transaction.rollback();
-    SFH_REQUIRE(!gate.wait_idle(0));
-    SFH_REQUIRE(SetEvent(original_release) != FALSE);
-    SFH_REQUIRE(WaitForSingleObject(callback_thread, 1000) == WAIT_OBJECT_0);
-    SFH_REQUIRE(gate.wait_idle(1000));
-    hooks.retire_after_rollback();
-    SFH_REQUIRE(CloseHandle(callback_thread) != FALSE);
-
-    block_original = false;
-    SFH_REQUIRE(method_imps[1] == as_imp(&original_resource));
-    SFH_REQUIRE(invoke_class_resource() == pointer_at<sfh::ObjcId>(original_result_value));
-    SFH_REQUIRE(original_calls == 2);
-    SFH_REQUIRE(loader.calls == 0);
-    SFH_REQUIRE(data_calls == 0);
-}
-
-SFH_TEST(resource_hook_captured_replacement_delegates_after_retirement) {
-    if (!enter_isolated_resource_case(
-            L"stale", L"resource_hook_captured_replacement")) return;
-    reset_fake();
-    auto api = fake_api();
-    sfh::RuntimeBridge bridge(api);
-    sfh::HookGate gate;
-    LoaderContext loader;
-    sfh::ResourceHookState hooks(api, {&loader, &fake_loader});
-    SFH_REQUIRE(hooks.prepare(bridge, gate));
-    sfh::HookTransaction transaction(api);
-    SFH_REQUIRE(hooks.stage(transaction));
-    transaction.commit();
-    const auto captured_replacement = std::bit_cast<ResourceFn>(method_imps[1]);
-
-    gate.disable();
-    transaction.rollback();
-    SFH_REQUIRE(gate.wait_idle(1000));
-    hooks.retire_after_rollback();
-
-    SFH_REQUIRE(captured_replacement(reinterpret_cast<sfh::ObjcId>(bundle_class()),
-                                     resource_selector(), resource_name_object(),
-                                     resource_type_object()) ==
-                pointer_at<sfh::ObjcId>(original_result_value));
-    SFH_REQUIRE(original_calls == 1);
-    SFH_REQUIRE(loader.calls == 0);
-    SFH_REQUIRE(utf8_calls == 0);
-    SFH_REQUIRE(data_calls == 0);
-}
+} // namespace
