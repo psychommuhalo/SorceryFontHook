@@ -1,7 +1,7 @@
 #include "sfh/font_shader.h"
 #include "sfh/runtime_util.h"
 #include "sfh/dynamic_font_atlas.h"
-#include <format>
+#include <cstdio>
 
 namespace sfh {
 namespace {
@@ -89,23 +89,7 @@ void main() {
 }
 )glsl";
     using namespace shader_encoding;
-    static const auto fragment_source = std::format(R"glsl(
-#ifdef GL_ES
-#extension GL_OES_standard_derivatives : enable
-precision highp float;
-#define SFH_HIGHP highp
-#else
-#define SFH_HIGHP
-#endif
-const float atlasSize = {:.1f};
-const float pixelPlaneStart = {:.1f};
-// Empty glyphs expand four texels to the left into the pixel atlas gutter.
-const float pixelPlaneEnd = {:.9f};
-const float msdfPlaneStart = {:.1f};
-const float grayOffset = {:.1f};
-const float lcdOffset = {:.1f};
-)glsl", float(DynamicFontAtlas::page_size), kPixelPlaneStart, kPixelPlaneEnd, kMsdfPlaneStart,
-        kGrayAlphaOffset, kLcdAlphaOffset) + R"glsl(
+    static constexpr char fragment_body[] = R"glsl(
 uniform vec4 color;
 uniform sampler2D tex;
 varying SFH_HIGHP vec2 _texCoord;
@@ -194,6 +178,33 @@ void main() {
     OUTPUT(c);
 }
 )glsl";
-    return FontShaderSources{vertex_source, fragment_source.c_str()};
+    static const char* const fragment_source = []() noexcept {
+        static char buffer[sizeof(fragment_body) + 512]{};
+        std::snprintf(buffer, sizeof(buffer), R"glsl(
+#ifdef GL_ES
+#extension GL_OES_standard_derivatives : enable
+precision highp float;
+#define SFH_HIGHP highp
+#else
+#define SFH_HIGHP
+#endif
+const float atlasSize = %.1f;
+const float pixelPlaneStart = %.1f;
+// Empty glyphs expand four texels to the left into the pixel atlas gutter.
+const float pixelPlaneEnd = %.9f;
+const float msdfPlaneStart = %.1f;
+const float grayOffset = %.1f;
+const float lcdOffset = %.1f;
+)glsl" "%s",
+            static_cast<double>(DynamicFontAtlas::page_size),
+            static_cast<double>(kPixelPlaneStart),
+            static_cast<double>(kPixelPlaneEnd),
+            static_cast<double>(kMsdfPlaneStart),
+            static_cast<double>(kGrayAlphaOffset),
+            static_cast<double>(kLcdAlphaOffset),
+            fragment_body);
+        return buffer;
+    }();
+    return FontShaderSources{vertex_source, fragment_source};
 }
 }
