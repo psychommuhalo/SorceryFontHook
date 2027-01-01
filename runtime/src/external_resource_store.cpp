@@ -1,5 +1,6 @@
 #include "sfh/external_resource_store.h"
 #include "sfh/atlas_image.h"
+#include "sfh/runtime_util.h"
 #include "sfh/win32_handle.h"
 
 #include <algorithm>
@@ -10,22 +11,8 @@
 #include <unordered_map>
 #include <utility>
 
-namespace sfh::detail {
-bool running_under_wine() noexcept;
-bool wine_symlink_on_path(const std::filesystem::path& path) noexcept;
-}
-
 namespace {
 using sfh::UniqueHandle;
-bool is_contained(const std::filesystem::path& root, const std::filesystem::path& candidate) noexcept {
-    return std::mismatch(root.begin(), root.end(), candidate.begin(), candidate.end()).first == root.end();
-}
-bool is_allowed_resolved_path(const std::filesystem::path& root,
-                              const std::filesystem::path& requested,
-                              const std::filesystem::path& resolved) {
-    return is_contained(root, requested.lexically_normal()) &&
-        (is_contained(root, resolved) || sfh::detail::wine_symlink_on_path(requested));
-}
 using DirectoryIdentities = std::set<std::array<DWORD, 3>>;
 bool enter_directory(const std::filesystem::path& path, DirectoryIdentities& visited) {
     const UniqueHandle directory(CreateFileW(path.c_str(), 0,
@@ -123,7 +110,7 @@ void index_files(const std::optional<std::filesystem::path>& root, bool recursiv
         } else {
             std::error_code resolve_error;
             auto resolved = std::filesystem::weakly_canonical(path, resolve_error);
-            if (!resolve_error && is_allowed_resolved_path(*root, path, resolved)) {
+            if (!resolve_error && sfh::detail::is_allowed_resolved_path(*root, path, resolved)) {
                 add(path.lexically_relative(*root), wine ? path : std::move(resolved));
             }
         }
