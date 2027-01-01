@@ -3,21 +3,79 @@
 import hashlib
 import json
 import os
+import re
 import shutil
+import subprocess
 import tempfile
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from zipfile import ZipFile
 
-from compiler.packager.locale_pak import build_locale_paks
-from compiler.packager.release_verify import archive_limit, volume_config
+from .io_utils import atomic_publish_dir, safe_relative
+from .locale_pak import build_locale_paks
 
 
 UPDATE_ARCHIVE = "SorceryFontHook-LocaleUpdate.zip"
 LOCALE_FEED = "locale-update.json"
 _ARCHIVE_BASE = "https://github.com/psychommuhalo/SorceryFontHook/releases/download/locale-latest"
 _MAX_ARCHIVE_BYTES = 7 * 1024 * 1024 // 4
+
+
+def write_locale_zip(files: dict[str, bytes], archive: Path, *, fast: bool = False) -> None:
+    encoder = shutil.which("7z") or shutil.which("7zz") or shutil.which("7za")
+    if not encoder and os.name == "nt":
+        installed = Path(os.environ.get("ProgramFiles", "C:/Program Files")) / "7-Zip/7z.exe"
+        if installed.is_file():
+            encoder = str(installed)
+    if not encoder:
+        raise FileNotFoundError("7-Zip is required (7z, 7zz, or 7za)")
+
+    archive = archive.resolve()
+    with tempfile.TemporaryDirectory(dir=archive.parent) as temporary:
+        work = Path(temporary)
+        payload = work / "payload"
+        for name, data in files.items():
+            relative = safe_relative(name, "ZIP member")
+            if relative.as_posix() != name or ":" in name:
+                raise ValueError(f"invalid ZIP member: {name!r}")
+            path = payload / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+        staged = work / "archive.zip"
+        level = "-mx=5" if fast else "-mx=9"
+        subprocess.run(
+            [encoder, "a", "-tzip", "-mm=Deflate", level, "-mmt=on",
+             "-mtc=off", "-mcu=on", "-spd", str(staged), "--", *files],
+            cwd=payload, stdout=subprocess.DEVNULL, check=True,
+        )
+        staged.replace(archive)
+
+
+def volume_config(root: Path) -> dict:
+    from .locale_compiler import _source_config
+
+    path = root / "config/sources.json"
+    return _source_config(root) if path.is_file() else {}
+
+
+def archive_limit(base: int, config: dict) -> int:
+    # The original archive budget covers the base game and its shared assets.
+    bundled = set(config.get("containers", ()))
+    return base + sum(config["volume_limits"][f"s{part}"] for part in set(config.get("volumes", ()))
+                      if f"s{part}" not in bundled)
+
+
+def check_volume_sizes(archive: Path, config: dict, prefix="SorceryFontHook/") -> None:
+    if not config.get("split_books"):
+        return
+    with ZipFile(archive) as package:
+        for book in config["split_books"]:
+            name = f"{prefix}localization/locale-{book}.sfhpak"
+            size = package.getinfo(name).compress_size
+            limit = config["volume_limits"][book]
+            if size > limit:
+                raise ValueError(f"{name} is {size:,} compressed bytes, limit is {limit:,}")
 
 
 def _read_paratranz_status(path: Path) -> dict:
@@ -28,9 +86,7 @@ def _read_paratranz_status(path: Path) -> dict:
     if type(project_id) is not int or project_id <= 0:
         raise ValueError(f"invalid paratranz_project_id: {path}")
     fingerprint = status.get("paratranz_fingerprint")
-    if not isinstance(fingerprint, str) or len(fingerprint) != 64 or any(
-        char not in "0123456789abcdef" for char in fingerprint
-    ):
+    if not isinstance(fingerprint, str) or not re.fullmatch("[0-9a-f]{64}", fingerprint):
         raise ValueError(f"invalid paratranz_fingerprint: {path}")
     if "paratranz_updated_at" not in status:
         raise ValueError(f"missing paratranz_updated_at: {path}")
@@ -89,6 +145,7 @@ def package_locale_update(
     project_root: Path,
     output_dir: Path,
     *,
+    fast: bool = False,
     version: str | None = None,
     paratranz_status_json: Path | None = None,
     archive_base_url: str | None = None,
@@ -96,7 +153,6 @@ def package_locale_update(
     utf8_root: Path | None = None,
 ) -> dict:
     from compiler.packager.locale_compiler import compile_locale
-    from compiler.packager.release_lock import write_locale_zip
 
     root = project_root.resolve(strict=True)
     output = output_dir.resolve()
@@ -111,7 +167,7 @@ def package_locale_update(
     if charset.is_file():
         uncovered = set(compiled.font_coverage_txt.decode().strip()) - set(charset.read_text(encoding="utf-8-sig"))
         qa["outside_charset"] = "".join(sorted(ch for ch in uncovered if not ch.isspace()))
-    files = localization_files(compiled)
+    files = localization_files(compiled, split_books=config.get("split_books", ()))
     for path in (root / "mods/textures/zh").glob("*"):
         if path.is_file() and path.suffix in {".png", ".ktx"}:
             files[f"localization/textures/{path.name}"] = path.read_bytes()
@@ -119,15 +175,13 @@ def package_locale_update(
     manifest = update_manifest(files, version, meta)
     files["update.manifest.json"] = (json.dumps(manifest, ensure_ascii=False) + "\n").encode("utf-8")
 
-    previous = output.with_name(f".{output.name}.previous")
-    if (output.exists() and not output.is_dir()) or previous.exists():
-        raise ValueError(f"invalid package output directory: {output}")
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=f".{output.name}.stage-", dir=output.parent) as temporary:
         staged = Path(temporary) / "publish"
         staged.mkdir()
         archive = staged / UPDATE_ARCHIVE
-        write_locale_zip(files, archive)
+        write_locale_zip(files, archive, fast=fast)
+        check_volume_sizes(archive, config, prefix="")
         with ZipFile(archive) as package:
             names = package.namelist()
             if len(names) != len(files) or set(names) != files.keys():
@@ -156,16 +210,7 @@ def package_locale_update(
         }
         (staged / LOCALE_FEED).write_bytes((json.dumps(feed, ensure_ascii=False) + "\n").encode("utf-8"))
         (staged / "qa-report.json").write_text(json.dumps(qa, ensure_ascii=False, indent=2), encoding="utf-8")
-        if output.exists():
-            output.rename(previous)
-        try:
-            staged.rename(output)
-        except BaseException:
-            if previous.exists():
-                previous.rename(output)
-            raise
-        if previous.exists():
-            shutil.rmtree(previous)
+        atomic_publish_dir(staged, output)
     return {
         "status": "ok",
         "output_dir": str(output),
