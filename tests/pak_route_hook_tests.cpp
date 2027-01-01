@@ -249,7 +249,26 @@ SFH_TEST(pak_route_observer_routes_items_and_forgets_deallocated_containers) {
     send<void>(game.pak, "dealloc");
     SFH_REQUIRE(lookup() == game.item && game.searches == 3 && game.deallocs == 1);
     SFH_REQUIRE(read("Sorcery1.json") == game.original && game.loads == 1);
-    for (int i = 0; i < 9; ++i) {
+    // Two live PAK instances for the same OBB (e.g. book switch or prologue reload) must both route.
+    const auto first_s1 = object(game.pak_class);
+    const auto second_s1 = object(game.pak_class);
+    game.pak = first_s1;
+    route("C:\\Sorcery!\\s1_stub.obb");
+    game.pak = second_s1;
+    route("C:\\Sorcery!\\s1_stub.obb");
+    game.item->fields[0] = second_s1;
+    SFH_REQUIRE(read("map.json") == game.external && game.request == "s1_stub/map.json");
+    SFH_REQUIRE(read("Sorcery1.json") == game.external && game.request == "s1_stub/Sorcery1.inkcontent");
+    send<void>(first_s1, "dealloc");
+    game.request.clear();
+    SFH_REQUIRE(read("map.json") == game.external && game.request == "s1_stub/map.json");
+    // Reusing a live PAK pointer for a different container must be rejected as ambiguous.
+    game.pak = second_s1;
+    route("s2_stub.obb");
+    game.request.clear();
+    SFH_REQUIRE(read("map.json") == game.external && game.request == "s1_stub/map.json");
+    send<void>(second_s1, "dealloc");
+    for (int i = 0; i < 65; ++i) {
         game.pak = object(game.pak_class);
         route("common.obb");
     }
@@ -263,7 +282,7 @@ SFH_TEST(pak_route_observer_routes_items_and_forgets_deallocated_containers) {
     std::ifstream input(files.main);
     const std::string log{std::istreambuf_iterator<char>(input), {}};
     for (auto token : {"pak route factory", "container=common.obb", "pak route lookup", "pak route mapping",
-                       "pak route miss", "capacity", "pak item locale override", "name=Sorcery1.json"})
+                       "pak route miss", "reason=ambiguous", "reason=capacity", "pak item locale override", "name=Sorcery1.json"})
         SFH_REQUIRE(log.find(token) != log.npos);
 }
 
@@ -530,6 +549,11 @@ void setup_scene(test::StubRuntime& stub) {
         method(base, name, [](Id self, Sel key) {
             if (self == scene.parent || self == scene.options || self == scene.content) scene.layout.push_back(key);
             SFH_REQUIRE(self != property(scene.button, "titleView") || key != sel("sizeToFit"));
+            if (key == sel("sizeToFit")) {
+                const auto option_cls = &runtime().classes.at("SimpleOptionButton").cls;
+                SFH_REQUIRE(runtime().object_class(self) != option_cls);
+                SFH_REQUIRE(!property(self, "simpleOptionLabel"));
+            }
             if (self == property(scene.button, "titleView") && key == sel("setNeedsTextLayout")) ++scene.invalidations;
             if (key == sel("updateContentSize")) ++(self == scene.parent ? scene.sizes : scene.second_sizes);
         });
@@ -544,6 +568,7 @@ void setup_scene(test::StubRuntime& stub) {
         self->fields[1] = array({choice});
         self->fields[0] = object();
         choice->fields[1] = object();
+        property(choice->fields[1], "simpleOptionLabel") = choice;
         property(self->fields[0], "attributedText") = line(scene.index, english);
         property(choice->fields[1], "attributedText") = str(english ? "Cross" : "渡河");
         return self;

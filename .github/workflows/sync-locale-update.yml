@@ -139,7 +139,17 @@ jobs:
           else
             gh release create locale-latest --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title '译文更新' --notes "$notes" --latest=false
           fi
-          gh release upload locale-latest --repo "$GITHUB_REPOSITORY" \
+          delays=(10 30 60 180 300)
+          attempt=0
+          until gh release upload locale-latest --repo "$GITHUB_REPOSITORY" \
             .generated/update/SorceryFontHook-LocaleUpdate.zip \
             .generated/update/locale-update.json \
-            --clobber
+            --clobber; do
+            if [ "$attempt" -ge "${#delays[@]}" ]; then
+              exit 1
+            fi
+            wait_sec="${delays[$attempt]}"
+            attempt=$((attempt + 1))
+            echo "::warning::上传 locale-latest 失败，${wait_sec} 秒后进行第 ${attempt}/5 次重试……"
+            sleep "$wait_sec"
+          done

@@ -42,6 +42,7 @@ constexpr std::array<std::string_view, 9> containers{
     "common.obb", "s1.obb", "s1_stub.obb", "s2.obb", "s2_stub.obb",
     "s3.obb", "s3_stub.obb", "s4.obb", "s4_stub.obb",
 };
+constexpr std::size_t max_routes = 64;
 
 std::size_t container_index(std::string_view path) noexcept {
     const auto basename = path.substr(path.find_last_of("\\/") + 1);
@@ -168,7 +169,7 @@ struct PakRouteObserver::State {
     std::unordered_map<ObjcId, RootKnot> roots;
     HookGate* gate{};
     std::shared_mutex route_mutex;
-    std::array<ObjcId, containers.size()> routes{};
+    std::unordered_map<ObjcId, std::size_t> routes;
     bool dealloc_enabled{};
     bool knots_prepared{};
     bool knot_enabled{};
@@ -283,9 +284,9 @@ struct PakRouteObserver::State {
         const auto parent = detail::objc_ivar(api, item, parent_ivar);
         if (!parent) return {};
         const std::shared_lock lock{route_mutex};
-        const auto found = std::ranges::find(routes, parent);
+        const auto found = routes.find(parent);
         if (found == routes.end()) return {};
-        const auto name = containers[found - routes.begin()];
+        const auto name = containers[found->second];
         return name.substr(0, name.size() - 4);
     }
 
@@ -355,19 +356,25 @@ ObjcId pak_factory_hook(ObjcId self, Selector command, ObjcId mapped_file) noexc
             return pak;
         }
         const auto container = containers[index];
-        std::unique_lock lock{state->route_mutex};
-        auto& slot = state->routes[index];
-        const bool duplicate = slot == pak;
-        const bool available = !slot && std::ranges::find(state->routes, pak) == state->routes.end();
-        if (available) slot = pak;
-        lock.unlock();
-        if (available) {
+        const char* rejected = nullptr;
+        {
+            std::unique_lock lock{state->route_mutex};
+            const auto found = state->routes.find(pak);
+            if (found != state->routes.end()) {
+                rejected = found->second == index ? "duplicate" : "ambiguous";
+            } else if (state->routes.size() < max_routes) {
+                state->routes.emplace(pak, index);
+            } else {
+                rejected = "capacity";
+            }
+        }
+        if (!rejected) {
             if (state->logger) state->logger->write(LogSeverity::info,
                 "pak route factory pak=%p container=%s path=%s", pak, container.data(), path);
         } else if (state->logger) {
             state->logger->write(LogSeverity::warning,
                 "pak route factory rejected pak=%p container=%s reason=%s capacity=%u", pak,
-                container.data(), duplicate ? "duplicate" : "ambiguous", static_cast<unsigned>(containers.size()));
+                container.data(), rejected, static_cast<unsigned>(max_routes));
         }
     } catch (...) {
     }
@@ -451,8 +458,8 @@ ObjcId pak_item_data_hook(ObjcId self, Selector command) noexcept {
 void pak_dealloc_hook(ObjcId self, Selector command) noexcept {
     const auto state = hook_state.acquire();
     if (state) {
-        const std::lock_guard lock{state->route_mutex};
-        std::ranges::replace(state->routes, self, nullptr);
+        const std::unique_lock lock{state->route_mutex};
+        state->routes.erase(self);
     }
     pak_cleanup.forward(self, command);
 }

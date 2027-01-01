@@ -1274,10 +1274,9 @@ void StoryRefreshHook::State::refresh_simple(ObjcId view, const SimpleDisplay& d
             } else if (const auto title = objc_send(api, source_label, "text")) {
                 objc_send<void>(api, option_label, "setText:", {}, title);
             }
+            // SimpleOptionButton::layoutSubviews only centers _glowView; preserve _label's full centered width.
             layout_text(option_label);
-            objc_send<void>(api, option_label, "sizeToFit");
             objc_send<void>(api, button, "setNeedsLayout");
-            objc_send<void>(api, button, "sizeToFit");
             objc_send<void>(api, button, "layoutSubviews");
             used[j] = true;
             break;
