@@ -1,9 +1,9 @@
 #define WIN32_LEAN_AND_MEAN
 #include <Windows.h>
-#include <bit>
 #include <stdlib.h>
 #define SFH_DPI_CONFIG_ONLY
 #include "../include/sfh/config.h"
+#include "../include/sfh/runtime_util.h"
 
 // Name, jump table byte offset and Win32 stdcall argument bytes.
 #define VERSION_EXPORTS(X) \
@@ -75,28 +75,6 @@ BOOL ensure_system_version() noexcept {
     return TRUE;
 }
 
-void enable_dpi_awareness() noexcept {
-    const auto user32 = GetModuleHandleW(L"user32.dll");
-    if (!user32) return;
-
-    using SetContext = BOOL (WINAPI*)(DPI_AWARENESS_CONTEXT);
-    const auto set_context = std::bit_cast<SetContext>(GetProcAddress(user32, "SetProcessDpiAwarenessContext"));
-    if (set_context) {
-        const DPI_AWARENESS_CONTEXT contexts[] = {
-            DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2,
-            DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE,
-            DPI_AWARENESS_CONTEXT_SYSTEM_AWARE,
-        };
-        for (const auto context : contexts) {
-            if (set_context(context) || GetLastError() == ERROR_ACCESS_DENIED) return;
-        }
-        return;
-    }
-    using SetAware = BOOL (WINAPI*)();
-    const auto set_aware = std::bit_cast<SetAware>(GetProcAddress(user32, "SetProcessDPIAware"));
-    if (set_aware) set_aware();
-}
-
 bool resolve_hook_path(wchar_t* path, DWORD capacity) noexcept {
     // The executable fixes the game directory even when Steam changes cwd.
     const DWORD count = GetModuleFileNameW(nullptr, path, capacity);
@@ -144,7 +122,7 @@ BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID) {
     DisableThreadLibraryCalls(instance);
     static wchar_t hook_path[32768];
     if (!resolve_hook_path(hook_path, _countof(hook_path))) return TRUE;
-    if (sfh::detail::is_high_dpi_enabled(hook_path)) enable_dpi_awareness();
+    if (sfh::detail::is_high_dpi_enabled(hook_path)) sfh::detail::enable_dpi_awareness();
     HMODULE pinned{};
     if (GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_PIN,
                            reinterpret_cast<LPCWSTR>(&load_hook), &pinned)) {

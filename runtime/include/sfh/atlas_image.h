@@ -26,6 +26,8 @@ struct OriginalWesternFont {
     std::vector<std::uint8_t> coverage;
 };
 
+std::optional<OriginalWesternFont> load_original_western_font(const std::filesystem::path& game_root,
+                                                              std::size_t profile) noexcept;
 using OriginalWesternFonts = std::array<OriginalWesternFont, vector_font_profiles.size()>;
 std::optional<OriginalWesternFonts> load_original_western_fonts(const std::filesystem::path& game_root) noexcept;
 std::optional<PngAtlasHeader> decode_png_atlas_header(std::span<const std::byte> bytes) noexcept;

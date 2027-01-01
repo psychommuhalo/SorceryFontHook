@@ -1,5 +1,70 @@
 #include "sfh/font_shader.h"
+#include "sfh/runtime_util.h"
+#include "sfh/dynamic_font_atlas.h"
+#include <format>
+
 namespace sfh {
+namespace {
+struct BlendApi {
+    using BlendColor = LcdBlend::BlendColor;
+    using BlendFunc = LcdBlend::BlendFunc;
+    using GetInteger = void (WINAPI*)(unsigned, int*);
+    using GetFloat = void (WINAPI*)(unsigned, float*);
+    void* context{};
+    GetInteger get{};
+    GetFloat floats{};
+    BlendColor set_color{};
+    BlendFunc set_factors{};
+
+    bool bind(void* active) noexcept {
+        if (!active) return false;
+        if (active == context) return true;
+        const auto desktop = GetModuleHandleW(L"opengl32.dll");
+        using Current = HGLRC (WINAPI*)();
+        const auto current = desktop ? std::bit_cast<Current>(GetProcAddress(desktop, "wglGetCurrentContext")) : nullptr;
+        const bool wgl = current && current();
+        const auto gl = wgl ? desktop : GetModuleHandleW(L"libGLESv2.dll");
+        if (!gl) return false;
+        using GetProc = PROC (WINAPI*)(const char*);
+        const auto extension = wgl ? std::bit_cast<GetProc>(GetProcAddress(gl, "wglGetProcAddress")) : nullptr;
+        const auto resolve = [&](const char* name) -> PROC {
+            auto ptr = extension ? extension(name) : GetProcAddress(gl, name);
+            const auto value = reinterpret_cast<uintptr_t>(ptr);
+            return value <= 3 || value == UINTPTR_MAX ? nullptr : ptr;
+        };
+        context = nullptr;
+        get = std::bit_cast<GetInteger>(GetProcAddress(gl, "glGetIntegerv"));
+        floats = std::bit_cast<GetFloat>(GetProcAddress(gl, "glGetFloatv"));
+        set_color = std::bit_cast<BlendColor>(resolve("glBlendColor"));
+        set_factors = std::bit_cast<BlendFunc>(resolve("glBlendFuncSeparate"));
+        if (!get || !floats || !set_color || !set_factors) return false;
+        context = active;
+        return true;
+    }
+};
+}
+
+bool LcdBlend::enable(const float (&ink)[4]) noexcept {
+    thread_local BlendApi api;
+    if (detail::running_under_wine() || !api.bind(DynamicFontAtlas::current_context())) return false;
+    api.floats(0x8005, previous); // GL_BLEND_COLOR
+    api.get(0x80c9, &src);
+    api.get(0x80c8, &dst);
+    api.get(0x80cb, &src_alpha);
+    api.get(0x80ca, &dst_alpha);
+    set_color = api.set_color;
+    set_factors = api.set_factors;
+    set_color(ink[0], ink[1], ink[2], 1.f);
+    set_factors(0x8001, 0x0301, 0, 1); // CONSTANT_COLOR, ONE_MINUS_SRC_COLOR, ZERO, ONE
+    return true;
+}
+
+LcdBlend::~LcdBlend() {
+    if (!set_factors) return;
+    set_factors(src, dst, src_alpha, dst_alpha);
+    set_color(previous[0], previous[1], previous[2], previous[3]);
+}
+
 std::optional<FontShaderSources> distance_font_shader(
     std::string_view vertex, std::string_view fragment) noexcept {
     if (vertex.find("uniform mat3 transform;") == vertex.npos ||
@@ -23,7 +88,8 @@ void main() {
     _texCoord = texCoord;
 }
 )glsl";
-    static constexpr char fragment_source[] = R"glsl(
+    using namespace shader_encoding;
+    static const auto fragment_source = std::format(R"glsl(
 #ifdef GL_ES
 #extension GL_OES_standard_derivatives : enable
 precision highp float;
@@ -31,6 +97,15 @@ precision highp float;
 #else
 #define SFH_HIGHP
 #endif
+const float atlasSize = {:.1f};
+const float pixelPlaneStart = {:.1f};
+// Empty glyphs expand four texels to the left into the pixel atlas gutter.
+const float pixelPlaneEnd = {:.9f};
+const float msdfPlaneStart = {:.1f};
+const float grayOffset = {:.1f};
+const float lcdOffset = {:.1f};
+)glsl", float(DynamicFontAtlas::page_size), kPixelPlaneStart, kPixelPlaneEnd, kMsdfPlaneStart,
+        kGrayAlphaOffset, kLcdAlphaOffset) + R"glsl(
 uniform vec4 color;
 uniform sampler2D tex;
 varying SFH_HIGHP vec2 _texCoord;
@@ -55,17 +130,15 @@ void main() {
     // Take derivatives before decoding the atlas plane or entering divergent branches.
     vec2 dx = dFdx(_texCoord);
     vec2 dy = dFdy(_texCoord);
-    vec2 pxSize = vec2(length(vec2(dx.x, dy.x)), length(vec2(dx.y, dy.y))) * 2048.0;
+    vec2 pxSize = vec2(length(vec2(dx.x, dy.x)), length(vec2(dx.y, dy.y))) * atlasSize;
     float footprint = max(pxSize.x, pxSize.y);
-    // Empty glyphs at x=2 expand four texels to the left into the pixel atlas gutter.
-    const float pixelPlaneEnd = 2.0 - 4.0 / 2048.0;
     // Pixel runs encode the texture and blend mode above the normal opacity range.
-    bool grayRGBA = color.a >= 4.0;
-    bool lcd = !grayRGBA && color.a >= 2.0;
-    float opacity = color.a - (grayRGBA ? 4.0 : (lcd ? 2.0 : 0.0));
+    bool grayRGBA = color.a >= grayOffset;
+    bool lcd = !grayRGBA && color.a >= lcdOffset;
+    float opacity = color.a - (grayRGBA ? grayOffset : (lcd ? lcdOffset : 0.0));
     float alpha = 0.0;
     vec3 mask = vec3(0.0);
-    if (_texCoord.x < 1.0) {
+    if (_texCoord.x < pixelPlaneStart) {
         alpha = TEXTURE_2D_BIAS(tex, _texCoord, -0.25).r;
         mask = vec3(alpha);
     } else if (_texCoord.x < pixelPlaneEnd) {
@@ -97,7 +170,7 @@ void main() {
         }
         vec3 coverage = lcd ? texel.rgb : vec3(grayRGBA ? texel.a : texel.r);
         mask = mactypeAlpha(coverage, color.rgb);
-    } else if (_texCoord.x >= 4.0) {
+    } else if (_texCoord.x >= msdfPlaneStart) {
         vec2 uv = fract(_texCoord);
         float screenRange = max(8.0 / max(footprint, 0.0001), 1.0);
         float trueDistanceWeight = smoothstep(4.0, 8.0, footprint);
@@ -121,6 +194,6 @@ void main() {
     OUTPUT(c);
 }
 )glsl";
-    return FontShaderSources{vertex_source, fragment_source};
+    return FontShaderSources{vertex_source, fragment_source.c_str()};
 }
 }
