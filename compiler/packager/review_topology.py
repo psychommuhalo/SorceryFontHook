@@ -16,13 +16,10 @@ import orjson
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-    from compiler.packager import locale_compiler as lc
-    from compiler.packager.primitives import canonical_pointer
-    from compiler.packager.template_core import plan_template, template_key
-else:
-    from . import locale_compiler as lc
-    from .primitives import canonical_pointer
-    from .template_core import plan_template, template_key
+
+from compiler.packager import locale_compiler as lc
+from compiler.packager.io_utils import canonical_pointer
+from compiler.packager.template_core import plan_template, template_key
 
 _STRIP_BASE = re.compile(r"(?:\.\d+-\d+\.root[^.]*\.__body_template__|\.__template__)$")
 
@@ -30,7 +27,7 @@ _STRIP_BASE = re.compile(r"(?:\.\d+-\d+\.root[^.]*\.__body_template__|\.__templa
 def _leaf_stem(template_key: str) -> str:
     stem = _STRIP_BASE.sub("", template_key)
     parts = stem.split(".")
-    if len(parts) >= 2 and re.fullmatch(r"s[1-4]", parts[0]):
+    if len(parts) >= 2 and parts[0] in {"s1", "s2", "s3", "s4"}:
         body = parts[1:]
         if body[0] == "buildingBlocks":
             return "BB." + ".".join(body[1:])
@@ -67,30 +64,24 @@ def _encode_ast(node, path: str, leaves: dict[str, str], windows: dict[str, dict
                 if item is not None:
                     items.append(item)
                 i += 1
-        if not items:
-            return None
-        return items[0] if len(items) == 1 else ["S", *items]
+        return ["S", *items] if len(items) > 1 else next(iter(items), None)
     if type(node) is dict:
         if "condition" in node:
-            then_ast = _encode_ast(node.get("then"), f"{path}/then", leaves, windows, full_base, leaf_base)
-            if "otherwise" in node:
-                else_ast = _encode_ast(node.get("otherwise"), f"{path}/otherwise", leaves, windows, full_base, leaf_base)
-                if not root_slot and then_ast is None and else_ast is None:
-                    return None
-                return ["?", then_ast, else_ast]
-            if not root_slot and then_ast is None:
-                return None
-            return ["?", then_ast]
+            branches = [
+                _encode_ast(node.get(key), f"{path}/{key}", leaves, windows, full_base, leaf_base)
+                for key in ("then", "otherwise") if key == "then" or key in node
+            ]
+            return ["?", *branches] if root_slot or any(branch is not None for branch in branches) else None
         for op, tag in (("cycle", "C"), ("random", "R"), ("sequence", "Q")):
             if op in node:
                 arms = [_encode_ast(arm, f"{path}/{op}/{idx}", leaves, windows, full_base, leaf_base)
                         for idx, arm in enumerate(node[op])]
                 return [tag, *arms]
-        if "tag" in node and node["tag"]:
+        if node.get("tag"):
             return ["G", node["tag"][0]]
         if "buildingBlock" in node:
             return ["B", node["buildingBlock"]]
-        if root_slot and "doFuncs" in node and node["doFuncs"]:
+        if root_slot and node.get("doFuncs"):
             fn = node["doFuncs"][0]
             block = fn.get("buildingBlock", "")
             if block:
@@ -98,7 +89,15 @@ def _encode_ast(node, path: str, leaves: dict[str, str], windows: dict[str, dict
     return None
 
 
-def _add_templates(result, leaves, windows, templates):
+def _add_templates(result, entries):
+    leaves, windows, templates = {}, {}, []
+    for key, path, plan in entries:
+        ptr = canonical_pointer(path)
+        if plan is None:
+            leaves[ptr] = key
+        else:
+            windows.setdefault(ptr, {})[plan.start] = (plan.end, key)
+            templates.append((key, ptr, plan))
     for key, ptr, plan in templates:
         full_base = _STRIP_BASE.sub("", key) + "."
         leaf_base = _leaf_stem(key) + "."
@@ -116,6 +115,22 @@ def _add_templates(result, leaves, windows, templates):
         result[key] = {"s": slot_asts, "f": fixed} if fixed else slot_asts
 
 
+def _route_entries(doc, adapter, lookup, rows):
+    for row in rows:
+        key = row["key"]
+        if full_key := template_key(key):
+            plan = plan_template(doc, row, full_key, adapter)
+            if plan is None:
+                raise ValueError(f"Source template mismatch: {key}")
+            yield key, plan.path, plan
+        else:
+            try:
+                path = lc._path(doc, adapter, key, lookup)
+            except Exception:
+                continue
+            yield key, path, None
+
+
 def build_topology_map(repo_root: Path, source_root: Path, utf8_root: Path) -> dict:
     """Build exact template-key -> slot ASTs (and fixed literal keys) map."""
     result: dict = {}
@@ -123,32 +138,10 @@ def build_topology_map(repo_root: Path, source_root: Path, utf8_root: Path) -> d
     for adapter, folder, name, routes in lc._documents(repo_root):
         if adapter not in ("fight", "story"):
             continue
-        member = f"{folder}/{name}"
-        doc = orjson.loads((source_root / member).read_bytes())
-        if adapter == "story":
-            lc._story(doc, (source_root / member.replace(".json", ".inkcontent")).read_bytes())
+        doc, _ = lc.read_native_document(source_root, adapter, f"{folder}/{name}")
         lookup = list(doc["stitches"]) if adapter == "story" else None
         for route in routes:
-            rows = list(lc._rows(root, route))
-            leaves: dict[str, str] = {}
-            windows: dict[str, dict[int, tuple[int, str]]] = {}
-            templates = []
-            for row in rows:
-                key = row["key"]
-                full_key = template_key(key)
-                if full_key is None:
-                    try:
-                        leaves[canonical_pointer(lc._path(doc, adapter, key, lookup))] = key
-                    except Exception:
-                        pass
-                    continue
-                plan = plan_template(doc, row, full_key, adapter)
-                if plan is None:
-                    raise ValueError(f"Source template mismatch: {key}")
-                ptr = canonical_pointer(plan.path)
-                windows.setdefault(ptr, {})[plan.start] = (plan.end, key)
-                templates.append((key, ptr, plan))
-            _add_templates(result, leaves, windows, templates)
+            _add_templates(result, _route_entries(doc, adapter, lookup, lc._rows(root, route)))
     return result
 
 
@@ -160,19 +153,8 @@ def build_native_topology_map(repo_root: Path, source_root: Path, volume: int) -
     result = {}
     for adapter, member, _ in lc.native_documents(repo_root, source_root, volumes=(volume,)):
         doc, _ = lc.read_native_document(source_root, adapter, member)
-        leaves = {}
-        windows = {}
-        templates = []
-        for entry in lc.native_entries(doc, adapter, member=member):
-            key = entry.row["key"]
-            ptr = canonical_pointer(entry.path)
-            plan = entry.plan
-            if plan is None:
-                leaves[ptr] = key
-            else:
-                windows.setdefault(ptr, {})[plan.start] = (plan.end, key)
-                templates.append((key, ptr, plan))
-        _add_templates(result, leaves, windows, templates)
+        entries = lc.native_entries(doc, adapter, member=member)
+        _add_templates(result, ((entry.row["key"], entry.path, entry.plan) for entry in entries))
     return result
 
 
@@ -189,11 +171,8 @@ def _member_keys(node):
 
 
 def _member_prefix(key: str) -> str:
-    first = key.find(".")
-    if first < 0:
-        return key
-    second = key.find(".", first + 1)
-    return key[:second if second >= 0 else first]
+    parts = key.split(".", 2)
+    return ".".join(parts[:2]) if len(parts) == 3 else parts[0]
 
 
 def _deflate(value) -> tuple[int, bytes]:
@@ -269,6 +248,7 @@ def write_topology_module(repo_root: Path, source_root: Path, utf8_root: Path, o
         "};\n\n"
         "if (typeof module === 'object' && module.exports) module.exports = SorceryReviewTopologyData;\n"
     )
+    output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(output, encoding="utf-8", newline="\n")
     payloads = [shard[1:] for shard in data["shards"]] + [data["reverse"]]
     return {
@@ -297,11 +277,15 @@ def pack_volume(topology: dict, volume: int) -> bytes:
 
 
 def write_volume_topologies(repo_root: Path, source_root: Path, utf8_root: Path, output_dir: Path,
-                            *, native_source_root: Path | None = None) -> dict[str, dict]:
-    legacy = build_topology_map(repo_root, source_root, utf8_root)
+                            *, native_source_root: Path | None = None, volumes=(1, 2, 3, 4)) -> dict[str, dict]:
+    volumes = frozenset(volumes)
+    if not volumes or volumes - {1, 2, 3, 4}:
+        raise ValueError(f"Invalid topology volumes: {list(volumes)}")
+    if volumes & {1, 2}:
+        legacy = build_topology_map(repo_root, source_root, utf8_root)
     output = {}
     payloads = {}
-    for volume in (1, 2, 3, 4):
+    for volume in sorted(volumes):
         if volume <= 2:
             prefixes = (f"s{volume}.", f"Sorcery{volume}.")
             topology = {key: entry for key, entry in legacy.items() if key.startswith(prefixes)}
@@ -323,8 +307,18 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-root", type=Path, default=repo / "localization/source")
     parser.add_argument("--native-source-root", type=Path)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--write-js", type=Path, help="Write the S1/S2 topology module")
+    parser.add_argument("--output", type=Path, help="Directory for binary volumes")
+    parser.add_argument("--volumes", type=lambda value: tuple(map(int, value.split(","))),
+                        help="Comma-separated binary volumes, e.g. 3,4 (default: 1,2,3,4)")
     options = parser.parse_args()
-    info = write_volume_topologies(repo, options.source_root, repo / "utf8", options.output,
-                                   native_source_root=options.native_source_root)
-    print(json.dumps(info))
+    if not options.output and (options.volumes or not options.write_js):
+        parser.error("Specify --write-js or use --output for binary volumes")
+    info = {}
+    if options.output:
+        info = write_volume_topologies(repo, options.source_root, repo / "utf8", options.output,
+                                       native_source_root=options.native_source_root,
+                                       volumes=options.volumes or (1, 2, 3, 4))
+    if options.write_js:
+        info[options.write_js.name] = write_topology_module(repo, options.source_root, repo / "utf8", options.write_js)
+    print(orjson.dumps(info).decode())
