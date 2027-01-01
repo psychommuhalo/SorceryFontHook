@@ -8,13 +8,15 @@
 #include <string_view>
 
 namespace sfh {
+class LocalePak;
 class LocaleState;
+class SharedDeallocHub;
 enum class LocaleMode : std::uint8_t;
 
 class UiTextHookState {
 public:
-    UiTextHookState(const RuntimeApi& api, const std::filesystem::path& dll_directory,
-                    bool capture, const LocaleState* locale_state);
+    UiTextHookState(const RuntimeApi& api, SharedDeallocHub& hub, const std::filesystem::path& dll_directory,
+                    bool capture, const LocaleState* locale_state, std::shared_ptr<const LocalePak> pak);
     ~UiTextHookState() noexcept;
 
     bool prepare(RuntimeBridge& bridge, HookGate& gate) noexcept;

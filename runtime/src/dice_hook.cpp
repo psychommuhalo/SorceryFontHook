@@ -1,6 +1,6 @@
 #include "dice_hook.h"
 
-#include "sfh/hook_slot.h"
+#include "sfh/runtime_util.h"
 #include "sfh/locale.h"
 #include "sfh/objc_objects.h"
 #include "sfh/ui_text_hook.h"
@@ -13,6 +13,7 @@
 #include <utility>
 
 namespace sfh {
+using detail::objc_send;
 namespace {
 
 enum Target : std::size_t { option, alert_title, dialogue, value, verb, game, info_box, bubble, target_count };
@@ -85,16 +86,6 @@ Fn original_imp(DiceHookState::State* state) noexcept {
         ? state->originals[target].wait() : fallbacks[target].load());
 }
 
-template<class Result = ObjcId, class... Args>
-Result send(const RuntimeApi& api, ObjcId object, const char* name, Args... args) {
-    const auto sel = api.sel_registerName(name);
-    const auto cls = object && sel ? api.object_getClass(object) : nullptr;
-    const auto method = cls ? api.class_getInstanceMethod(cls, sel) : nullptr;
-    const auto imp = method ? api.method_getImplementation(method) : nullptr;
-    if (!imp) return Result();
-    return typed_imp<Result (*)(ObjcId, Selector, Args...)>(imp)(object, sel, args...);
-}
-
 template<Target kind, class... Args>
 ObjcId dice_init(ObjcId self, Selector command, ObjcId input, Args... args) noexcept {
     using Fn = ObjcId (*)(ObjcId, Selector, ObjcId, Args...);
@@ -110,7 +101,7 @@ ObjcId dice_init(ObjcId self, Selector command, ObjcId input, Args... args) noex
         if constexpr (kind == game) {
             const auto parameters = std::get<1>(std::tie(args...));
             const auto key = state->objects.string_with_utf8("opponent");
-            const auto name = key ? send(state->api, parameters, "objectForKeyedSubscript:", key) : nullptr;
+            const auto name = key ? objc_send(state->api, parameters, "objectForKeyedSubscript:", {}, key) : nullptr;
             const auto chars = state->objects.utf8_string(name);
             if (!chars || !*chars) return result;
             entry.opponent = chars;
@@ -140,8 +131,8 @@ void reload_opponent(DiceHookState::State& state, ObjcId game_object,
     const auto name = objects.string_with_utf8(entry.opponent.c_str());
     const auto type = objects.string_with_utf8("minjson");
     if (!name || !type) return;
-    const auto next = send(api, dictionary, "dictionaryWithResource:ofType:", name, type);
-    const auto old = send(api, game_object, "opponentData");
+    const auto next = objc_send(api, dictionary, "dictionaryWithResource:ofType:", {}, name, type);
+    const auto old = objc_send(api, game_object, "opponentData");
     if (!next || generation != state.locale_state->generation() || state.locale_state->mode() != mode) return;
     const auto remember = [&](ObjcId before, ObjcId after) {
         const auto left = objects.utf8_string(before);
@@ -153,14 +144,16 @@ void reload_opponent(DiceHookState::State& state, ObjcId game_object,
     const auto name_key = objects.string_with_utf8("name");
     const auto words_key = objects.string_with_utf8("thinkingWords");
     if (old && name_key && words_key) {
-        remember(send(api, old, "objectForKey:", name_key), send(api, next, "objectForKey:", name_key));
-        const auto before = send(api, old, "objectForKey:", words_key);
-        const auto after = send(api, next, "objectForKey:", words_key);
-        const auto count = (std::min)(send<unsigned>(api, before, "count"), send<unsigned>(api, after, "count"));
+        remember(objc_send(api, old, "objectForKey:", {}, name_key),
+                 objc_send(api, next, "objectForKey:", {}, name_key));
+        const auto before = objc_send(api, old, "objectForKey:", {}, words_key);
+        const auto after = objc_send(api, next, "objectForKey:", {}, words_key);
+        const auto count = (std::min)(objc_send<unsigned>(api, before, "count"), objc_send<unsigned>(api, after, "count"));
         for (unsigned i = 0; i < count; ++i)
-            remember(send(api, before, "objectAtIndex:", i), send(api, after, "objectAtIndex:", i));
+            remember(objc_send(api, before, "objectAtIndex:", {}, i),
+                     objc_send(api, after, "objectAtIndex:", {}, i));
     }
-    send<void>(api, game_object, "setOpponentData:", next);
+    objc_send<void>(api, game_object, "setOpponentData:", {}, next);
     std::lock_guard lock{state.live_mutex};
     if (const auto found = state.live.find(game_object); found != state.live.end()) found->second.language = mode;
 }
@@ -187,10 +180,10 @@ void refresh_dice(void* context, LocaleMode mode) noexcept {
                     if (kind == game) {
                         reload_opponent(state, view, entry, mode);
                     } else {
-                        const auto current = send(state.api, view, "text");
+                        const auto current = objc_send(state.api, view, "text");
                         const auto next = localized_ui_title(current, mode);
-                        if (next && current != next) send<void>(state.api, view, "setText:", next);
-                        send<void>(state.api, view, "sizeToFit");
+                        if (next && current != next) objc_send<void>(state.api, view, "setText:", {}, next);
+                        objc_send<void>(state.api, view, "sizeToFit");
                         relayout_localized_view(state.api, view);
                     }
                 } catch (...) {}
@@ -242,14 +235,7 @@ ObjcId indexed_text_hook(ObjcId self, Selector command, std::int32_t number, Ext
     const auto& objects = state->objects;
     if constexpr (target == alert_title) {
         const auto title = original(self, command, number);
-        if (!state->enabled(title, call)) return title;
-        if (const auto* chars = objects.utf8_string(title)) {
-            const auto found = state->text.alert_titles.find(chars);
-            if (found != state->text.alert_titles.end()) {
-                if (const auto key = objects.string_with_utf8(found->second)) return key;
-            }
-        }
-        return title;
+        return state->enabled(title, call) ? original_alert_title(title) : title;
     } else {
         if constexpr (target == verb) {
             if (state->can_translate(self, call)) {
@@ -350,11 +336,11 @@ ObjcId dialogue_hook(ObjcId self, Selector command, ObjcId text,
 
 }
 
-void DiceHookState::Text::add_exact(const char* source, std::string_view translation) {
-    alert_titles.try_emplace(translation, source);
+void DiceHookState::Text::add_exact(std::string_view source, std::string_view translation) {
     constexpr std::array<std::string_view, 5> labels{
         "Roll dice", "Roll dice again", "Call!", "Reveal dice", "Continue"};
-    if (std::ranges::find(labels, source) != labels.end()) choices.try_emplace(translation, source);
+    const auto label = std::ranges::find(labels, source);
+    if (label != labels.end()) choices.try_emplace(translation, label->data());
 }
 
 DiceHookState::DiceHookState(const RuntimeApi& api, const LocaleState* locale_state, Text text)
@@ -373,7 +359,8 @@ bool DiceHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexcept {
         const auto& api = state_->api;
         if (state_->locale_state && api.object_getClass && api.method_getImplementation &&
             std::any_of(state_->methods.begin() + game, state_->methods.end(), [](auto method) { return method; })) {
-            state_->listening = state_->locale_state->register_refresh_listener(state_.get(), &refresh_dice);
+            state_->listening = state_->locale_state->register_refresh_listener(
+                state_.get(), &refresh_dice, RefreshPhase::provenance_seed);
         }
         return true;
     }
