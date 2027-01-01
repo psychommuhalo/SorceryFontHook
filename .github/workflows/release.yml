@@ -41,9 +41,9 @@ jobs:
           & $env:SFH_RELEASE_PYTHON -m pip install orjson -r requirements-font-converter.txt
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           @'
-          import json, os, shutil, zlib
+          import json, os, shutil
           from pathlib import Path
-          from compiler.packager.apply import read_obb_index
+          from compiler.packager.io_utils import read_obb_index, read_obb_member
 
           inputs = Path(os.environ["SFH_RELEASE_INPUTS"]) / os.environ["GITHUB_REF_NAME"]
           game = Path.cwd().parent
@@ -63,24 +63,22 @@ jobs:
                   if file.is_file() and not target.exists():
                       target.parent.mkdir(parents=True, exist_ok=True)
                       shutil.copyfile(file, target)
-          for index, folder in enumerate(config["containers"]):
+          for folder in config["containers"]:
               archive = game / (folder + ".obb")
               shutil.copyfile(inputs / "game" / archive.name, archive)
               entries = {item.name: item for item in read_obb_index(archive)}
               with archive.open("rb") as stream:
-                  for _, adapter, container, path in config["documents"]:
-                      if container != index:
+                  for doc in config["documents"]:
+                      if doc["container"] != folder:
                           continue
+                      path = doc["member"]
                       paths = [path]
-                      if adapter == "story":
-                          paths = [path, str(Path(path).with_suffix(".inkcontent")).replace("\\", "/")]
+                      if doc["adapter"] == "story":
+                          paths.append(Path(path).with_suffix(".inkcontent").as_posix())
                       for name in paths:
-                          item = entries[name]
-                          stream.seek(item.data_offset)
-                          data = stream.read(item.packed_size)
                           target = Path("localization/source") / folder / name
                           target.parent.mkdir(parents=True, exist_ok=True)
-                          target.write_bytes(zlib.decompress(data) if item.compressed else data)
+                          target.write_bytes(read_obb_member(stream, entries[name]))
           '@ | & $env:SFH_RELEASE_PYTHON -
           exit $LASTEXITCODE
 
