@@ -2,6 +2,7 @@
 
 #include "sfh/log.h"
 
+#include <algorithm>
 #include <bit>
 
 namespace sfh {
@@ -47,39 +48,36 @@ void LocaleState::toggle() noexcept {
     if (logger_) logger_->write(LogSeverity::info, "locale toggled mode=%s", locale_mode_name(next));
 }
 
-bool LocaleState::register_refresh_listener(void* context, Refresh callback) const noexcept {
-    if (!callback) return false;
-    AcquireSRWLockExclusive(&refresh_lock_);
-    const bool available = listener_count_ < listeners_.size();
-    if (available) listeners_[listener_count_++] = {context, callback};
-    ReleaseSRWLockExclusive(&refresh_lock_);
-    return available;
+bool LocaleState::register_refresh_listener(void* context, Refresh callback, RefreshPhase phase) const noexcept {
+    std::lock_guard lock{refresh_lock_};
+    if (!callback || listener_count_ == listeners_.size()) return false;
+    const auto end = listeners_.begin() + listener_count_;
+    const auto slot = std::ranges::upper_bound(listeners_.begin(), end, phase, {}, &Listener::phase);
+    std::move_backward(slot, end, end + 1);
+    *slot = {context, callback, phase};
+    ++listener_count_;
+    return true;
 }
 
 void LocaleState::unregister_refresh_listener(void* context) const noexcept {
-    AcquireSRWLockExclusive(&refresh_lock_);
-    std::size_t kept = 0;
-    for (std::size_t i = 0; i < listener_count_; ++i) {
-        if (listeners_[i].context != context) listeners_[kept++] = listeners_[i];
-    }
-    listener_count_ = kept;
-    ReleaseSRWLockExclusive(&refresh_lock_);
+    std::lock_guard lock{refresh_lock_};
+    const auto begin = listeners_.begin();
+    const auto tail = std::ranges::remove(begin, begin + listener_count_, context, &Listener::context);
+    listener_count_ = tail.begin() - begin;
 }
 
 void LocaleState::poll_refresh_on_main_thread() const noexcept {
     // Leave pending global changes for the next poll outside a shadow evaluation.
     if (thread_mode) return;
     if (dispatched_.load(std::memory_order_relaxed) == generation()) return;
-    AcquireSRWLockExclusive(&refresh_lock_);
+    std::lock_guard lock{refresh_lock_};
     const auto current = generation_.load(std::memory_order_acquire);
-    if (dispatched_.exchange(current, std::memory_order_relaxed) != current) {
-        const auto language = mode();
-        for (std::size_t i = 0; i < listener_count_; ++i) {
-            const auto& listener = listeners_[i];
-            listener.callback(listener.context, language);
-        }
+    if (dispatched_.exchange(current, std::memory_order_relaxed) == current) return;
+    const auto language = mode();
+    for (std::size_t i = 0; i < listener_count_; ++i) {
+        const auto& listener = listeners_[i];
+        listener.callback(listener.context, language);
     }
-    ReleaseSRWLockExclusive(&refresh_lock_);
 }
 
 bool LocaleDeallocHook::stage(const RuntimeApi& api, HookTransaction& transaction,
@@ -123,6 +121,39 @@ void LocaleDeallocHook::forward(ObjcId self, Selector command) noexcept {
     const auto imp = (parent && lookup_super) ? lookup_super(&super, command) : original_.wait();
     if (!imp) return;
     std::bit_cast<void (*)(ObjcId, Selector)>(imp)(self, command);
+}
+
+SharedDeallocHub::~SharedDeallocHub() noexcept {
+    std::lock_guard lock{mutex_};
+    if (active_ == this) active_ = nullptr;
+}
+
+bool SharedDeallocHub::stage_label(const RuntimeApi& api, HookTransaction& transaction, Callback callback) noexcept {
+    std::lock_guard lock{mutex_};
+    if (!callback || !api.objc_getClass || (active_ && active_ != this)) return false;
+    if (!active_) {
+        if (!hook_.stage(api, transaction, api.objc_getClass("AP_Label"), std::bit_cast<Imp>(&dealloc))) return false;
+        active_ = this;
+    }
+    const auto slot = std::ranges::find(callbacks_, nullptr);
+    if (slot == callbacks_.end()) return false;
+    *slot = callback;
+    return true;
+}
+
+void SharedDeallocHub::remove_label(Callback callback) noexcept {
+    std::lock_guard lock{mutex_};
+    std::ranges::fill(std::ranges::remove(callbacks_, callback), nullptr);
+}
+
+void SharedDeallocHub::dealloc(ObjcId self, Selector command) noexcept {
+    std::unique_lock lock{mutex_};
+    const auto callbacks = active_ ? active_->callbacks_ : decltype(callbacks_){};
+    lock.unlock();
+    for (auto callback : callbacks) {
+        if (callback) callback(self);
+    }
+    hook_.forward(self, command);
 }
 
 std::uint8_t LocaleState::toggle_virtual_key() const noexcept {
