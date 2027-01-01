@@ -249,8 +249,8 @@ def main(argv: Iterable[str] | None = None) -> int:
     parser.add_argument("--source-dir", type=Path, default=DEFAULT_SOURCE_DIR)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--metadata", type=Path, help="optional metadata.template path")
-    parser.add_argument("--rebuild-topology", action="store_true", help="write the four binary volume topologies")
-    parser.add_argument("--topology-output", type=Path, help="output directory for the four binary topologies")
+    parser.add_argument("--rebuild-topology", action="store_true", help="rebuild embedded S1/S2 and binary S3/S4 topologies")
+    parser.add_argument("--topology-output", type=Path, help="output directory for S3/S4 binary topologies")
     parser.add_argument("--native-source-root", type=Path, help="unpacked S3/S4 source root")
     args = parser.parse_args(list(argv) if argv is not None else None)
     if args.rebuild_topology and args.topology_output is None:
@@ -259,9 +259,12 @@ def main(argv: Iterable[str] | None = None) -> int:
         if args.rebuild_topology:
             repo = Path(__file__).resolve().parents[1]
             sys.path.insert(0, str(repo))
-            from compiler.packager.review_topology import write_volume_topologies
-            info = write_volume_topologies(repo, repo / "localization/source", repo / "utf8", args.topology_output,
-                                           native_source_root=args.native_source_root)
+            from compiler.packager.review_topology import write_topology_module, write_volume_topologies
+            source = repo / "localization/source"
+            info = write_volume_topologies(repo, source, repo / "utf8", args.topology_output,
+                                           native_source_root=args.native_source_root, volumes=(3, 4))
+            module = args.source_dir / "28-topology.js"
+            info[module.name] = write_topology_module(repo, source, repo / "utf8", module)
             print(json.dumps(info))
         path = build_userscript(args.source_dir, args.output, metadata=args.metadata)
     except (OSError, subprocess.CalledProcessError, ValueError) as error:
