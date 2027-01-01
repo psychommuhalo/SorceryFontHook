@@ -6,12 +6,10 @@ import zlib
 from collections import Counter
 from pathlib import Path
 
+from compiler.packager.ui_strings import has_format_arguments
+
 _PE_SECTION = struct.Struct("<8sIIII16x")
 _CONSTANT_STRING = struct.Struct("<III")
-_FORMAT_SPEC = re.compile(
-    r"%(?:[1-9][0-9]*\$)?([-+ #0']*)[0-9]*(?:\.[0-9]*)?"
-    r"(?:hh|ll|[hlz])?([@diuoxXfFeEgGaAcsp])"
-)
 _FILE_EXTENSION = re.compile(r"\.(?:png|ktx|json|frag|vert|font|obb|pak|log|dll|cpp|plist)\b", re.IGNORECASE)
 _PATH_OR_URL = re.compile(r"^(?:[A-Za-z]:[\\/]|[\\/]|[a-z][a-z0-9+.-]*://)|\bwww\.", re.IGNORECASE)
 _PASCAL_CASE = re.compile(
@@ -85,16 +83,6 @@ def _is_ui_candidate(text: str) -> bool:
     )
 
 
-def _has_format_arguments(text: str) -> bool:
-    for percent in re.finditer(r"%%|%", text):
-        if percent[0] == "%%":
-            continue
-        spec = _FORMAT_SPEC.match(text, percent.start())
-        if spec and (spec[2] not in "@csp" or not spec[1].strip("-")):
-            return True
-    return False
-
-
 def extract_ui_strings(exe: Path) -> list[dict]:
     data = exe.read_bytes()
     sections = _pe_sections(data)
@@ -123,7 +111,7 @@ def extract_ui_strings(exe: Path) -> list[dict]:
     isa = counts.most_common(1)[0][0]
     rows = []
     for text in sorted({text for address, text in candidates if address == isa and _is_ui_candidate(text)}):
-        is_format = _has_format_arguments(text)
+        is_format = has_format_arguments(text)
         kind = "format" if is_format else "exact"
         prefix = "fmt" if is_format else "exact"
         key = f"ui.{prefix}.{zlib.crc32(text.encode('utf-8')):08x}"

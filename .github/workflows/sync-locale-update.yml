@@ -102,31 +102,9 @@ jobs:
             --strip-context \
             --workers 6 \
             --output-dir .generated/paratranz-pull
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          from shutil import copyfile
-          from compiler.packager.story_io import _shard_info
-
-          src = Path(".generated/paratranz-pull")
-          if (src / "模版句").is_dir():
-              src /= "模版句"
-          dst = Path(".generated/sync/模版句")
-          routes = json.loads(Path("config/sources.json").read_bytes())["translation_paths"]
-          allowed = {name.casefold(): name for name in [*routes, "common/native_ui.json"]}
-          allowed["common/native_ui.json.json"] = "common/native_ui.json"
-          for path in src.rglob("*.json"):
-              rel = path.relative_to(src).as_posix()
-              shard = _shard_info(rel)
-              key = shard[0] + ".json" if shard else rel
-              route = allowed[key.casefold()]
-              name = route[:-5] + rel[len(shard[0]):] if shard else route
-              target = dst / name
-              target.parent.mkdir(parents=True, exist_ok=True)
-              if target.exists():
-                  raise ValueError(f"重复译文路径 {name}")
-              copyfile(path, target)
-          PY
+          python -m compiler.template_lab stage-paratranz-routes \
+            --input-dir .generated/paratranz-pull \
+            --output-dir .generated/sync/模版句
       - name: 编译译文包
         if: steps.compare.outputs.should_publish == 'true'
         run: |
