@@ -22,7 +22,7 @@ from urllib.request import Request, build_opener
 from uuid import uuid4
 from zipfile import BadZipFile, ZipFile
 
-from compiler.packager.story_io import _shard_info, _validate_row
+from compiler.packager.io_utils import _ROW_FIELDS, _shard_info, _validate_row, atomic_publish_dir
 
 
 API_ROOT = "https://paratranz.cn/api"
@@ -30,7 +30,6 @@ DEFAULT_MAX_BYTES = 19_000_000
 _RETRY_STATUS = {429, 502, 503, 504}
 _COUNTS = ("total", "translated", "reviewed", "disputed")
 _OPTIONAL_COUNTS = ("hidden", "checked")
-_ROW_FIELDS = {"key", "original", "translation", "stage", "context"}
 
 
 class ParaTranzError(ValueError):
@@ -652,9 +651,36 @@ def _prepare_routes(staged, payload, selected, *, restore_shards, cached_names: 
         _save_file_cache_index(cache_dir, updated_index)
 
 
+def stage_paratranz_routes(repo_root: Path, source: Path, output_dir: Path) -> None:
+    config = json.loads((repo_root / "config/sources.json").read_bytes())
+    allowed = {route.casefold(): route for doc in config["documents"] for route in doc["routes"]}
+    ui = config["ui_route"]
+    allowed[ui.casefold()] = allowed[ui.casefold() + ".json"] = ui
+    if (source / "模版句").is_dir():
+        source /= "模版句"
+    output_dir.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output_dir.parent) as directory:
+        payload = Path(directory) / "payload"
+        for path in source.rglob("*.json"):
+            relative = path.relative_to(source).as_posix()
+            shard = _shard_info(relative)
+            key = shard[0] + ".json" if shard else relative
+            route = allowed.get(key.casefold())
+            if route is None:
+                raise ParaTranzError(f"未知译文路径 {relative}")
+            name = route[:-5] + relative[len(shard[0]):] if shard else route
+            target = payload / _route(name)
+            if target.exists() or (output_dir / name).exists():
+                raise ParaTranzError(f"重复译文路径 {name}")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(path, target)
+        if not payload.exists():
+            raise ParaTranzError("ParaTranz input has no UTF-8 translation JSON files")
+        _publish_routes(payload, output_dir)
+
+
 def _publish_routes(payload: Path, output_dir: Path) -> int:
     transaction = output_dir.parent / f".{output_dir.name}.paratranz-publish"
-    previous = transaction / "previous"
     try:
         transaction.mkdir()
     except FileExistsError:
@@ -662,13 +688,6 @@ def _publish_routes(payload: Path, output_dir: Path) -> int:
     try:
         if output_dir.is_symlink() or (output_dir.exists() and not output_dir.is_dir()):
             raise ParaTranzError("ParaTranz output must be a directory")
-        if not output_dir.exists():
-            payload.replace(output_dir)
-            return 0
-
-        next_output = payload.parent / "next"
-        incoming = {p.relative_to(payload).as_posix(): p for p in payload.rglob("*.json") if p.is_file()}
-        routes = {_logical_route(name).casefold() for name in incoming}
         stale = 0
 
         def replaced(directory, names):
@@ -684,24 +703,14 @@ def _publish_routes(payload: Path, output_dir: Path) -> int:
                     stale += name not in incoming
             return skip
 
-        shutil.copytree(output_dir, next_output, symlinks=True, ignore=replaced)
-        for name, source in incoming.items():
-            target = _path_under(next_output, name, "ParaTranz output path")
-            target.parent.mkdir(parents=True, exist_ok=True)
-            source.replace(target)
-
-        # Publishing the complete tree avoids exposing a mixture of shard generations.
-        output_dir.replace(previous)
-        try:
-            next_output.replace(output_dir)
-        except BaseException:
-            previous.replace(output_dir)
-            raise
-        shutil.rmtree(previous)
+        if output_dir.exists():
+            incoming = {p.relative_to(payload).as_posix() for p in payload.rglob("*.json") if p.is_file()}
+            routes = {_logical_route(name).casefold() for name in incoming}
+            shutil.copytree(output_dir, payload, symlinks=True, ignore=replaced, dirs_exist_ok=True)
+        atomic_publish_dir(payload, output_dir)
         return stale
     finally:
-        if not previous.exists():
-            transaction.rmdir()
+        transaction.rmdir()
 
 
 def pull_paratranz(client: ParaTranzClient, project_id: int, output_dir: Path, *,

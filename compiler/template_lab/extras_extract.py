@@ -5,14 +5,11 @@ from __future__ import annotations
 import json
 import re
 import struct
-import zlib
 from collections.abc import Iterator
-from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
-from compiler.packager.apply import read_obb_index
-from compiler.packager.primitives import canonical_pointer
+from compiler.packager.io_utils import canonical_pointer, read_obb_index, read_obb_member
 from compiler.packager.template_core import TOKEN
 
 
@@ -25,50 +22,19 @@ _STUB_ROUTES = {
 
 def _obb_members(path: Path, suffixes: tuple[str, ...]) -> tuple[int, dict[str, bytes]]:
     entries = read_obb_index(path)
-    files = {}
     with path.open("rb") as stream:
-        for entry in entries:
-            if not entry.name.endswith(suffixes):
-                continue
-            stream.seek(entry.data_offset)
-            data = stream.read(entry.packed_size)
-            try:
-                if entry.compressed:
-                    data = zlib.decompress(data)
-            except zlib.error as error:
-                raise ValueError(f"{path}:{entry.name}: {error}") from error
-            if len(data) != entry.original_size:
-                raise ValueError(f"{path}:{entry.name}: OBB size mismatch")
-            files[entry.name] = data
+        files = {entry.name: read_obb_member(stream, entry) for entry in entries if entry.name.endswith(suffixes)}
     return len(entries), files
 
 
-class _CreditBlocks(HTMLParser):
-    def __init__(self, text: str) -> None:
-        super().__init__(convert_charrefs=False)
-        self.text = text
-        self.line_offsets = [0, *(match.end() for match in re.finditer("\n", text))]
-        self.open_block: tuple[str, int] | None = None
-        self.blocks: list[str] = []
+def _credit_blocks(data: bytes) -> dict[str, str]:
+    from compiler.packager.locale_compiler import _HtmlBlockParser
 
-    def _offset(self) -> int:
-        line, column = self.getpos()
-        return self.line_offsets[line - 1] + column
-
-    def handle_starttag(self, tag, attrs) -> None:
-        if tag in ("h2", "h3", "p"):
-            self.open_block = tag, self._offset() + len(self.get_starttag_text())
-
-    def handle_startendtag(self, tag, attrs) -> None:
-        pass
-
-    def handle_endtag(self, tag) -> None:
-        if self.open_block is not None and self.open_block[0] == tag:
-            _, start = self.open_block
-            value = self.text[start:self._offset()]
-            if value.strip():
-                self.blocks.append(value)
-            self.open_block = None
+    text = data.decode("utf-8")
+    parser = _HtmlBlockParser(text)
+    parser.feed(text)
+    parser.close()
+    return {key: text[start:end] for key, (start, end) in parser.blocks.items()}
 
 
 def _map_fields(source, prefix=()):
@@ -280,11 +246,9 @@ def extract_extras(
         source_name = f"s{part}/credits.html"
         path = source_root / source_name
         if path.is_file():
-            parser = _CreditBlocks(path.read_bytes().decode("utf-8"))
-            parser.feed(parser.text)
-            parser.close()
+            blocks = _credit_blocks(path.read_bytes())
             write(f"{volume}/credits.csv.json", source_name,
-                  ((key, value, key) for index, value in enumerate(parser.blocks) for key in (f"block.{index:03d}",)),
+                  ((key, value, key) for key, value in blocks.items()),
                   label=f"{volume} credits" if part > 2 else None)
 
     return counts
@@ -381,10 +345,7 @@ def audit_s12_coverage(repo_root: Path, obb_dir: Path, translations_root: Path, 
                 continue  # Expanded through the corresponding indexed story.
             adapter, paths = routes.get((archive, name), ("json", ()))
             if adapter == "html":
-                parser = _CreditBlocks(data.decode("utf-8"))
-                parser.feed(parser.text)
-                parser.close()
-                doc = {f"block.{index:03d}": text for index, text in enumerate(parser.blocks)}
+                doc = _credit_blocks(data)
             else:
                 doc = json.loads(data)
                 if not paths and isinstance(doc, dict) and "stitches" in doc:
