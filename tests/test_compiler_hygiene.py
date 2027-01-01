@@ -7,12 +7,12 @@ import unittest
 from zipfile import ZIP_DEFLATED, ZipFile
 
 import compiler
-from compiler.packager.apply import pack_obb
 from compiler.packager.locale_compiler import _render
-from compiler.packager.release_lock import write_locale_zip
+from compiler.packager.locale_update_package import write_locale_zip
 from compiler.template_lab.extras_extract import (
     _missing_inventory_fields, extract_extras, extract_fight_names, list_ui_textures,
 )
+from tests.obb_test_helper import pack_obb
 
 
 class CompilerHygieneTests(unittest.TestCase):

@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from compiler.packager.locale_pak import build_locale_pak, build_locale_paks, read_locale_pak
-from compiler.packager.release_verify import archive_limit, check_volume_sizes
+from compiler.packager.locale_update_package import archive_limit, check_volume_sizes
 
 
 class LocalePakTests(unittest.TestCase):

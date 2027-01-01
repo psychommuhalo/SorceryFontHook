@@ -1,6 +1,5 @@
 import struct
 import sys
-import zlib
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -9,16 +8,17 @@ from zipfile import ZipFile
 
 from fontTools.ttLib import TTFont
 
-from compiler.packager.apply import pack_obb, read_obb_index
 from compiler.packager.build_contracts import load_font_build_config
 from compiler.packager.build_symbol_fallback_font import build_symbol_font
 from compiler.packager.build_vector_fonts import build_vector_fonts
-from compiler.packager.font_converter.model import read_template_font
-from compiler.packager.font_converter.profile_config import load_profile
-from compiler.packager.font_converter.source_font import read_font_codepoints, source_cmap
+from compiler.packager.font_calibration import (
+    load_profile, read_font_codepoints, read_template_font, source_cmap,
+)
+from compiler.packager.io_utils import read_obb_index, read_obb_member
 from compiler.packager.locale_pak import read_locale_pak
-from compiler.packager.release_verify import MAX_PLAYER_ARCHIVE_BYTES
+from compiler.packager.release_package import MAX_PLAYER_ARCHIVE_BYTES
 from compiler.subset_manager_font import TOOLS, manager_characters
+from tests.obb_test_helper import pack_obb
 
 
 def _template_bytes(characters):
@@ -200,10 +200,7 @@ def verify_release_fonts(archive: Path):
             for fallback, cmap in fallback_cmaps.items():
                 expected_fallbacks[fallback].update(remaining & cmap)
                 remaining -= cmap
-            entry = entries[name + ".font"]
-            stream.seek(entry.data_offset)
-            data = stream.read(entry.packed_size)
-            template = read_template_font(zlib.decompress(data) if entry.compressed else data)
+            template = read_template_font(read_obb_member(stream, entries[name + ".font"]))
             missing = remaining - template.codepoint_to_index.keys()
             assert not missing, (name, missing)
         assert fallbacks == [name for name, cmap in expected_fallbacks.items() if cmap]
