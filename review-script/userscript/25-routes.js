@@ -39,9 +39,7 @@
     let hit = logicalCache.get(value);
     if (hit !== undefined) return hit;
     const physical = physicalRoute(value);
-    const part = physical.indexOf('.__ptpart-') >= 0 || physical.indexOf('.__PTPART-') >= 0
-      || physical.toLowerCase().indexOf('.__ptpart-') >= 0 ? SHARD_RE.exec(physical) : null;
-    hit = part ? `${part[1]}.json` : physical;
+    hit = shardInfo(physical)?.logical ?? physical;
     if (logicalCache.size >= CACHE_LIMIT) logicalCache.clear();
     logicalCache.set(value, hit);
     return hit;
@@ -91,47 +89,79 @@
     channel.port2.postMessage(null);
   }
 
+  function shardInfo(physical) {
+    const match = SHARD_RE.exec(physical);
+    return match && { physical, logical: match[1] + '.json', number: Number(match[2]), total: Number(match[3]) };
+  }
+
+  // ParaTranz merges retain old of-N names. Validate surviving parts only.
+  function orderShards(entries, suffix = '') {
+    const total = entries[0].total;
+    const ids = new Set();
+    const numbers = new Set();
+    for (const { id, number, total: count } of entries) {
+      if (!Number.isSafeInteger(total) || total < 1 || count !== total
+        || !Number.isSafeInteger(number) || number < 1 || number > total
+        || ids.has(id) || numbers.has(number)) {
+        throw new Error('文件分片编号冲突' + suffix);
+      }
+      ids.add(id);
+      numbers.add(number);
+    }
+    return entries.sort((left, right) => left.number - right.number);
+  }
+
   function siblingFiles(files, selectedId) {
-    if (!Array.isArray(files) || !files.length) return [];
     const targetId = String(selectedId);
-    let selected = null;
-    for (let i = 0; i < files.length; i += 1) {
-      if (String(fileId(files[i])) === targetId) { selected = files[i]; break; }
-    }
+    const selected = Array.isArray(files) && files.find(file => String(fileId(file)) === targetId);
     if (!selected) return [];
-    const selectedPath = filePath(selected);
-    const selectedPart = SHARD_RE.exec(selectedPath);
+    const selectedPart = shardInfo(filePath(selected));
     if (!selectedPart) return [selected];
-    const total = Number(selectedPart[3]);
-    if (!Number.isSafeInteger(total) || total < 1) throw new Error('文件分片编号冲突');
-    const selectedRoute = cachedRouteKey(selectedPath);
-    const matched = [];
-    for (let i = 0; i < files.length; i += 1) {
-      const file = files[i];
-      const path = filePath(file);
-      const match = SHARD_RE.exec(path);
-      if (match && cachedRouteKey(path) === selectedRoute && Number(match[3]) === total) {
-        matched.push({ file, part: Number(match[2]), id: String(fileId(file)) });
+    const route = cachedRouteKey(selectedPart.physical);
+    const entries = [];
+    for (const file of files) {
+      const part = shardInfo(filePath(file));
+      if (part && part.total === selectedPart.total && cachedRouteKey(part.physical) === route) {
+        entries.push({ ...part, file, id: String(fileId(file)) });
       }
     }
-    matched.sort((a, b) => a.part - b.part);
-    // A ParaTranz merge retains the destination file name. The old part
-    // count describes upload packaging, not how many files still exist.
-    // Read the surviving files; sentence membership is checked on the rows.
-    const seenIds = new Set();
-    const seenParts = new Set();
-    const siblings = new Array(matched.length);
-    for (let i = 0; i < matched.length; i += 1) {
-      const entry = matched[i];
-      if (!Number.isSafeInteger(entry.part) || entry.part < 1 || entry.part > total
-        || seenIds.has(entry.id) || seenParts.has(entry.part)) {
-        throw new Error('文件分片编号冲突');
+    return orderShards(entries).map(entry => entry.file);
+  }
+
+  // Export groups use exact output paths. Ordinary files stay independent even
+  // when two inputs have the same name and key.
+  function readingGroups(files, pathOf = filePath, idOf = fileId) {
+    const groups = [];
+    const sharded = new Map();
+    files.forEach((file, index) => {
+      const part = shardInfo(pathOf(file));
+      let group = part && sharded.get(part.logical);
+      if (!group) {
+        group = { file, index, sharded: !!part, entries: [], remaining: 0, parts: new Map(), failed: false };
+        groups.push(group);
+        if (part) sharded.set(part.logical, group);
       }
-      seenIds.add(entry.id);
-      seenParts.add(entry.part);
-      siblings[i] = entry.file;
+      group.entries.push({ file, index, id: idOf(file), ...part });
+      group.remaining += 1;
+    });
+    for (const [path, group] of sharded) orderShards(group.entries, '：' + path);
+    return groups;
+  }
+
+  function reconstructionRows(group) {
+    if (!group.sharded) return group.parts.get(group.index);
+    const combined = [];
+    for (const entry of group.entries) {
+      group.parts.get(entry.index).forEach((row, index) => {
+        // Reconstruction needs a continuous position across parts while each
+        // writeback target retains the physical file and occurrence.
+        const physicalIndex = row?.__physicalRowIndex ?? row?.rowIndex ?? row?.__rowIndex ?? row?.row_index
+          ?? row?.occurrence ?? row?.occurrenceIndex ?? row?.occurrence_index ?? index;
+        combined.push({ ...row, __fileId: entry.id, __file: entry.physical, logicalRoute: entry.logical,
+          __physicalRowIndex: physicalIndex, rowIndex: combined.length, __rowIndex: combined.length });
+      });
     }
-    return siblings;
+    return combined;
   }
 
   function annotateSlicePhysical(rows, out, start, end, id, physical, logical) {
@@ -269,5 +299,6 @@
     return combined;
   }
 
-  return { SHARD_RE, physicalRoute, logicalRoute, routeInfo, siblingFiles, loadFileGroup };
+  return { SHARD_RE, physicalRoute, logicalRoute, routeInfo, cachedRouteKey, shardInfo, orderShards,
+    readingGroups, reconstructionRows, siblingFiles, loadFileGroup };
 });
