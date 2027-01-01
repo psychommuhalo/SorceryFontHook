@@ -2,13 +2,17 @@
 
 #include "resource_hook.h"
 #include "pak_route_hook.h"
+#include "story_refresh_hook.h"
 #include "spirit_hook.h"
+#include "sfh/combat_hook.h"
 #include "sfh/config.h"
+#include "sfh/dpi_window_hook.h"
 #include "sfh/dynamic_font_atlas.h"
 #include "sfh/external_resource_store.h"
 #include "sfh/font_hooks.h"
 #include "sfh/font_proxy.h"
 #include "sfh/hook_control.h"
+#include "sfh/locale_pak.h"
 #include "sfh/log.h"
 #include "sfh/punctuation_hook.h"
 #include "sfh/runtime_bridge.h"
@@ -100,26 +104,26 @@ static std::optional<FontProfiles> parse_font_profiles_tsv(std::istream& input) 
     while (std::getline(input, row)) {
         if (row.ends_with('\r')) row.pop_back();
         if (row.empty()) continue;
-        if (!valid_utf8(row)) return {};
-        std::array<std::string_view, 6> fields{};
-        std::string_view rest = row;
+        std::array<std::string_view, 6> fields;
         std::size_t count = 0;
-        for (auto& field : fields) {
-            const auto tab = rest.find('\t');
-            field = rest.substr(0, tab);
-            ++count;
-            if (tab == rest.npos) break;
+        std::string_view rest = row;
+        for (;;) {
             if (count == fields.size()) return {};
+            const auto tab = rest.find('\t');
+            fields[count++] = rest.substr(0, tab);
+            if (tab == rest.npos) break;
             rest.remove_prefix(tab + 1);
         }
+        const bool fallback = fields[0] == "fallback";
+        if (count != (fallback ? 2u : fields.size()) || !valid_utf8(fields[1])) return {};
         auto source = parse_vector_font_binding(fields[1]);
         if (!source) return {};
-        if (fields[0] == "fallback" && count == 2) {
+        if (fallback) {
             result.fallbacks.push_back(std::move(*source));
             continue;
         }
         const auto index = vector_font_profile_index(fields[0]);
-        if (index == result.profiles.size() || count != fields.size()) return {};
+        if (index == result.profiles.size()) return {};
         auto& profile = result.profiles[index];
         if (profile.source || (fields[2] != "0" && fields[2] != "1") ||
             (fields[3] != "0" && fields[3] != "1") ||
@@ -146,10 +150,9 @@ static std::optional<DynamicFontAtlasOptions> vector_profile_options(
         options.official_fallback = std::move(options.primary);
         options.primary = vector_face(*custom, game_root);
     } else {
-        if (!std::isfinite(profile.calibration.pixel_size) || profile.calibration.pixel_size <= 0 ||
-            !std::isfinite(profile.calibration.baseline_shift_px)) return {};
         options.calibration = profile.calibration;
     }
+    options.additional_fallbacks.reserve(manifest.fallbacks.size());
     for (const auto& fallback : manifest.fallbacks)
         options.additional_fallbacks.push_back(vector_face(fallback, vector_root));
     return options;
@@ -157,10 +160,10 @@ static std::optional<DynamicFontAtlasOptions> vector_profile_options(
 
 std::unique_ptr<PakRouteObserver> make_pak_routes(
     const RuntimeApi& api, const ExternalResourceStore& store,
-    const LocaleState* locale_state, Logger* logger) {
+    const LocaleState* locale_state, Logger* logger, std::shared_ptr<const LocalePak> pak) {
     if (!locale_state) return {};
     return std::make_unique<PakRouteObserver>(
-        api, make_pak_locale_loader(store), locale_state, logger);
+        api, make_pak_locale_loader(store), locale_state, logger, std::move(pak));
 }
 
 BootstrapState run_bootstrap(const BootstrapActions& actions) noexcept {
@@ -258,15 +261,16 @@ struct ProductionContext {
     std::unique_ptr<sfh::ProxyRegistry> registry;
     sfh::ObjcClass proxy_class{};
     sfh::HookGate gate;
+    sfh::SharedDeallocHub labels;
+    std::unique_ptr<sfh::DpiWindowHookState> window_hooks;
     std::unique_ptr<sfh::FontHookState> font_hooks;
     std::unique_ptr<sfh::SpiritHookState> spirit_hooks;
     std::unique_ptr<sfh::UiTextHookState> ui_text_hooks;
     std::unique_ptr<sfh::ResourceHookState> resource_hooks;
     std::unique_ptr<sfh::PakRouteObserver> pak_routes;
+    std::unique_ptr<sfh::StoryRefreshHook> story_hooks;
+    std::unique_ptr<sfh::CombatHookState> combat_hooks;
     std::unique_ptr<sfh::PunctuationHookState> punctuation_hooks;
-    bool pak_routes_prepared{};
-    bool spirit_hooks_prepared{};
-    bool punctuation_hooks_prepared{};
     std::unique_ptr<sfh::HookTransaction> transaction;
 };
 
@@ -441,35 +445,36 @@ bool production_register_proxy(void* value) noexcept {
         current->proxy_class = sfh::register_proxy_class(*current->bridge, *current->registry);
         if (!current->proxy_class) return false;
 
+        const auto* locale = current->locale_state.get();
+        current->window_hooks = std::make_unique<sfh::DpiWindowHookState>(
+            current->api, *current->config, locale);
         current->font_hooks = std::make_unique<sfh::FontHookState>(
-            current->api, *current->config, *current->registry, current->proxy_class,
-            &current->logger, current->locale_state.get());
+            current->api, current->labels, *current->window_hooks, *current->config,
+            *current->registry, current->proxy_class, &current->logger, locale);
         if (current->config->ui_textures_root()) {
             current->resource_hooks = std::make_unique<sfh::ResourceHookState>(
-                current->api, sfh::make_ui_texture_loader(*current->store), current->locale_state.get());
+                current->api, sfh::make_ui_texture_loader(*current->store), locale);
         }
-        if (current->locale_pak) {
-            current->pak_routes = std::make_unique<sfh::PakRouteObserver>(
-                current->api, sfh::make_pak_locale_loader(*current->store),
-                current->locale_state.get(), &current->logger, current->locale_pak);
-        } else {
-            current->pak_routes = sfh::detail::make_pak_routes(
-                current->api, *current->store, current->locale_state.get(), &current->logger);
+        current->pak_routes = sfh::detail::make_pak_routes(
+            current->api, *current->store, locale, &current->logger, current->locale_pak);
+        if (current->pak_routes) {
+            current->story_hooks = std::make_unique<sfh::StoryRefreshHook>(*current->pak_routes);
         }
-        const auto* locale = current->locale_state.get();
-        const bool combat_cleanup = current->config->combat_zh_punctuation_cleanup_enabled();
-        auto rules = current->config->developer_punctuation_rules();
+        const bool cleanup = current->config->combat_zh_punctuation_cleanup_enabled();
+        const auto& rules = current->config->developer_punctuation_rules();
         const auto pronouns = sfh::read_locale_pak_metadata(current->locale_pak, "combat-pronouns.tsv");
+        std::string_view tsv = rules.combat_pronouns_tsv;
         if (!pronouns.bytes.empty()) {
-            rules.combat_pronouns_tsv = {reinterpret_cast<const char*>(pronouns.bytes.data()), pronouns.bytes.size()};
+            tsv = {reinterpret_cast<const char*>(pronouns.bytes.data()), pronouns.bytes.size()};
         }
-        if (locale) {
+        const auto create_text_hooks = [&](auto language) {
             current->punctuation_hooks = std::make_unique<sfh::PunctuationHookState>(
-                current->api, combat_cleanup, locale, &current->logger, rules);
-        } else {
-            current->punctuation_hooks = std::make_unique<sfh::PunctuationHookState>(
-                current->api, combat_cleanup, true, &current->logger, rules);
-        }
+                current->api, cleanup, language, &current->logger, rules);
+            current->combat_hooks = std::make_unique<sfh::CombatHookState>(
+                current->api, language, &current->logger, tsv);
+        };
+        if (locale) create_text_hooks(locale);
+        else create_text_hooks(true);
         if (!current->config->spirit_names().empty()) {
             current->spirit_hooks = std::make_unique<sfh::SpiritHookState>(
                 current->api, *current->config, locale, &current->logger, current->locale_pak);
@@ -482,119 +487,116 @@ bool production_register_proxy(void* value) noexcept {
 }
 
 bool production_prepare_font(void* value) noexcept {
-    auto* current = context(value);
-    return current && current->font_hooks && current->bridge &&
-        current->font_hooks->prepare(*current->bridge, current->gate);
+    auto& current = *context(value);
+    return current.window_hooks->prepare(*current.bridge, current.gate) &&
+        current.font_hooks->prepare(*current.bridge, current.gate);
 }
 
 bool production_prepare_resource(void* value) noexcept {
-    auto* current = context(value);
-    return current && (!current->resource_hooks || (current->bridge &&
-        current->resource_hooks->prepare(*current->bridge, current->gate)));
+    auto& current = *context(value);
+    return !current.resource_hooks || current.resource_hooks->prepare(*current.bridge, current.gate);
 }
 
 bool production_prepare_spirit(void* value) noexcept {
-    auto* current = context(value);
-    if (!current || !current->spirit_hooks || !current->bridge) return true;
-    current->spirit_hooks_prepared = current->spirit_hooks->prepare(*current->bridge, current->gate);
-    if (!current->spirit_hooks_prepared) {
-        current->logger.write(sfh::LogSeverity::warning,
-                              "spirit name hook unavailable; continuing without spirit names");
+    auto& current = *context(value);
+    if (current.spirit_hooks && !current.spirit_hooks->prepare(*current.bridge, current.gate)) {
+        current.spirit_hooks.reset();
+        current.logger.write(sfh::LogSeverity::warning,
+                             "spirit name hook unavailable; continuing without spirit names");
     }
     return true;
 }
 
 bool production_prepare_pak(void* value) noexcept {
-    auto* current = context(value);
-    if (!current || !current->pak_routes || !current->bridge) return true;
-    current->pak_routes_prepared = current->pak_routes->prepare(*current->bridge, current->gate);
-    return true;
-}
-
-bool production_prepare_ui_text(void* value) noexcept {
-    auto* current = context(value);
-    if (!current || !current->config || !current->bridge ||
-        !current->config->ui_text_localization_enabled()) return true;
-    try {
-        const auto path = dll_path();
-        if (!path) return true;
-        auto hook = std::make_unique<sfh::UiTextHookState>(
-            current->api, path->parent_path(), current->config->ui_text_capture_enabled(),
-            current->locale_state.get());
-        if (hook->prepare(*current->bridge, current->gate)) {
-            current->ui_text_hooks = std::move(hook);
-        }
-    } catch (...) {
-        current->logger.write(sfh::LogSeverity::warning, "UI text hook unavailable");
-    }
-    return true;
-}
-
-bool production_stage_font(void* value) noexcept {
-    auto* current = context(value);
-    return current && current->font_hooks && current->transaction &&
-        current->font_hooks->stage(*current->transaction);
-}
-
-bool production_stage_resource(void* value) noexcept {
-    auto* current = context(value);
-    return current && (!current->resource_hooks || (current->transaction &&
-        current->resource_hooks->stage(*current->transaction)));
-}
-
-bool production_stage_spirit(void* value) noexcept {
-    auto* current = context(value);
-    if (!current || !current->spirit_hooks || !current->spirit_hooks_prepared ||
-        !current->transaction) {
-        return true;
-    }
-    if (!current->spirit_hooks->stage(*current->transaction)) {
-        current->spirit_hooks_prepared = false;
-        current->spirit_hooks->retire_after_rollback();
-        current->logger.write(sfh::LogSeverity::warning,
-                              "spirit name hook staging failed; continuing without spirit names");
-    }
-    return true;
-}
-
-bool production_stage_pak(void* value) noexcept {
-    auto* current = context(value);
-    if (!current || !current->pak_routes || !current->pak_routes_prepared) return true;
-    if (!current->pak_routes->stage(*current->transaction)) {
-        current->pak_routes_prepared = false;
-        current->pak_routes->retire_after_rollback();
-        current->logger.write(sfh::LogSeverity::warning, "pak route staging failed");
-    }
-    return true;
-}
-
-bool production_stage_ui_text(void* value) noexcept {
-    auto* current = context(value);
-    if (current && current->ui_text_hooks && current->transaction &&
-        !current->ui_text_hooks->stage(*current->transaction)) {
-        current->ui_text_hooks->retire_after_rollback();
-        current->logger.write(sfh::LogSeverity::warning, "UI text hook staging failed");
+    auto& current = *context(value);
+    if (!current.pak_routes) return true;
+    if (!current.pak_routes->prepare(*current.bridge, current.gate)) {
+        current.story_hooks.reset();
+        current.pak_routes.reset();
+    } else if (!current.story_hooks->prepare()) {
+        current.story_hooks.reset();
     }
     return true;
 }
 
 bool production_prepare_punctuation(void* value) noexcept {
-    auto* current = context(value);
-    if (!current || !current->punctuation_hooks || !current->bridge) return true;
-    current->punctuation_hooks_prepared = current->punctuation_hooks->prepare(
-        *current->bridge, current->gate);
+    auto& current = *context(value);
+    if (!current.punctuation_hooks->prepare(*current.bridge, current.gate)) current.punctuation_hooks.reset();
+    if (!current.combat_hooks->prepare(*current.bridge, current.gate)) current.combat_hooks.reset();
+    return true;
+}
+
+bool production_prepare_ui_text(void* value) noexcept {
+    auto& current = *context(value);
+    if (!current.config->ui_text_localization_enabled()) return true;
+    try {
+        const auto path = dll_path();
+        if (!path) return true;
+        auto hook = std::make_unique<sfh::UiTextHookState>(
+            current.api, current.labels, path->parent_path(), current.config->ui_text_capture_enabled(),
+            current.locale_state.get(), current.locale_pak);
+        if (hook->prepare(*current.bridge, current.gate)) current.ui_text_hooks = std::move(hook);
+    } catch (...) {
+        current.logger.write(sfh::LogSeverity::warning, "UI text hook unavailable");
+    }
+    return true;
+}
+
+bool production_stage_font(void* value) noexcept {
+    auto& current = *context(value);
+    return current.window_hooks->stage(*current.transaction) && current.font_hooks->stage(*current.transaction);
+}
+
+bool production_stage_resource(void* value) noexcept {
+    auto& current = *context(value);
+    return !current.resource_hooks || current.resource_hooks->stage(*current.transaction);
+}
+
+bool stage_optional(ProductionContext& current, const auto& hook) noexcept {
+    if (!hook) return true;
+    auto& transaction = *current.transaction;
+    const auto checkpoint = transaction.checkpoint();
+    if (hook->stage(transaction)) return true;
+    if (transaction.rollback_to(checkpoint)) {
+        hook->retire_after_rollback();
+    } else {
+        bootstrap_cancelled.store(true, std::memory_order_release);
+    }
+    return false;
+}
+
+bool production_stage_spirit(void* value) noexcept {
+    auto& current = *context(value);
+    if (!stage_optional(current, current.spirit_hooks)) {
+        current.logger.write(sfh::LogSeverity::warning,
+                             "spirit name hook staging failed; continuing without spirit names");
+    }
+    return true;
+}
+
+bool production_stage_pak(void* value) noexcept {
+    auto& current = *context(value);
+    if (stage_optional(current, current.pak_routes)) {
+        stage_optional(current, current.story_hooks);
+    } else {
+        if (current.story_hooks) current.story_hooks->retire_after_rollback();
+        current.logger.write(sfh::LogSeverity::warning, "pak route staging failed");
+    }
+    return true;
+}
+
+bool production_stage_ui_text(void* value) noexcept {
+    auto& current = *context(value);
+    if (!stage_optional(current, current.ui_text_hooks)) {
+        current.logger.write(sfh::LogSeverity::warning, "UI text hook staging failed");
+    }
     return true;
 }
 
 bool production_stage_punctuation(void* value) noexcept {
-    auto* current = context(value);
-    if (!current || !current->punctuation_hooks || !current->punctuation_hooks_prepared ||
-        !current->transaction) {
-        return true;
-    }
-    if (!current->punctuation_hooks->stage(*current->transaction)) {
-        current->punctuation_hooks_prepared = false;
-    }
+    auto& current = *context(value);
+    stage_optional(current, current.punctuation_hooks);
+    if (!bootstrap_cancelled.load(std::memory_order_acquire)) stage_optional(current, current.combat_hooks);
     return true;
 }
 
@@ -688,12 +690,15 @@ bool production_wait_idle(void* value, DWORD timeout_ms, bool rollback_succeeded
     if (!current) return true;
     if (!current->gate.wait_idle(timeout_ms)) return false;
     if (!rollback_succeeded) return true;
-    if (current->punctuation_hooks) current->punctuation_hooks->retire_after_rollback();
-    if (current->pak_routes) current->pak_routes->retire_after_rollback();
-    if (current->resource_hooks) current->resource_hooks->retire_after_rollback();
-    if (current->spirit_hooks) current->spirit_hooks->retire_after_rollback();
     if (current->ui_text_hooks) current->ui_text_hooks->retire_after_rollback();
+    if (current->combat_hooks) current->combat_hooks->retire_after_rollback();
+    if (current->punctuation_hooks) current->punctuation_hooks->retire_after_rollback();
+    if (current->story_hooks) current->story_hooks->retire_after_rollback();
+    if (current->pak_routes) current->pak_routes->retire_after_rollback();
+    if (current->spirit_hooks) current->spirit_hooks->retire_after_rollback();
+    if (current->resource_hooks) current->resource_hooks->retire_after_rollback();
     if (current->font_hooks) current->font_hooks->retire_after_rollback();
+    if (current->window_hooks) current->window_hooks->retire_after_rollback();
     return !current->font_hooks || current->font_hooks->release_cached_proxies_after_idle();
 }
 

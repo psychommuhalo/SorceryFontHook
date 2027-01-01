@@ -62,6 +62,7 @@ struct UiFixture {
     std::filesystem::path directory = std::filesystem::temp_directory_path() /
         (L"sfh-ui-" + std::to_wstring(GetCurrentProcessId()));
     LocaleState locale{{}};
+    SharedDeallocHub labels;
     ObjcClass root = runtime.add_class("NSObject");
     ObjcClass strings = runtime.add_class("NSString", root);
     ObjcClass constants = runtime.add_class("NXConstantString", strings);
@@ -297,7 +298,7 @@ struct UiFixture {
     void install(LocaleMode start = LocaleMode::zh, bool capture = false) {
         locale.set_mode(start);
         write_dictionary(dictionary);
-        hooks.emplace(api, directory, capture, &locale);
+        hooks.emplace(api, labels, directory, capture, &locale, nullptr);
         SFH_REQUIRE(hooks->prepare(bridge, gate));
         SFH_REQUIRE(hooks->stage(transaction));
         transaction.commit();
@@ -323,10 +324,10 @@ struct UiFixture {
 
 SFH_TEST(ui_text_skips_missing_empty_and_damaged_dictionaries) {
     UiFixture f;
-    SFH_REQUIRE(!UiTextHookState(f.api, f.directory, false, nullptr).prepare(f.bridge, f.gate));
+    SFH_REQUIRE(!UiTextHookState(f.api, f.labels, f.directory, false, nullptr, {}).prepare(f.bridge, f.gate));
     for (auto tsv : {"", "unknown\tCancel\tOK", "exact\tCancel\tOK\\x", "exact\tCancel\tOK\nformat\tDAY %d"}) {
         f.write_dictionary(tsv);
-        SFH_REQUIRE(!UiTextHookState(f.api, f.directory, false, nullptr).prepare(f.bridge, f.gate));
+        SFH_REQUIRE(!UiTextHookState(f.api, f.labels, f.directory, false, nullptr, {}).prepare(f.bridge, f.gate));
     }
 }
 

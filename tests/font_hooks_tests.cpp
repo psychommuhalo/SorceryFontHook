@@ -1,3 +1,4 @@
+#include "sfh/dpi_window_hook.h"
 #include "sfh/font_hooks.h"
 #include "sfh/hook_slot.h"
 #include "sfh/objc_objects.h"
@@ -301,8 +302,12 @@ void add_lines(ObjcClass run, ObjcClass view) {
     method(rt.object_class(label.style), "alignment", "i8@0:4", [](ObjcId, Selector) { return alignment; });
 }
 
-void add_screen(ObjcClass view) {
+void add_screen(ObjcClass view, bool window_only) {
     auto& rt = runtime();
+    auto app = rt.add_class("AP_Window");
+    rt.objects[id(&window)] = app;
+    method(app, "update", "i8@0:4", [](ObjcId, Selector) { return 7; });
+    if (window_only) return;
     auto display = rt.add_class("UIScreen");
     rt.objects[id(&screen)] = display;
     rt.add_class_method(display, "mainScreen", callback_imp(+[](ObjcId, Selector) { return id(&screen); }), "@8@0:4");
@@ -313,11 +318,8 @@ void add_screen(ObjcClass view) {
         application_frame = frame;
         screen_scale = scale;
     });
-    auto app = rt.add_class("AP_Window");
-    rt.objects[id(&window)] = app;
     rt.objects[id(&mouse)] = rt.add_class("Real_UITouch");
     rt.objects[id(&map_view)] = rt.add_class("MapView");
-    method(app, "update", "i8@0:4", [](ObjcId, Selector) { return 7; });
     method(app, "mouseMoved:withEvent:", "v20@0:4{CGPoint=ff}8@16", [](ObjcId, Selector, Point p, ObjcId) { pointer = p; });
     method(rt.object_class(id(&mouse)), "setLocation:", "v16@0:4{CGPoint=ff}8", [](ObjcId, Selector, Point p) { pointer = p; });
     method(rt.object_class(id(&map_view)), "handleMouseWheelX:Y:mousePos:", "i24@0:4f8f12{CGPoint=ff}16",
@@ -434,7 +436,7 @@ void add_game(std::string_view mode) {
         rendered = t;
     });
     add_lines(run, view);
-    if (mode == "retina" || mode == "dpi_off") add_screen(view);
+    if (mode == "retina" || mode == "dpi_off" || mode == "locale") add_screen(view, mode == "locale");
 }
 
 ObjcId dynamic_run(std::u16string_view text, float space = 0, ObjcId receiver = font) {
@@ -480,11 +482,13 @@ void check_locale(LocaleState& locale) {
     SFH_REQUIRE(locale.generation() == generation + 1 && make_run(u"A") == font);
     first.run = mixed();
     SFH_REQUIRE(calls.empty());
+    send<int>(id(&window), "update");
     render(first.run, {.002f, 0, 0, -.002f, 0, .0048f});
     SFH_REQUIRE((calls == std::vector{1, 2}) && rendered.ty == .0048f);
     release(first.run);
     SFH_REQUIRE(locale.mode() == LocaleMode::zh && locale.generation() == generation + 2);
     run = mixed();
+    send<int>(id(&window), "update");
     render(run, {});
     render(run, {});
     SFH_REQUIRE((calls == std::vector{1, 2, -1, -2}));
@@ -992,11 +996,13 @@ SFH_TEST(font_hook_dynamic_runtime_child) {
     const auto config = settings(mode);
     HookGate gate;
     LocaleState locale({});
+    SharedDeallocHub labels;
+    DpiWindowHookState windows(api, config, &locale);
     const auto entry = rt.find_method(rt.object_class(font), rt.selector(run_name));
     const auto init = rt.find_method(rt.object_class(data), rt.selector(init_name));
     const auto original_init = init->implementation;
     if (mode == "failure") {
-        FontHookState invalid(api, config, proxies, cls);
+        FontHookState invalid(api, labels, windows, config, proxies, cls);
         const auto encoding = std::exchange(entry->encoding, "v8@0:4");
         SFH_REQUIRE(!invalid.prepare(bridge, gate));
         entry->encoding = encoding;
@@ -1005,7 +1011,7 @@ SFH_TEST(font_hook_dynamic_runtime_child) {
             return imp == callback_imp(&font_run_hook) ? nullptr : old;
         };
     }
-    FontHookState hooks(api, config, proxies, cls, nullptr, &locale);
+    FontHookState hooks(api, labels, windows, config, proxies, cls, nullptr, &locale);
     DynamicFontAtlasOptions options;
     options.primary.file = config_dir / L"font-shared/ChillDuanHeiSongPro_Regular.otf";
     options.calibration = DynamicFontCalibration{mode == "lcd" ? 50.f : 48.f, 0};
@@ -1024,14 +1030,17 @@ SFH_TEST(font_hook_dynamic_runtime_child) {
         atlas = created.get();
         SFH_REQUIRE(atlas && hooks.bind_dynamic_atlas("Baskerville", western, std::move(created)));
     }
+    SFH_REQUIRE(windows.prepare(bridge, gate));
     SFH_REQUIRE(hooks.prepare(bridge, gate));
     HookTransaction transaction(api);
+    SFH_REQUIRE(windows.stage(transaction));
     if (mode == "failure") {
         SFH_REQUIRE(!hooks.stage(transaction) && transaction.rollback());
         SFH_REQUIRE(entry->implementation == callback_imp(&original_run));
         SFH_REQUIRE(init->implementation == original_init);
         SFH_REQUIRE(make_run(u"丹") == font && delegates == 1);
         hooks.retire_after_rollback();
+        windows.retire_after_rollback();
         return;
     }
     SFH_REQUIRE(hooks.stage(transaction));
@@ -1059,6 +1068,7 @@ SFH_TEST(font_hook_dynamic_runtime_child) {
     gate.disable();
     SFH_REQUIRE(transaction.rollback() && gate.wait_idle(1000));
     hooks.retire_after_rollback();
+    windows.retire_after_rollback();
     SFH_REQUIRE(hooks.release_cached_proxies_after_idle());
     SFH_REQUIRE(entry->implementation == callback_imp(&original_run));
     SFH_REQUIRE(init->implementation == original_init);

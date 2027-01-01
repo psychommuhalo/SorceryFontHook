@@ -1,3 +1,4 @@
+#include "sfh/combat_hook.h"
 #include "sfh/punctuation_hook.h"
 #include "sfh/ui_text_hook.h"
 #include "test_framework.h"
@@ -49,6 +50,7 @@ struct Fixture {
         (L"sfh-report-" + std::to_wstring(GetCurrentProcessId()));
     RuntimeBridge bridge{api};
     HookGate gate;
+    SharedDeallocHub labels;
     HookTransaction transaction{api};
     LocaleState locale{{.initial_mode = LocaleMode::en}};
     Object english, chinese, pronouns, modifier_set;
@@ -302,16 +304,18 @@ struct Fixture {
             });
     }
 
-    void install(PunctuationHookState& hooks, UiTextHookState* ui = nullptr) {
+    void install(auto& hooks, UiTextHookState* ui = nullptr, CombatHookState* combat = nullptr) {
         SFH_REQUIRE(hooks.prepare(bridge, gate));
+        if (combat) SFH_REQUIRE(combat->prepare(bridge, gate));
         if (ui) SFH_REQUIRE(ui->prepare(bridge, gate));
         SFH_REQUIRE(hooks.stage(transaction));
+        if (combat) SFH_REQUIRE(combat->stage(transaction));
         if (ui) SFH_REQUIRE(ui->stage(transaction));
         transaction.commit();
         gate.enable();
     }
 
-    void retire(PunctuationHookState& hooks) {
+    void retire(auto& hooks) {
         gate.disable();
         SFH_REQUIRE(transaction.rollback());
         SFH_REQUIRE(gate.wait_idle(1000));
@@ -441,12 +445,11 @@ SFH_TEST(punctuation_hook_honors_developer_rule_settings) {
 
 SFH_TEST(punctuation_hook_language_hooks_work_with_combat_cleanup_off) {
     Fixture f;
-    PunctuationRules rules;
     std::string tsv = "gender\tword\ttranslation\r\nmale\this\t这位剑客的\r\nmale\thimself\t自己";
-    rules.combat_pronouns_tsv = tsv;
-    PunctuationHookState hooks(f.api, false, &f.locale, nullptr, rules);
+    PunctuationHookState hooks(f.api, false, &f.locale);
+    CombatHookState combat(f.api, &f.locale, nullptr, tsv);
     tsv.assign(tsv.size(), 'x');
-    f.install(hooks);
+    f.install(hooks, nullptr, &combat);
     const auto self = Fixture::id(f.generator_data.object);
     f.generator_data.dictionary = Fixture::id(f.chinese);
     const auto pronoun = [&](const char* word) { return f.send(self, "genderedPronoun:", f.text(word)); };
@@ -483,12 +486,13 @@ SFH_TEST(punctuation_hook_language_hooks_work_with_combat_cleanup_off) {
     append(".");
     SFH_REQUIRE(f.story == "刺客 DOP<i>.</i>.");
     f.retire(hooks);
+    combat.retire_after_rollback();
 }
 
 SFH_TEST(punctuation_combat_reload_switches_existing_battle_and_releases_tracking) {
     Fixture fixture;
     for (auto cls : {fixture.content_cls, fixture.chunk_cls}) cls->registered = false;
-    PunctuationHookState hooks(fixture.api, false, &fixture.locale);
+    CombatHookState hooks(fixture.api, &fixture.locale);
     fixture.install(hooks);
     SFH_REQUIRE(fixture.transaction.checkpoint() == 5);
     const auto battle = Fixture::id(fixture.battle.object);
@@ -556,8 +560,8 @@ SFH_TEST(punctuation_combat_reload_switches_existing_battle_and_releases_trackin
 
 SFH_TEST(punctuation_combat_report_replays_on_a_copy_and_releases_cached_generators) {
     Fixture fixture;
-    PunctuationHookState hooks(fixture.api, false, &fixture.locale);
-    UiTextHookState ui(fixture.api, fixture.report_directory, true, nullptr);
+    CombatHookState hooks(fixture.api, &fixture.locale);
+    UiTextHookState ui(fixture.api, fixture.labels, fixture.report_directory, true, nullptr, {});
     fixture.install(hooks, &ui);
     fixture.start_battle();
     SFH_REQUIRE(fixture.loads == 0 && fixture.shadow_inits == 0);
@@ -617,8 +621,8 @@ SFH_TEST(punctuation_combat_report_optional_abi_and_missing_gender) {
         fixture.generator_cls->ivars.erase("_playerIsFemale");
         for (auto cls : {fixture.generator_cls, fixture.content_cls})
             if (auto method = fixture.runtime.find_method(cls, fixture.runtime.selector(bad))) method->encoding = "invalid";
-        PunctuationHookState hooks(fixture.api, false, &fixture.locale);
-        UiTextHookState ui(fixture.api, fixture.report_directory, true, nullptr);
+        CombatHookState hooks(fixture.api, &fixture.locale);
+        UiTextHookState ui(fixture.api, fixture.labels, fixture.report_directory, true, nullptr, {});
         fixture.install(hooks, &ui);
         fixture.start_battle();
         fixture.require_report(!*bad);

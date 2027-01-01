@@ -1,11 +1,17 @@
 #pragma once
 #include <Windows.h>
 #include <cstdint>
-#include <filesystem>
 #include <memory>
-#include <string_view>
 
 namespace sfh {
+class Config;
+class ExternalResourceStore;
+class LocalePak;
+class LocaleState;
+class Logger;
+class PakRouteObserver;
+struct RuntimeApi;
+
 enum class BootstrapState : std::uint8_t {
     idle,
     starting,
@@ -24,6 +30,12 @@ bool shutdown_for_test(DWORD timeout_ms) noexcept;
 extern "C" BOOL WINAPI SorceryFontHook_ShutdownForTest() noexcept;
 
 namespace detail {
+std::unique_ptr<LocaleState> make_overlay_locale_state(
+    const Config& config, bool packed_locale, Logger* logger);
+std::unique_ptr<PakRouteObserver> make_pak_routes(
+    const RuntimeApi& api, const ExternalResourceStore& store, const LocaleState* locale_state,
+    Logger* logger, std::shared_ptr<const LocalePak> pak = {});
+
 enum class BootstrapConfig : std::uint8_t {
     invalid,
     delegate,
@@ -33,8 +45,7 @@ enum class BootstrapConfig : std::uint8_t {
 struct BootstrapActions {
     void* context{};
     BootstrapConfig (*load_config)(void*) noexcept{};
-    // The bootstrap core is mandatory: it must either stage both font and
-    // resource hooks or roll the whole transaction back.
+    // Window, font and resource hooks share the mandatory transaction.
     bool (*wait_runtime)(void*) noexcept{};
     bool (*pin_module)(void*) noexcept{};
     bool (*register_proxy)(void*) noexcept{};

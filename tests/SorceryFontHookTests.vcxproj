@@ -120,16 +120,26 @@
     <ClInclude Include="..\runtime\src\spirit_hook.h" />
     <ClInclude Include="..\runtime\include\sfh\ui_text_hook.h" />
     <ClInclude Include="..\runtime\include\sfh\hook_slot.h" />
+    <ClInclude Include="..\shared\include\sfh\locale_pak.h" />
+    <ClInclude Include="..\runtime\include\sfh\runtime_util.h" />
+    <ClInclude Include="..\runtime\include\sfh\combat_hook.h" />
+    <ClInclude Include="..\runtime\include\sfh\dpi_window_hook.h" />
+    <ClInclude Include="..\runtime\src\story_refresh_hook.h" />
+    <ClInclude Include="..\runtime\src\dice_hook.h" />
+    <ClInclude Include="..\runtime\src\outline_bold.h" />
+    <ClInclude Include="..\runtime\include\sfh\dynamic_font_atlas.h" />
+    <ClInclude Include="..\runtime\include\sfh\msdf_generator.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\shared\src\locale_pak.cpp" />
+    <ClCompile Include="..\runtime\src\dpi_window_hook.cpp" />
+    <ClCompile Include="..\runtime\src\story_refresh_hook.cpp" />
+    <ClCompile Include="..\runtime\src\combat_hook.cpp" />
     <ClCompile Include="..\runtime\src\atlas_image.cpp" />
     <ClCompile Include="..\runtime\src\dynamic_font_atlas.cpp" />
     <ClCompile Include="..\runtime\src\msdf_generator.cpp" />
     <ClCompile Include="..\runtime\src\outline_bold.cpp" />
-    <ClInclude Include="..\runtime\src\outline_bold.h" />
     <ClCompile Include="native\dynamic_font_atlas_tests.cpp" />
-    <ClInclude Include="..\runtime\include\sfh\dynamic_font_atlas.h" />
-    <ClInclude Include="..\runtime\include\sfh\msdf_generator.h" />
     <ClCompile Include="..\runtime\src\bootstrap.cpp" />
     <ClCompile Include="..\runtime\src\config.cpp" />
     <ClCompile Include="..\runtime\src\dllmain.cpp" />
@@ -178,7 +188,6 @@
     <ClCompile Include="..\runtime\src\spirit_hook.cpp" />
     <ClCompile Include="..\runtime\src\ui_text_hook.cpp" />
     <ClCompile Include="..\runtime\src\dice_hook.cpp" />
-    <ClInclude Include="..\runtime\src\dice_hook.h" />
     <ClCompile Include="bootstrap_tests.cpp" />
     <ClCompile Include="config_tests.cpp" />
     <ClCompile Include="font_shader_tests.cpp" />

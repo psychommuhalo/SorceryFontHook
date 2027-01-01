@@ -1,4 +1,5 @@
 #include "../runtime/src/pak_route_hook.h"
+#include "../runtime/src/story_refresh_hook.h"
 #include "sfh/hook_slot.h"
 #include "sfh/ui_text_hook.h"
 #include "test_framework.h"
@@ -124,8 +125,10 @@ struct Routes {
     RuntimeBridge bridge{api};
     HookGate gate;
     LocaleState locale{{}};
+    SharedDeallocHub labels;
     HookTransaction transaction{api};
     std::optional<PakRouteObserver> observer;
+    std::optional<StoryRefreshHook> story;
     Routes() {
         game = {};
         api.method_setImplementation = install;
@@ -173,8 +176,10 @@ struct Routes {
     void start(std::shared_ptr<const LocalePak> pak = {}, Logger* log = nullptr, UiTextHookState* ui = nullptr) {
         observer.emplace(api, game.root ? PakLocaleLoader{} : PakLocaleLoader{nullptr, loose}, &locale, log, std::move(pak));
         SFH_REQUIRE(observer->prepare(bridge, gate));
+        if (game.root) SFH_REQUIRE(story.emplace(*observer).prepare());
         if (ui) SFH_REQUIRE(ui->prepare(bridge, gate));
         SFH_REQUIRE(observer->stage(transaction));
+        if (story) SFH_REQUIRE(story->stage(transaction));
         if (ui) SFH_REQUIRE(ui->stage(transaction));
         transaction.commit();
         gate.enable();
@@ -183,6 +188,8 @@ struct Routes {
         gate.disable();
         SFH_REQUIRE(transaction.rollback() && gate.wait_idle(1000));
         if (ui) ui->retire_after_rollback();
+        if (story) story->retire_after_rollback();
+        story.reset();
         observer->retire_after_rollback();
         observer.reset();
     }
@@ -590,8 +597,9 @@ struct Story {
         setup_knot(routes.stub);
         setup_scene(routes.stub);
         game.original->text = en;
-        ui.emplace(routes.api, files.root, false, &locale);
-        routes.start(open_locale_pak(files.main), nullptr, &*ui);
+        const auto pak = open_locale_pak(files.main);
+        ui.emplace(routes.api, routes.labels, files.root, false, &locale, pak);
+        routes.start(pak, nullptr, &*ui);
         route("s1_stub.obb");
         SFH_REQUIRE(read("Sorcery1.json") == game.external);
         send<void>(game.root, "commonInitWithDictionary:", game.zh);

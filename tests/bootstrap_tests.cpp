@@ -7,12 +7,6 @@
 #include <string>
 #include <vector>
 
-namespace sfh::detail {
-std::unique_ptr<PakRouteObserver> make_pak_routes(
-    const RuntimeApi& api, const ExternalResourceStore& store,
-    const LocaleState* locale_state, Logger* logger);
-}
-
 namespace {
 enum class Event : std::uint8_t {
     config,

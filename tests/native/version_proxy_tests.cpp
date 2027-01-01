@@ -1,5 +1,7 @@
+#include "sfh/bootstrap.h"
 #include "sfh/config.h"
 #include "sfh/external_resource_store.h"
+#include "sfh/runtime_util.h"
 #include "../../runtime/src/pak_route_hook.h"
 #include "test_framework.h"
 
@@ -12,12 +14,6 @@
 #include <iterator>
 #include <string>
 #include <string_view>
-
-namespace sfh::detail {
-bool running_under_wine() noexcept;
-std::unique_ptr<LocaleState> make_overlay_locale_state(
-    const Config& config, bool packed_locale, Logger* logger);
-}
 
 namespace {
 constexpr std::array export_names{
