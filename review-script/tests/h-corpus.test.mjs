@@ -34,7 +34,7 @@ function openCorpus() {
   const physical = readdirSync(corpus, { recursive: true, withFileTypes: true })
     .filter(entry => entry.isFile() && entry.name.toLowerCase().endsWith('.json'))
     .map(entry => path.relative(corpus, path.join(entry.parentPath, entry.name)).split(path.sep).join('/')).sort();
-  const logical = new Map();
+  const files = [];
   let nextRow = 0;
   physical.forEach((name, index) => {
     const match = shardName.exec(name);
@@ -42,14 +42,13 @@ function openCorpus() {
     const rows = JSON.parse(readFileSync(path.join(corpus, name), 'utf8').replace(/^\uFEFF/, ''));
     assert.ok(Array.isArray(rows), name);
     // Match GET /files/<id>/translation: no injected path or occurrence fields.
-    add(logical, route, { name, id: index + 1, route, part: Number(match?.[2] || 0),
+    files.push({ name, id: index + 1, route, part: Number(match?.[2] || 0),
       total: Number(match?.[3] || 0), rows: rows.map(row => ({ ...row, id: ++nextRow })) });
   });
   const canonical = [];
   const incomplete = [];
-  for (const [name, files] of logical) {
-    const generations = new Map();
-    for (const file of files) add(generations, file.total, file);
+  for (const [name, group] of Map.groupBy(files, file => file.route)) {
+    const generations = Map.groupBy(group, file => file.total);
     const complete = [...generations].filter(([total, parts]) => total === 0
       ? parts.length === 1 : parts.length === total && new Set(parts.map(part => part.part)).size === total
         && parts.every(part => part.part >= 1 && part.part <= total));
@@ -103,19 +102,7 @@ function skeletonScope(root, member, sourceAddress) {
   return contains({ scope: '', path: stem, window }, { scope: '', path: memberPath });
 }
 
-function sharedCallSlot(root, member, tokens) {
-  const block = /^(?:BB\.|buildingBlocks\.)([^.[\]]+)/.exec(member.key)?.[1];
-  if (!block) return false;
-  return contextOf(root).split(/\r?\n/).some(line => {
-    const [token, expression] = line.split(/\s+=\s+/, 2);
-    return tokens.includes(token) && expression && (
-      [...expression.matchAll(/\{BuildingBlock:([^}]+)\}/g)].some(match => match[1] === block)
-      || [...expression.matchAll(/\b([A-Za-z_]\w*)\([^)]*\)/g)].some(match => match[1] === block));
-  });
-}
-
-// Mutate only the selected API row, then require the visible text to match
-// after restoring the text at the marker. Equal text elsewhere is immaterial.
+// Substitute one occurrence and restore it before checking any other row.
 function probeOccurrence(rows, index, row, sentence, target) {
   const marker = `验字标记${row.id}验字标记`;
   const original = row.translation;
@@ -146,52 +133,36 @@ function fixedGapWitness(row, tree) {
   const owners = [...(tree?.views.values() || [])].filter(view => view.fixedRows?.some(member => member.id === row.id));
   if (owners.length !== 1) return null;
   const [view] = owners;
-  if (sentences.approvedEmpty(view.row)) return { gap: '', owner: view.row.key };
-  const display = view.displayTemplate;
+  if (sentences.approvedEmpty(view.row)) return true;
   const sourceGaps = tokenGaps(view.sourceTemplate).filter(item => item.gap.trim() === row.original.trim());
   if (sourceGaps.length !== 1) return null;
   const [{ left, right }] = sourceGaps;
-  const targetGaps = tokenGaps(display);
+  const targetGaps = tokenGaps(view.displayTemplate);
   const matchingGap = targetGaps.find(item => item.left === left && item.right === right);
-  if (matchingGap && deletionSpace.test(matchingGap.gap)) {
-    return { left, right, gap: matchingGap.gap, owner: view.row.key };
-  }
-  if (!view.targetTemplate) return null;
+  if (matchingGap && deletionSpace.test(matchingGap.gap)) return true;
+  if (!view.targetTemplate) return false;
   const original = clean(row.original);
-  if (matchingGap && clean(matchingGap.gap) === original
-      && /(?:^|\/)FightScenes\//i.test(row.logicalRoute)) {
+  if (matchingGap && clean(matchingGap.gap) === original && /(?:^|\/)FightScenes\//i.test(row.logicalRoute)) {
     return { owner: view.row.key, residual: matchingGap.gap };
   }
-  if (original && !targetGaps.some(item => clean(item.gap).includes(original))) {
-    return { left, right, gap: matchingGap?.gap ?? '', owner: view.row.key };
-  }
-  return null;
+  return original && !targetGaps.some(item => clean(item.gap).includes(original));
 }
 
 const runtimeReferences = /\{BuildingBlock:[^{}]+\}|\b[A-Za-z_]\w*\((?:…|\.\.\.)?\)|\[(?:The monster(?:'s)?|MONSTER TEXT|PLAYER TEXT)\]|〔动态片段〕/gi;
 const hasChinese = value => han.test((value || '').replace(/⟦[^⟧]+⟧/g, '').replace(runtimeReferences, ''));
 
-const tally = () => ({ total: 0, passed: 0, failures: {} });
-function record(bucket, reason, sample) {
-  bucket.total += 1;
-  if (!reason) { bucket.passed += 1; return; }
-  bucket.failures[reason] ??= { count: 0, examples: [] };
-  const entry = bucket.failures[reason];
-  entry.count += 1;
-  if (entry.examples.length < 4) entry.examples.push(sample);
+const thresholds = { ownerPlainFiles: 0.99, ownerNoInventory: 0.99, nested: 0.98,
+  ownerQualifiedRoute: 1, ownerResolvable: 1, dynamicContext: 1, dynamicSlots: 1,
+  empty: 1, pureTokens: 1, pureTokenOrder: 1, englishFlow: 1, chineseFlow: 1 };
+function metrics() {
+  return Object.fromEntries([...Object.keys(thresholds), 'owner', 'ownerVisible', 'nestedIndex'].map(key => [key, { total: 0, missed: 0 }]));
 }
-
-const metrics = () => ({ owner: tally(), ownerQualified: tally(), ownerQualifiedRoute: tally(),
-  englishFlow: tally(), chineseFlow: tally(),
-  ownerSkeleton: tally(), ownerNoInventory: tally(),
-  ownerPlainFiles: tally(), ownerShards: tally(), ownerResolvable: tally(), ownerRows: tally(), ownerVisible: tally(),
-  nested: tally(), nestedIndex: tally(), parentToChild: tally(), childToParent: tally(), nestedAncestors: 0,
-  dynamicContext: tally(), dynamicAuthored: tally(), dynamicUntranslated: tally(), dynamicUntranslatedRows: [],
-  dynamicOtherTargets: tally(), dynamicSlots: tally(), empty: tally(), emptyStage9: tally(),
-  emptyBranches: tally(), emptyApprovalStages: tally(), emptyFixedGaps: [], retainedFightEnglish: [],
-  pureTokens: tally(), pureTokenOrder: tally(), pureTokensWithChineseEvidence: tally(),
-  pureTokenChineseVisible: tally(), pureTokenOutcomes: {},
-  pureTokensWithoutDirectChineseEvidence: 0, pureTokensDisabled: 0, emptyByStage: {} });
+function check(bucket, valid, sample) {
+  bucket.total++;
+  if (valid) return;
+  bucket.missed++;
+  bucket.firstFailure ??= sample;
+}
 
 function templateTree(sentence) {
   const edges = new Set();
@@ -208,115 +179,72 @@ function templateTree(sentence) {
   return { edges, views };
 }
 
-function inspectRows(rows, logicalRoute, stats, allSkeletons, options = {}) {
+function inspectRows(rows, logicalRoute, stats, options = {}) {
   const index = sentences.buildFastIndex(rows);
   const templates = rows.filter(isTemplate);
-  const byKey = new Map();
-  const bySkeleton = new Map();
-  const addresses = new Map();
-  const byAddress = new Map();
-  for (const row of templates) {
-    add(byKey, row.key, row);
-    add(bySkeleton, clean(row.original), row);
-    const anchor = address(row);
-    if (!anchor) continue;
-    addresses.set(row, anchor);
-    add(byAddress, JSON.stringify([anchor.scope, ...anchor.path]), row);
-  }
-
+  const byKey = Map.groupBy(templates, row => row.key);
+  const bySkeleton = Map.groupBy(templates, row => clean(row.original));
+  const addresses = new Map(templates.map(row => [row, address(row)]).filter(([, anchor]) => anchor));
+  const keyOf = ({ scope, path }) => JSON.stringify([scope, ...path]);
+  const byAddress = Map.groupBy(addresses.keys(), row => keyOf(addresses.get(row)));
   const expectedMembers = new Map();
-  const expectedOwners = new Map();
   for (const row of rows) {
-    const labels = ownerLabels(row);
-    if (!labels.length) continue;
-    let misses = 0;
-    const observed = index.exactCompactOwners.get(row) || new Set();
-    for (const label of labels) {
-      // Older exports append ::original to the key. The logical route is
-      // the first field for both formats, regardless of the shard generation.
-      const [routeField, keyField, ...originalFields] = label.split('::');
-      const qualified = keyField !== undefined;
-      const taggedRoute = qualified ? routeField.replaceAll('\\', '/').toLowerCase() : '';
-      const taggedOriginal = originalFields.length ? clean(originalFields.join('::')) : null;
-      const candidates = (byKey.get(qualified ? keyField.trim() : label) || [])
-        .filter(root => taggedOriginal === null || clean(root.original) === taggedOriginal);
-      const skeleton = clean(label);
-      const localSkeletons = qualified ? [] : bySkeleton.get(skeleton) || [];
-      const slots = slotLabels(row);
-      const matches = candidates.length || qualified ? candidates : localSkeletons
-        .filter(root => slots.some(token => tokensIn(root.original).includes(token)) && skeletonScope(root, row, addresses.get(root)));
-      const usable = matches.filter(root => root.id !== row.id);
+    for (const label of ownerLabels(row)) {
+      const [path, key, ...original] = label.split('::');
+      const route = path.replaceAll('\\', '/').toLowerCase();
       const file = logicalRoute.toLowerCase();
-      const foreign = qualified && file !== taggedRoute && !file.endsWith(`/${taggedRoute}`);
-      const reason = foreign ? 'foreign-route'
-        : usable.length > 1 ? 'ambiguous-input-owner'
-          : !usable.length ? localSkeletons.some(root => sharedCallSlot(root, row, slots)) ? 'shared-call-slot'
-            : localSkeletons.length ? 'local-skeleton-without-occurrence-proof'
-            : !qualified && allSkeletons.has(skeleton) ? 'skeleton-in-another-route' : 'missing-input-owner'
-            : !observed.has(usable[0]) ? 'index-missed-owner' : '';
-      const sample = { file: logicalRoute, key: row.key, owner: label };
-      if (options.noInventory) { record(stats.ownerNoInventory, reason, sample); continue; }
-      record(stats.owner, reason, sample);
-      if (reason) misses += 1;
-      record(qualified ? stats.ownerQualified : stats.ownerSkeleton, reason, sample);
-      if (qualified) record(stats.ownerQualifiedRoute, foreign ? 'foreign-route' : '', { ...sample, taggedRoute });
-      record(options.sharded ? stats.ownerShards : stats.ownerPlainFiles, reason, sample);
-      if (usable.length === 1 && !(qualified && reason === 'foreign-route')) {
-        if (!qualified) {
-          assert.ok(owner.compactOwnedBy(row, usable[0], [...new Set([...candidates, ...localSkeletons])]),
-            `${logicalRoute} ${row.key}: writeback missed ${usable[0].key}`);
-        }
-        record(stats.ownerResolvable, reason, sample);
-        add(expectedMembers, usable[0], row);
-        add(expectedOwners, row, usable[0]);
-      }
+      const local = key === undefined || file === route || file.endsWith('/' + route);
+      const candidates = (byKey.get(key?.trim() ?? label) || [])
+        .filter(root => !original.length || clean(root.original) === clean(original.join('::')));
+      const skeletons = key === undefined ? bySkeleton.get(clean(label)) || [] : [];
+      const slots = slotLabels(row);
+      const matches = candidates.length || key !== undefined ? candidates : skeletons.filter(root =>
+        slots.some(token => tokensIn(root.original).includes(token)) && skeletonScope(root, row, addresses.get(root)));
+      const usable = matches.filter(root => root.id !== row.id);
+      const exact = local && usable.length === 1;
+      const found = exact && index.exactCompactOwners.get(row)?.has(usable[0]);
+      const sample = { file, key: row.key, owner: label };
+      if (!options.sharded) check(options.noInventory ? stats.ownerNoInventory : stats.ownerPlainFiles, found, sample);
+      if (options.noInventory) continue;
+      check(stats.owner, found, sample);
+      if (key !== undefined) check(stats.ownerQualifiedRoute, local, sample);
+      if (!exact) continue;
+      if (key === undefined) assert.ok(owner.compactOwnedBy(row, usable[0], [...new Set([...candidates, ...skeletons])]), row.key);
+      check(stats.ownerResolvable, found, sample);
+      add(expectedMembers, usable[0], row);
     }
-    if (!options.noInventory) record(stats.ownerRows, misses ? 'one-or-more-claims-missed' : '', { file: logicalRoute, key: row.key });
   }
   if (options.noInventory) return;
 
   const rebuilt = new Map();
-  const current = row => {
-    if (!rebuilt.has(row)) {
-      // An earlier click can cache an enclosing sentence for this row. Each
-      // measured click has to resolve independently in its own direction.
-      index.rendered.delete(row);
-      rebuilt.set(row, sentences.rebuildCurrent(rows, row, { fastIndex: index }));
-    }
-    return rebuilt.get(row);
-  };
-  const treeCache = new WeakMap();
-  const treeFor = sentence => {
-    if (!sentence) return null;
-    if (!treeCache.has(sentence)) treeCache.set(sentence, templateTree(sentence));
-    return treeCache.get(sentence);
-  };
+  function current(row) {
+    if (rebuilt.has(row)) return rebuilt.get(row);
+    // Resolve each click independently of any previously cached enclosing view.
+    index.rendered.delete(row);
+    const sentence = sentences.rebuildCurrent(rows, row, { fastIndex: index });
+    rebuilt.set(row, sentence);
+    return sentence;
+  }
   for (const [child, childAddress] of addresses) {
     let closest = [];
     for (let length = childAddress.path.length - 1; length > 0; length--) {
-      const sameDepth = (byAddress.get(JSON.stringify([childAddress.scope, ...childAddress.path.slice(0, length)])) || [])
-        .filter(parent => contains(addresses.get(parent), childAddress));
-      if (sameDepth.length && !closest.length) closest = sameDepth;
-      stats.nestedAncestors += sameDepth.length;
+      const key = keyOf({ scope: childAddress.scope, path: childAddress.path.slice(0, length) });
+      closest = (byAddress.get(key) || []).filter(parent => contains(addresses.get(parent), childAddress));
+      if (closest.length) break;
     }
     if (!closest.length) continue;
-    if (closest.length !== 1) {
-      record(stats.nested, 'ambiguous-input-parent', { file: logicalRoute, child: child.key, parents: closest.map(parent => parent.key) });
-      continue;
-    }
     const [parent] = closest;
     const sample = { file: logicalRoute, parent: parent.key, child: child.key };
     const edge = `${parent.id}/${child.id}`;
-    const selectedParent = treeFor(current(parent))?.edges.has(edge);
-    const selectedChild = treeFor(current(child))?.edges.has(edge);
-    record(stats.parentToChild, selectedParent ? '' : 'edge-missing', sample);
-    record(stats.childToParent, selectedChild ? '' : 'edge-missing', sample);
-    record(stats.nestedIndex, index.compactGroups.has(parent) && index.compactGroups.get(parent) === index.compactGroups.get(child)
-      ? '' : 'different-compact-groups', sample);
-    record(stats.nested, selectedParent && selectedChild ? '' : !selectedParent && !selectedChild ? 'both-directions-missing'
-      : selectedParent ? 'child-to-parent-missing' : 'parent-to-child-missing', sample);
+    const linked = row => templateTree(current(row)).edges.has(edge);
+    check(stats.nestedIndex, index.compactGroups.has(parent) && index.compactGroups.get(parent) === index.compactGroups.get(child), sample);
+    check(stats.nested, [parent, child].map(linked).every(Boolean) && closest.length === 1, sample);
   }
 
+  for (const [root, members] of expectedMembers) {
+    const visible = new Set(current(root)?.rows.map(row => row.id));
+    for (const member of members) check(stats.ownerVisible, visible.has(root.id) && visible.has(member.id), member.key);
+  }
   const checked = new Set();
   for (const root of templates) {
     const sentence = current(root);
@@ -325,25 +253,8 @@ function inspectRows(rows, logicalRoute, stats, allSkeletons, options = {}) {
     const model = flow.templateCompleteText(sentence);
     const complete = sentences.completeSentenceView(sentence);
     for (const language of ['english', 'chinese']) {
-      const rendered = model?.[language]?.trim();
-      const expected = complete[language].trim();
-      let offset = 0;
-      if (rendered !== expected) {
-        while (offset < expected.length && expected[offset] === rendered?.[offset]) offset++;
-      }
-      record(stats[`${language}Flow`], rendered === expected ? '' : 'flow-text-mismatch',
-        { file: logicalRoute, key: sentence.row.key, expected: expected.slice(offset, offset + 32),
-          rendered: rendered?.slice(offset, offset + 32) });
+      check(stats[language + 'Flow'], model?.[language]?.trim() === complete[language].trim(), sentence.row.key);
     }
-  }
-
-  const memberCache = new WeakMap();
-  for (const [member, owners] of expectedOwners) for (const root of owners) {
-    const sentence = current(root);
-    if (sentence && !memberCache.has(sentence)) memberCache.set(sentence, new Set(sentence.rows.map(row => row.id)));
-    const members = sentence && memberCache.get(sentence);
-    record(stats.ownerVisible, members?.has(root.id) && members.has(member.id) ? '' : 'owner-view-missed-member',
-      { file: logicalRoute, key: member.key, owner: root.key });
   }
 
   for (const row of rows) {
@@ -355,56 +266,41 @@ function inspectRows(rows, logicalRoute, stats, allSkeletons, options = {}) {
     const dynamic = context.includes('〔动态片段〕');
     const pure = isTemplate(row) && tokensIn(target).length > 0
       && deletionSpace.test(target.replace(/⟦[^⟧]+⟧/g, ''));
-    if (pure && stage < 0) stats.pureTokensDisabled += 1;
     const activePure = pure && (approved || (stage === 0 && target.trim() !== row.original.trim()));
     if (!dynamic && !empty && !activePure) continue;
     const sentence = current(row);
-    const shown = sentences.completeSentenceView(sentence).chinese;
+    const preview = sentences.completeSentenceView(sentence);
+    const shown = preview.chinese;
     const member = sentence?.rows?.some(item => item.id === row.id);
     const sample = { file: logicalRoute, key: row.key, stage };
 
     if (dynamic) {
       const usesTarget = stage >= 0 && (approved || (target.trim() && target.trim() !== row.original.trim()));
-      const authoredChinese = usesTarget && han.test(target.replace(/⟦[^⟧]+⟧/g, ''));
       const ownText = usesTarget ? (empty ? '' : target) : row.original;
       const template = isTemplate(row);
       const probe = member && probeOccurrence(rows, index, row, sentence, marker => template ? marker + target : marker);
       const matchesDisplay = probe && (template
         ? probe('') === shown.trim()
         : [ownText, ownText.trim()].some(value => probe(value) === shown.trim()));
-      const reason = !member ? 'active-row-absent' : !probe ? 'occurrence-not-visible'
-        : !matchesDisplay ? usesTarget ? 'authored-target-missing' : 'source-branch-missing' : '';
-      record(stats.dynamicContext, reason, sample);
-      record(authoredChinese ? stats.dynamicAuthored : usesTarget ? stats.dynamicOtherTargets : stats.dynamicUntranslated,
-        reason, sample);
-      if (!usesTarget) stats.dynamicUntranslatedRows.push({ ...sample, source: row.original, result: reason || 'source-branch-visible' });
+      check(stats.dynamicContext, matchesDisplay, sample);
       for (const match of context.matchAll(/^\s*(⟦[^⟧]+⟧)[ \t]*=[ \t]*〔动态片段〕[ \t]*\r?$/gm)) {
         const actual = (sentences.parseRowContext(row).slots || []).find(slot => slot.token === match[1]);
-        record(stats.dynamicSlots, actual?.dynamicPlaceholder ? '' : 'placeholder-not-parsed', { ...sample, token: match[1] });
+        check(stats.dynamicSlots, actual?.dynamicPlaceholder, { ...sample, token: match[1] });
       }
     }
     if (empty) {
-      const bucket = stats.emptyByStage[stage] ??= tally();
       const branch = sentence?.row?.id !== row.id;
       const probe = member && branch && probeOccurrence(rows, index, row, sentence, marker => marker);
-      const gap = member && branch && !probe && fixedGapWitness(row, treeFor(sentence));
+      const gap = member && branch && !probe && fixedGapWitness(row, templateTree(sentence));
       if (gap?.residual) {
-        const preview = sentences.completeSentenceView(sentence);
         assert.ok(preview.chinese.includes(gap.residual), gap.owner);
         assert.equal(preview.warning?.reason, 'untranslated_fight_english', gap.owner);
-        stats.retainedFightEnglish.push({ ...sample, ...gap });
         continue;
       }
-      if (gap) stats.emptyFixedGaps.push({ ...sample, ...gap, shown });
-      const reason = !member ? 'active-row-absent' : !branch ? shown === '' ? '' : 'nonempty-target'
-        : gap ? '' : !probe ? 'occurrence-not-visible' : probe('') === shown.trim() ? ''
-          : [row.original, row.original.trim()].some(value => probe(value) === shown.trim())
-            ? 'source-retained-at-occurrence' : 'deletion-not-proven';
-      record(stats.empty, reason, sample);
-      record(bucket, reason, sample);
-      record(stage === 9 ? stats.emptyStage9 : stats.emptyApprovalStages, reason, sample);
-      if (branch) record(stats.emptyBranches, reason, sample);
+      const deleted = branch ? gap || (probe && probe('') === shown.trim()) : shown === '';
+      check(stats.empty, member && deleted, sample);
     }
+
     if (activePure) {
       const expected = new Set(tokensIn(row.original));
       const order = tokensIn(target);
@@ -412,8 +308,7 @@ function inspectRows(rows, logicalRoute, stats, allSkeletons, options = {}) {
         && slotLabels(memberRow).some(token => order.includes(token)));
       const valid = order.length === new Set(order).size && order.every(token => expected.has(token))
         && (approved || order.length === expected.size);
-      if (!available.length) stats.pureTokensWithoutDirectChineseEvidence += 1;
-      const view = treeFor(sentence)?.views.get(row.id);
+      const view = templateTree(sentence)?.views.get(row.id);
       const expanded = view === sentence ? shown : view?.chineseComplete?.trim();
       const visible = view && (view === sentence || (expanded && shown.includes(expanded)));
       const bindings = (view?.slotBindings || []).filter(binding => order.includes(binding.token));
@@ -432,81 +327,51 @@ function inspectRows(rows, logicalRoute, stats, allSkeletons, options = {}) {
         return expression && expanded?.includes(expression);
       });
       const visibleChinese = visible && hasChinese(expanded);
-      const reason = !valid ? 'invalid-input-skeleton' : !member ? 'active-row-absent'
-        : !visible ? 'template-expansion-not-visible'
-          : available.length && !authoredLeafVisible ? 'authored-Chinese-missing'
-            : !visibleChinese && bindings.some(binding => hasChinese(binding.targetExpression)) ? 'authored-Chinese-missing'
-              : !visibleChinese && runtime.length && !runtimeVisible ? 'runtime-reference-not-visible'
-                : !visibleChinese && !runtimeVisible && !sourceVisible ? 'template-expansion-not-visible' : '';
-      const outcome = reason || (visibleChinese ? 'Chinese-visible' : runtimeVisible ? 'runtime-reference-visible' : 'no-Chinese-input');
+      const hasAuthoredText = available.length || bindings.some(binding => hasChinese(binding.targetExpression));
+      const content = visibleChinese || (!hasAuthoredText && (runtime.length ? runtimeVisible : sourceVisible));
+      check(stats.pureTokens, valid && member && visible && content && (!available.length || authoredLeafVisible), sample);
       const used = tokensIn(view?.targetTemplate ?? view?.templateTranslation ?? '');
-      record(stats.pureTokenOrder, !valid ? 'invalid-input-skeleton' : !view ? 'template-view-missing'
-        : used.join('') !== order.join('') ? 'authored-order-missing' : '', { ...sample, expected: order, shown: used });
-      record(stats.pureTokens, reason, sample);
-      record(stats.pureTokenChineseVisible, reason || (visibleChinese ? '' : outcome), sample);
-      const classified = stats.pureTokenOutcomes[outcome] ??= { ...tally(), examples: [] };
-      record(classified, reason, sample);
-      if (classified.examples.length < 4) classified.examples.push({ ...sample, shown: expanded });
-      if (available.length) record(stats.pureTokensWithChineseEvidence, reason, sample);
+      check(stats.pureTokenOrder, valid && view && used.join('') === order.join(''), sample);
     }
   }
 }
 
-async function scan(groups, stats, allFiles, allSkeletons) {
+async function scan(groups, stats, allFiles) {
   let rowsRead = 0;
   for (const group of groups) {
-    const first = group[0];
-    const fileStrings = async id => {
-      const file = group.find(item => item.id === id);
-      assert.ok(file, `unrelated API file requested: ${id}`);
-      return file.rows;
-    };
+    const [first] = group;
+    const fileStrings = id => group.find(item => item.id === id).rows;
+    const load = (file, files) => routes.loadFileGroup({ fileStrings }, file.id, file.rows, files, { schedule: queueMicrotask });
+    const expected = group.toSorted((left, right) => left.part - right.part)
+      .flatMap(file => file.rows.map((row, index) => [row.id, file.id, index, file.name, file.route]));
     let primary;
     for (const selected of group) {
-      const joined = await routes.loadFileGroup({ fileStrings }, selected.id, selected.rows, allFiles,
-        { schedule: queueMicrotask });
-      const expected = group.slice().sort((left, right) => left.part - right.part)
-        .flatMap(file => file.rows.map((row, index) => [row.id, file.id, index, file.name, file.route]));
+      const joined = await load(selected, allFiles);
       assert.deepEqual(joined.map(row => [row.id, row.__fileId, row.__rowIndex, row.__file, row.logicalRoute]), expected, selected.name);
       primary ??= joined;
     }
     rowsRead += primary.length;
-    try { inspectRows(primary, first.route, stats, allSkeletons, { sharded: !!first.total }); }
-    catch (error) { throw new Error(`while scanning ${first.name}`, { cause: error }); }
-    if (!first.total) {
-      const withoutList = await routes.loadFileGroup({ fileStrings }, first.id, first.rows, [], { schedule: queueMicrotask });
-      inspectRows(withoutList, first.route, stats, allSkeletons, { noInventory: true });
-    }
+    inspectRows(primary, first.route, stats, { sharded: !!first.total });
+    if (!first.total) inspectRows(await load(first, []), first.route, stats, { noInventory: true });
   }
   return rowsRead;
 }
 
-test('template corpus through single-file and sharded ParaTranz API responses',
+test('ParaTranz corpus preserves ownership, nesting, bilingual flow, dynamic slots, deletions and token order',
   { skip: !override && !existsSync(corpus) ? 'checkout has no utf8/模版句 corpus' : false }, async t => {
     const { physical, canonical, incomplete } = openCorpus();
     assert.ok(physical.length > 0, corpus);
     const files = [...canonical, ...incomplete].flat();
-    const allSkeletons = new Set(canonical.flatMap(group => group.flatMap(file => file.rows
-      .filter(isTemplate).map(row => clean(row.original)))));
     const current = metrics();
     const stale = metrics();
-    const rows = await scan(canonical, current, files, allSkeletons);
-    const staleRows = await scan(incomplete, stale, files, allSkeletons);
-    const census = { physicalFiles: physical.length, logicalFiles: canonical.length,
-      ordinaryFiles: canonical.filter(group => !group[0].total).length, canonicalRows: rows,
-      incompleteFiles: incomplete.flat().map(file => file.name), incompleteRows: staleRows };
-    t.diagnostic(`INPUT ${JSON.stringify(census)}`);
-    for (const [metric, value] of Object.entries(current)) t.diagnostic(`CANONICAL ${metric} ${JSON.stringify(value)}`);
-    if (incomplete.length) for (const metric of ['owner', 'ownerQualifiedRoute', 'nested', 'dynamicContext', 'empty', 'pureTokens', 'pureTokenOutcomes']) {
-      t.diagnostic(`INCOMPLETE ${metric} ${JSON.stringify(stale[metric])}`);
+    const rows = await scan(canonical, current, files);
+    const staleRows = await scan(incomplete, stale, files);
+    t.diagnostic(JSON.stringify({ physicalFiles: physical.length, canonicalRows: rows, incompleteRows: staleRows }));
+    for (const name of ['ownerQualifiedRoute', 'ownerResolvable']) assert.equal(stale[name].missed, 0, name);
+    assert.ok(current.owner.total);
+    for (const name of Object.keys(current)) {
+      const { total, missed, firstFailure } = current[name];
+      t.diagnostic(name + ' ' + (total - missed) + '/' + total);
+      if (name in thresholds) assert.ok((total - missed) / total >= thresholds[name], name + ' ' + JSON.stringify(firstFailure));
     }
-    assert.ok(current.owner.total && current.nested.total && current.dynamicContext.total
-      && current.empty.total && current.pureTokens.total, 'all five denominators must be populated');
-    assert.equal(stale.ownerQualifiedRoute.passed, stale.ownerQualifiedRoute.total, 'incomplete export logical owner routes');
-    assert.equal(stale.ownerResolvable.passed, stale.ownerResolvable.total, 'incomplete export exact owner bindings');
-    const thresholds = { ownerPlainFiles: 0.99, ownerNoInventory: 0.99, ownerQualifiedRoute: 1, ownerResolvable: 1, nested: 0.98,
-      dynamicContext: 1, dynamicSlots: 1, empty: 1, pureTokens: 1, pureTokenOrder: 1, englishFlow: 1, chineseFlow: 1 };
-    const missed = Object.entries(thresholds).filter(([metric, threshold]) =>
-      !(current[metric].passed / current[metric].total >= threshold));
-    assert.deepEqual(missed.map(([metric]) => `${metric} ${current[metric].passed}/${current[metric].total}`), []);
   });

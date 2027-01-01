@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
 import test from 'node:test';
 
-const require = createRequire(import.meta.url);
-const { copyAnchoredSentence, normalizeSmartPaste, reverseMapInput } = require('../userscript/49-writeback.js');
+import batchImport from '../userscript/48-batch-import.js';
+import routes from '../userscript/25-routes.js';
+import sentences from '../userscript/30-sentences.js';
+import writeback from '../userscript/49-writeback.js';
+import exporter from '../userscript/48-export.js';
+
+const { copyAnchoredSentence, normalizeSmartPaste, reverseMapInput } = writeback;
 
 function fixture() {
   const row = (id, key, original, translation) => ({ id, key, original, translation, __fileId: 1, __rowIndex: id });
@@ -19,85 +23,57 @@ function fixture() {
   const sequence = (children, metadata) => ({ type: 'sequence', children, ...metadata });
   const choice = (...options) => ({ type: 'choice', options: options.map(option => sequence(option)) });
   const slot = (ownerRow, slotToken, slotIndex, content) => sequence([content], { ownerRow, slotToken, slotIndex });
+  const option = row => [text(row.translation, { row, occurrence: 0 })];
+  const nested = slot(child, inner, 0, choice(option(leaf), option(identical)));
+  const body = sequence([text('子句'), nested], { ownerRow: child });
   const chinese = sequence([
-    text('开头'),
-    slot(root, first, 0, choice([
-      sequence([text('子句'), slot(child, inner, 0, choice([
-        text(leaf.translation, { row: leaf, occurrence: 0 }),
-      ], [text(identical.translation, { row: identical, occurrence: 0 })]))], { ownerRow: child }),
-    ], [text('[保留]')])),
-    slot(root, second, 1, choice([text(other.translation, { row: other, occurrence: 0 })], [])),
+    text('开头'), slot(root, first, 0, choice([body], [text('[保留]')])), slot(root, second, 1, choice(option(other), [])),
   ], { ownerRow: root });
   const rows = [root, child, leaf, other, identical];
   const sentence = { row: root, rows, kind: 'template', version: 1, sentenceAST: { english: chinese, chinese } };
-  return { sentence, rows, first, second, inner };
+  const paste = (input, options, source = rows) => reverseMapInput(sentence, source, input, 'complete', options);
+  return { sentence, rows, first, second, inner, paste, nested };
 }
 
-test('numbered clipboard text round trips into the exact nested owner and duplicate-text rows', () => {
-  const { sentence, rows, first, second, inner } = fixture();
+test('numbered and plain edits preserve nested owners and detect replaced duplicate rows', () => {
+  const { sentence, paste, first, second, inner, rows } = fixture();
   const copy = copyAnchoredSentence(sentence);
   assert.equal(copy, '开头{#1 {{#2 子句{#3 {{#4 相同}|{#5 相同}}}}|[保留]}}{#6 {{#7 相同}|}}');
-  const unchanged = reverseMapInput(sentence, rows, copy, 'complete');
+  const unchanged = paste(copy);
   assert.equal(unchanged.ok, true, JSON.stringify(unchanged.diagnostics));
   assert.deepEqual(unchanged.updates, []);
   const pasted = '｛#6 ｛｛#7 另一个｝｜｝｝新开头\r\n\r\n｛#1 ｛｛#2 改子句｛#3 ｛｛#5 后叶｝｜｛#4 前叶｝｝｝｝｜[保留]｝｝';
-  const result = reverseMapInput(sentence, rows, pasted, 'complete');
+  const result = paste(pasted);
   assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
   assert.deepEqual(Object.fromEntries(result.updates.map(update => [update.id, update.translation])), {
     1: second + '新开头<br><br>' + first, 2: '改子句' + inner, 3: '前叶', 4: '另一个', 5: '后叶',
   });
+  const plain = paste('先{相同|}后{子句{相同|相同}|[保留]}');
+  assert.ok(plain.ok, JSON.stringify(plain.diagnostics));
+  assert.deepEqual(plain.updates.map(update => [update.row.id, update.translation]), [[1, '先' + second + '后' + first]]);
+  rows[2] = { ...rows[3] };
+  assert.equal(paste(copy).ok, false, 'warm lookup must notice a replaced middle occurrence');
 });
 
-test('the same per-sentence anchor verification rejects incomplete and foreign batch rows', () => {
-  const { sentence, rows } = fixture();
+test('missing, swapped, altered and foreign anchors never produce partial updates', () => {
+  const { sentence, rows, paste } = fixture();
   const copy = copyAnchoredSentence(sentence);
-  for (const input of [
-    copy.replace('{#4 相同}', '相同'),
-    copy.replace('#4 ', '#5 '),
-    copy.replace('#4 ', '#99 '),
-    copy.replace('#4 ', '#04 '),
-    copy.replace('[保留]', '[改变]'),
-    copy.replace('#4 ', '#TEMP ').replace('#7 ', '#4 ').replace('#TEMP ', '#7 '),
+  const plain = paste('开头{{子句{相同|相同}}|[保留]}{相同|}', { requireAnchors: true });
+  assert.equal(plain.diagnostics[0].code, 'invalid-anchor');
+  for (const result of [
+    plain, paste(copy, {}, rows.filter(row => row.id !== 3)),
+    paste(copy.replace('{#4 相同}', '相同')), paste(copy.replace('[保留]', '[改变]')),
+    ...['#5 ', '#99 ', '#04 '].map(tag => paste(copy.replace('#4 ', tag))),
+    paste(copy.replace('#4 ', '#TEMP ').replace('#7 ', '#4 ').replace('#TEMP ', '#7 ')),
   ]) {
-    const result = reverseMapInput(sentence, rows, input, 'complete');
-    assert.equal(result.ok, false, input);
+    assert.equal(result.ok, false);
     assert.deepEqual(result.updates, []);
   }
-  const rejected = reverseMapInput(sentence, rows.filter(row => row.id !== 3), copy, 'complete');
-  assert.equal(rejected.ok, false);
-  assert.deepEqual(rejected.updates, []);
-  const noMarkers = reverseMapInput(sentence, rows, '开头{{子句{相同|相同}}|[保留]}{相同|}', 'complete', {
-    requireAnchors: true,
-  });
-  assert.equal(noMarkers.ok, false);
-  assert.equal(noMarkers.diagnostics[0].code, 'invalid-anchor');
-});
-
-test('unnumbered clipboard text keeps its exact owners when unchanged unique slots are reordered', () => {
-  const { sentence, rows, first, second } = fixture();
-  const plain = '先{相同|}后{子句{相同|相同}|[保留]}';
-  const result = reverseMapInput(sentence, rows, plain, 'complete');
-  assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
-  assert.deepEqual(result.updates.map(update => [update.row.id, update.translation]), [[1, '先' + second + '后' + first]]);
-});
-
-test('warm row lookup still rejects a changed middle occurrence in the same rows array', () => {
-  const { sentence, rows } = fixture();
-  const copy = copyAnchoredSentence(sentence);
-  assert.equal(reverseMapInput(sentence, rows, copy, 'complete').ok, true);
-  rows[2] = { ...rows[3] };
-  assert.equal(reverseMapInput(sentence, rows, copy, 'complete').ok, false);
 });
 
 test('clipboard normalization keeps single newlines and canonicalizes paragraph breaks', () => {
   assert.equal(normalizeSmartPaste('甲\r\n乙\r\n\r\n｛丙｜丁｝'), '甲\n乙<br><br>{丙|丁}');
 });
-
-const batchImport = require('../userscript/48-batch-import.js');
-const routes = require('../userscript/25-routes.js');
-const sentences = require('../userscript/30-sentences.js');
-const writeback = require('../userscript/49-writeback.js');
-const exporter = require('../userscript/48-export.js');
 
 test('AIPE TXT links each sentence to its own project and physical file and isolates invalid entries', async () => {
   const files = [{ id: 9, name: 'a.json' }, { id: 10, name: 'b.json' }];
@@ -135,10 +111,8 @@ test('batch preview blocks damaged nested anchors before generating any draft fo
 });
 
 test('leaf-only edits still require consistent copies of a repeated physical row', () => {
-  const { sentence, rows } = fixture();
-  const branches = sentence.sentenceAST.chinese.children[1].children[0].options;
-  const repeated = branches[0].children[0].children[1].children[0].options;
-  repeated[1].children[0].row = rows[2];
+  const { sentence, rows, nested } = fixture();
+  nested.children[0].options[1].children[0].row = rows[2];
   const copy = copyAnchoredSentence(sentence);
   const first = copy.replace('#4 相同', '#4 合并');
   const conflict = reverseMapInput(sentence, rows, first);
