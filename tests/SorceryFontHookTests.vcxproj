@@ -112,6 +112,7 @@
     <ClInclude Include="..\runtime\include\sfh\typography_engine.h" />
     <ClInclude Include="..\runtime\include\sfh\runtime_bridge.h" />
     <ClInclude Include="test_framework.h" />
+    <ClInclude Include="test_objc_stub.h" />
     <ClInclude Include="native_test_paths.h" />
     <ClInclude Include="..\runtime\src\resource_hook.h" />
     <ClInclude Include="..\runtime\src\pak_route_hook.h" />
