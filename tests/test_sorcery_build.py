@@ -14,7 +14,7 @@ from compiler.packager.locale_update_package import package_locale_update
 
 
 class SorceryPackageTests(unittest.TestCase):
-    def test_ui_formats_share_one_compilation(self):
+    def test_ui_tsv_compiled_once(self):
         rows = [
             dict(key="ui.exact.1", original="Line\nTwo", translation="两行\n文字", stage=1),
             dict(key="ui.fmt.2", original="Item %d", translation="物品 %d", stage=1),
@@ -26,9 +26,6 @@ class SorceryPackageTests(unittest.TestCase):
         ):
             compiled = locale_compiler.compile_locale(Path(), Path(), Path())
         compile_ui.assert_called_once()
-        self.assertEqual(json.loads(compiled.ui_strings_json), {
-            "schema": "sorcery-ui-strings/v1", "exact": {"Line\nTwo": "两行\n文字"}, "format": {"Item %d": "物品 %d"},
-        })
         self.assertEqual(compiled.ui_strings_tsv.decode(), "exact\tLine\\nTwo\t两行\\n文字\nformat\tItem %d\t物品 %d\n")
 
     def test_player_archive_members_and_size_limit(self) -> None:
@@ -45,7 +42,6 @@ class SorceryPackageTests(unittest.TestCase):
                 'schema_version = 1\n[font_build]\n'
                 'profile_root = "config/font-profiles"\n'
                 'release_profiles = ["Baskerville"]\n'
-                'character_sources = ["characters.txt"]\n'
                 'output_dir = "fonts"\n',
                 encoding="utf-8",
             )
@@ -64,7 +60,6 @@ class SorceryPackageTests(unittest.TestCase):
             documents = {f"common/document-{index}.json": b'{}' for index in range(83)}
             compiled = SimpleNamespace(
                 members=documents, ui_strings_tsv=b"exact\ten\tzh\n", font_coverage_txt=b"A\n",
-                ui_strings_json=b'{"schema":"sorcery-ui-strings/v1","exact":{"en":"zh"},"format":{}}',
                 summary={"documents": len(documents)},
             )
             font_files = {
@@ -126,7 +121,6 @@ class SorceryPackageTests(unittest.TestCase):
                 self.assertEqual(read_locale_pak(player_pak), {
                     **documents,
                     "ui-strings.tsv": compiled.ui_strings_tsv,
-                    "ui-strings.json": compiled.ui_strings_json,
                     "font-coverage.txt": compiled.font_coverage_txt,
                 })
             status_path = parent / "status.json"

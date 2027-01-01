@@ -411,15 +411,17 @@ SFH_TEST(config_high_dpi_defaults_on_and_rejects_invalid_or_duplicate_values) {
         write_config(root, std::string(settings) + std::string(valid_ini));
         return sfh::load_config(root);
     };
-    for (const auto* settings : {"", "[general]\nhigh_dpi=on\n", "[update]\nhigh_dpi=off\n"}) {
+    for (const auto* settings : {"", "[general]\nhigh_dpi=on\n", "[general]\nhigh_dpi=true\n",
+                                 "[update]\nhigh_dpi=off\n"}) {
         const auto loaded = load(settings);
         SFH_REQUIRE(loaded.config && loaded.config->high_dpi());
     }
-    for (const auto* settings : {"[general]\nhigh_dpi=off\n", "[ General ]\r\n HIGH_DPI = Off \r\n"}) {
+    for (const auto* settings : {"[general]\nhigh_dpi=off\n", "[general]\nhigh_dpi=0\n",
+                                 "[ General ]\r\n HIGH_DPI = Off \r\n"}) {
         const auto loaded = load(settings);
         SFH_REQUIRE(loaded.config && !loaded.config->high_dpi());
     }
-    for (const auto* entry : {"", "0", "true", "offsite", "on\nhigh_dpi=off", "off\nHIGH_DPI=off"}) {
+    for (const auto* entry : {"", "offsite", "on\nhigh_dpi=off", "off\nHIGH_DPI=off"}) {
         const auto loaded = load(std::string("[general]\nhigh_dpi=") + entry + "\n");
         SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::invalid && !loaded.config);
     }
@@ -441,7 +443,7 @@ SFH_TEST(config_font_subpixel_accepts_only_coverage_orders) {
     }
 }
 
-SFH_TEST(config_combat_zh_punctuation_cleanup_is_strict_and_default_off) {
+SFH_TEST(config_combat_zh_punctuation_cleanup_accepts_booleans_and_defaults_on) {
     TempDirectory temp;
     const auto root = prepare_root(temp);
 
@@ -449,11 +451,11 @@ SFH_TEST(config_combat_zh_punctuation_cleanup_is_strict_and_default_off) {
     auto loaded = sfh::load_config(root);
     SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
     SFH_REQUIRE(loaded.config.has_value());
-    SFH_REQUIRE(!loaded.config->combat_zh_punctuation_cleanup_enabled());
+    SFH_REQUIRE(loaded.config->combat_zh_punctuation_cleanup_enabled());
 
     for (const auto [value, expected] : std::array{
-             std::pair{"on", true},
-             std::pair{"off", false},
+             std::pair{"on", true}, std::pair{"ON", true}, std::pair{"On", true},
+             std::pair{"true", true}, std::pair{"1", true}, std::pair{"off", false},
          }) {
         write_config(root, with_combat_punctuation_cleanup(value));
         loaded = sfh::load_config(root);
@@ -462,12 +464,10 @@ SFH_TEST(config_combat_zh_punctuation_cleanup_is_strict_and_default_off) {
         SFH_REQUIRE(loaded.config->combat_zh_punctuation_cleanup_enabled() == expected);
     }
 
-    for (const auto value : {"ON", "On", "true", "1", "enabled"}) {
-        write_config(root, with_combat_punctuation_cleanup(value));
-        loaded = sfh::load_config(root);
-        SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::invalid);
-        SFH_REQUIRE(!loaded.config.has_value());
-    }
+    write_config(root, with_combat_punctuation_cleanup("enabled"));
+    loaded = sfh::load_config(root);
+    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::invalid);
+    SFH_REQUIRE(!loaded.config.has_value());
 
     write_config(root,
         "[general]\nfont_root=mods/fonts\ncombat_zh_punctuation_cleanup=on\n"
@@ -645,21 +645,24 @@ SFH_TEST(config_release_punctuation_rules_match_compiled_order_and_share_cache) 
     SFH_REQUIRE(&installed.rules() == &compiled.rules());
 }
 
-SFH_TEST(config_punctuation_rule_limit_accepts_192_and_warns_on_fallback) {
+SFH_TEST(config_punctuation_rule_limit_keeps_first_192_replacements) {
     TempDirectory temp;
     const auto root = prepare_root(temp);
     std::string ini = std::string(valid_ini) + "\n[punctuation]\nenabled=on\nmax_passes=7\n"
         "cjk_only=on\nignore_spaces_between=on\nrepeat_until_stable=on\n[punctuation_replace]\n";
     for (int i = 100; i < 292; ++i) ini += std::to_string(i) + "=。\n";
     write_config(root, ini);
-    auto loaded = sfh::load_config(root);
+    const auto loaded = sfh::load_config(root);
     SFH_REQUIRE(loaded.config && loaded.config->developer_punctuation_rules().replacements.size() == 192);
     write_config(root, ini + "292=。\n");
-    loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.config && loaded.config->developer_punctuation_rules().max_passes == 64);
-    std::ifstream log(root / L"SorceryFontHook.log");
-    const std::string bytes((std::istreambuf_iterator<char>(log)), {});
-    SFH_REQUIRE(bytes.find("punctuation rules limit=192 exceeded") != std::string::npos);
+    const auto truncated = sfh::load_config(root);
+    SFH_REQUIRE(truncated.config);
+    const auto& expected = loaded.config->developer_punctuation_rules().replacements;
+    const auto& actual = truncated.config->developer_punctuation_rules().replacements;
+    SFH_REQUIRE(actual.size() == expected.size());
+    for (size_t i = 0; i < expected.size(); ++i) {
+        SFH_REQUIRE(actual[i].from == expected[i].from && actual[i].to == expected[i].to);
+    }
 }
 
 SFH_TEST(config_map_label_scale_is_bounded_and_independent_of_body_scale) {
@@ -743,9 +746,6 @@ SFH_TEST(config_rejects_invalid_ini_values) {
     const std::array invalid_inputs{
         std::string("[general]\nfont_root=mods/fonts\nmax_resource_bytes=67108864\n[fonts]\nBaskerville=zh_Baskerville\nBaskerville=zh_Journal\n"),
         std::string("[general]\nfont_root=mods/fonts\nmax_resource_bytes=67108864\n[fonts]\nBaskerville=zh_Common\nJournal=zh_Common\n"),
-        std::string("[general]\nfont_root=mods/../fonts\nmax_resource_bytes=67108864\n[fonts]\nBaskerville=zh_Baskerville\n"),
-        std::string("[general]\nfont_root=C:\\fonts\nmax_resource_bytes=67108864\n[fonts]\nBaskerville=zh_Baskerville\n"),
-        std::string("[general]\nfont_root=\nmax_resource_bytes=67108864\n[fonts]\nBaskerville=zh_Baskerville\n"),
         std::string("[general]\nfont_root=mods/fonts\nmax_resource_bytes=67108864\n[unknown]\nvalue=test\n"),
         std::string("[general]\nfont_root=mods/fonts\nmax_resource_bytes=64MiB\n[fonts]\nBaskerville=zh_Baskerville\n"),
         std::string("[general]\nfont_root=mods/fonts\nmax_resource_bytes=1023\n[fonts]\nBaskerville=zh_Baskerville\n"),
@@ -869,4 +869,40 @@ SFH_TEST(config_accepts_update_section_and_shipped_ini_templates) {
     SFH_REQUIRE(loaded.config->kinsoku_mode() == sfh::KinsokuMode::strict);
     SFH_REQUIRE(loaded.config->typography_mode() == sfh::TypographyMode::standard);
     SFH_REQUIRE(loaded.config->cjk_latin_spacing());
+}
+
+SFH_TEST(config_accepts_player_booleans_and_optional_fonts) {
+    TempDirectory temp;
+    const auto root = prepare_root(temp);
+    for (const auto& [value, expected] : std::array{
+             std::pair{"true", true}, std::pair{"1", true}, std::pair{"ON", true},
+             std::pair{"False", false}, std::pair{"0", false}, std::pair{"OFF", false}}) {
+        write_config(root, with_combat_punctuation_cleanup(value));
+        const auto loaded = sfh::load_config(root);
+        SFH_REQUIRE(loaded.config && loaded.config->combat_zh_punctuation_cleanup_enabled() == expected);
+    }
+    write_config(root, "\xEF\xBB\xBF[GENERAL]\nMAX_RESOURCE_BYTES=67108864\nFONT_ROOT=../fonts\n"
+        "show_selector=off\nselector_default=original\nUI_TEXT_LOCALIZATION=0\nUI_TEXT_CAPTURE=1\n"
+        "[Language]\nToggle_Key=Q\nToggle_Enabled=TRUE\n");
+    const auto loaded = sfh::load_config(root);
+    SFH_REQUIRE(loaded.config && loaded.config->combat_zh_punctuation_cleanup_enabled());
+    SFH_REQUIRE(!loaded.config->ui_text_localization_enabled() && loaded.config->ui_text_capture_enabled());
+    SFH_REQUIRE(loaded.config->locale() && loaded.config->locale()->toggle_enabled);
+    SFH_REQUIRE(loaded.config->locale()->toggle_virtual_key == 'Q');
+}
+
+SFH_TEST(config_high_dpi_early_and_main_read_through_64_kib) {
+    TempDirectory temp;
+    const auto root = prepare_root(temp);
+    const auto hook = root / L"SorceryFontHook.dll";
+    for (const auto* value : {"off", "FaLsE", "0"}) {
+        const auto tail = std::string("\n[general]\nmax_resource_bytes=67108864\nHIGH_DPI=") + value;
+        write_config(root, ";" + std::string(65536 - tail.size() - 1, ' ') + tail);
+        SFH_REQUIRE(!sfh::detail::is_high_dpi_enabled(hook.c_str()));
+        const auto loaded = sfh::load_config(root);
+        SFH_REQUIRE(loaded.config && !loaded.config->high_dpi());
+    }
+    write_config(root, "[general]\nmax_resource_bytes=67108864\nhigh_dpi=off\nHIGH_DPI=0\n");
+    SFH_REQUIRE(sfh::detail::is_high_dpi_enabled(hook.c_str()));
+    SFH_REQUIRE(sfh::load_config(root).status == sfh::ConfigLoadStatus::invalid);
 }

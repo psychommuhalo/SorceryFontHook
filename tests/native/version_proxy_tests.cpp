@@ -295,12 +295,13 @@ SFH_TEST(version_proxy_high_dpi_off_still_loads_hook_and_user_ini_takes_priority
                      .default_ini = off});
 }
 
-SFH_TEST(version_proxy_high_dpi_requires_a_complete_off_value_in_first_8_kib) {
+SFH_TEST(version_proxy_high_dpi_requires_a_complete_off_value_within_64_kib) {
     run_proxy_child({.with_hook = true, .user_ini = "[general]\nhigh_dpi=offsite\n"});
     const std::string tail = "\n[general]\nhigh_dpi=off";
-    const std::string prefix = ";" + std::string(8192 - tail.size() - 1, ' ') + tail;
-    run_proxy_child({.with_hook = true, .user_ini = prefix + "site\n"});
-    run_proxy_child({.with_hook = true, .user_ini = std::string(8192, ' ') + tail});
+    const std::string at_limit = ";" + std::string(65536 - tail.size() - 1, ' ') + tail;
+    run_proxy_child({.with_hook = true, .user_ini = at_limit, .expect_dpi_off = true});
+    run_proxy_child({.with_hook = true, .user_ini = at_limit + "\n"});
+    run_proxy_child({.with_hook = true, .user_ini = at_limit + "site\n"});
 }
 
 SFH_TEST(version_proxy_child_probe) {
@@ -406,7 +407,7 @@ Baskerville=zh_Baskerville
     const sfh::ExternalResourceStore store(*loaded.config);
     SFH_REQUIRE(store.load_locale_json("story/page", "json", sfh::LocaleMode::zh, "s1").bytes);
     write_file(root / L"mods/SorceryFontHook.ini", R"([general]
-font_root=../mounted-assets/mods/fonts
+ui_textures_root=../mounted-assets/textures
 max_resource_bytes=67108864
 [fonts]
 Baskerville=zh_Baskerville

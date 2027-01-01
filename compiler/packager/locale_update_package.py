@@ -62,7 +62,6 @@ def localization_files(compiled, *, split_books=()) -> dict[str, bytes]:
     paks = build_locale_paks({
         **compiled.members,
         "ui-strings.tsv": compiled.ui_strings_tsv,
-        "ui-strings.json": compiled.ui_strings_json,
         "font-coverage.txt": compiled.font_coverage_txt,
     }, split_books=split_books)
     for book in split_books:

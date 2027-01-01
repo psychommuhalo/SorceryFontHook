@@ -49,6 +49,7 @@ def _format_arguments(text: str) -> list[tuple[str | None, str]]:
 
 
 PRONOUN_PREFIX = "combat.pronoun."
+_TSV_ESCAPE = str.maketrans({"\\": "\\\\", "\t": "\\t", "\n": "\\n", "\r": "\\r"})
 
 
 def combat_pronouns_tsv(rows: Iterable[Mapping[str, Any]]) -> bytes:
@@ -73,14 +74,12 @@ def compile_ui_strings(
     rows: Iterable[Mapping[str, Any]],
     *,
     spirit_rows: Iterable[Mapping[str, Any]] = (),
-) -> tuple[dict, list[dict[str, str]]]:
-    dictionary = {"exact": {}, "format": {}}
+) -> tuple[bytes, list[dict[str, str]]]:
+    exact, formats = {}, {}
     rejected = []
     for row in rows:
-        key, original, translation, stage = (
-            row["key"], row["original"], row["translation"], row["stage"]
-        )
-        if stage <= 0 or key.startswith(PRONOUN_PREFIX):
+        key, original, translation = row["key"], row["original"], row["translation"]
+        if row["stage"] <= 0 or key.startswith(PRONOUN_PREFIX):
             continue
         text = translation.strip()
         if not text or text == original.strip():
@@ -96,22 +95,21 @@ def compile_ui_strings(
             except ValueError as exc:
                 rejected.append({"key": key, "reason": str(exc)})
                 continue
-            dictionary["format"][original] = translation
+            formats[original] = translation
         else:
-            dictionary["exact"][original] = translation
+            exact[original] = translation
 
-    exact = dictionary["exact"]
     for row in spirit_rows:
-        if not row["key"].endswith("_name"):
+        if not row["key"].endswith("_name") or row["stage"] <= 0:
             continue
-        original, translation, stage = row["original"], row["translation"], row["stage"]
-        if stage <= 0:
-            continue
+        original, translation = row["original"], row["translation"]
         text = translation.strip()
-        if not original or not text or text == original.strip():
-            continue
-        if "\0" in original or "\0" in translation:
+        if not original or not text or text == original.strip() or "\0" in original or "\0" in translation:
             continue
         exact.setdefault(original, translation)
         exact.setdefault(original.upper(), translation)
-    return dictionary, rejected
+
+    lines = (f"{kind}\t{key.translate(_TSV_ESCAPE)}\t{value.translate(_TSV_ESCAPE)}\n"
+             for kind, table in (("exact", exact), ("format", formats))
+             for key, value in table.items())
+    return "".join(lines).encode(), rejected

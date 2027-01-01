@@ -76,7 +76,6 @@ struct ParseResult;
 class MasterFont {
 public:
     const Header& header() const noexcept { return header_; }
-    bool distance_field() const noexcept { return distance_field_; }
     std::span<const Glyph> glyphs() const noexcept { return glyphs_; }
     std::span<const Ligature> ligatures() const noexcept { return ligatures_; }
     std::span<const Kerning> kernings() const noexcept { return kernings_; }
@@ -93,7 +92,6 @@ private:
     MasterFont() = default;
 
     Header header_{};
-    bool distance_field_{};
     std::vector<Glyph> glyphs_;
     std::vector<Ligature> ligatures_;
     std::vector<Kerning> kernings_;

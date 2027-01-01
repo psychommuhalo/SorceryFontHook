@@ -17,7 +17,7 @@ class LocalePakTests(unittest.TestCase):
             "s2/FightScenes/ogre.json": b'{"name":"ogre"}',
             "s2/credits.html": b"<p>Credits</p>",
             "runtime-layouts.rlb": b"RLB01\0\xff",
-            "ui-strings.json": b"{}",
+            "ui-strings.tsv": b"exact\ten\tzh\n",
             "font-coverage.txt": b"ABC",
         }
         package = build_locale_pak(entries)
@@ -42,7 +42,7 @@ class LocalePakTests(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 build_locale_pak({key: b"test"})
         with self.assertRaises(ValueError):
-            build_locale_pak({"ui-strings.json": b""})
+            build_locale_pak({"ui-strings.tsv": b""})
 
         package = build_locale_pak({"s1/credits.html": b"<p>Credits</p>"})
         corrupted = bytearray(package)
@@ -66,7 +66,6 @@ class LocalePakTests(unittest.TestCase):
             "s3_stub/Sorcery3.inkcontent": b"story",
             "s3_stub/Sorcery3.json": b"ranges",
             "s4/FightScenes/ogre.json": b"fourth",
-            "ui-strings.json": b"{}",
             "ui-strings.tsv": b"exact\tCancel\ttranslated\n",
         }
         self.assertEqual(build_locale_paks(entries), {"locale.sfhpak": build_locale_pak(entries)})
@@ -75,7 +74,7 @@ class LocalePakTests(unittest.TestCase):
         self.assertEqual(list(volumes), ["locale.sfhpak", "locale-s3.sfhpak", "locale-s4.sfhpak"])
         main, third, fourth = map(read_locale_pak, volumes.values())
         self.assertEqual(main, {key: entries[key] for key in (
-            "common/FightScenes/ogre.json", "s1/FightScenes/ogre.json", "ui-strings.json", "ui-strings.tsv",
+            "common/FightScenes/ogre.json", "s1/FightScenes/ogre.json", "ui-strings.tsv",
         )})
         self.assertEqual(third, {key: entries[key] for key in (
             "s3/FightScenes/ogre.json", "s3_stub/Sorcery3.inkcontent", "s3_stub/Sorcery3.json",

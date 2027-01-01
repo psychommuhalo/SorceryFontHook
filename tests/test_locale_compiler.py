@@ -62,11 +62,6 @@ class LocaleCompilerTests(unittest.TestCase):
                          [{"tag": ["中午"]}, "见", {"cycle": [["你"]]}])
         self.assertEqual(result.ui_strings_tsv.decode(),
                          "exact\tLine\\nTwo\t行\\r\\n二\\t\\\\\nformat\tItem %d\t物品 %d\n")
-        self.assertEqual(json.loads(result.ui_strings_json), {
-            "schema": "sorcery-ui-strings/v1",
-            "exact": {"Line\nTwo": "行\r\n二\t\\"},
-            "format": {"Item %d": "物品 %d"},
-        })
         self.assertEqual(result.qa_report, {"schema": "sorcery-locale-qa/v1", "issues": []})
 
     def test_qa_reports_independent_findings_without_rewriting_invalid_slots(self):

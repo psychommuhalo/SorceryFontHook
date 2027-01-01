@@ -59,10 +59,17 @@ jobs:
         if: steps.compare.outputs.should_publish == 'true'
         run: |
           python - <<'PY'
-          import json, zipfile
+          import json, shutil, zipfile
           from pathlib import Path
 
           inputs_dir = Path(".generated/locale-inputs")
+          textures = inputs_dir / "textures"
+          if textures.is_dir():
+              dest = shutil.copytree(textures, Path("mods/textures/zh"), dirs_exist_ok=True)
+              if not any(p.is_file() and p.suffix in {".png", ".ktx"} and p.stat().st_size for p in dest.iterdir()):
+                  raise ValueError("mods/textures/zh 中缺少非空的 .png 或 .ktx 中文 UI 贴图")
+          else:
+              print("::warning::私有输入缺少 textures 目录，跳过中文 UI 贴图复制。")
           source_root = Path("localization/source")
           source_root.mkdir(parents=True, exist_ok=True)
           extracted = 0

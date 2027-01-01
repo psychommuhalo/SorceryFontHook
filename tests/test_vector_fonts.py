@@ -62,7 +62,7 @@ class VectorFontTests(unittest.TestCase):
         self.config.write_text(
             'schema_version = 1\n[font_build]\nprofile_root = "profiles"\n'
             'release_profiles = ["Baskerville", "Baskerville-Bold"]\n'
-            'character_sources = ["characters.txt"]\noutput_dir = "fonts"\n'
+            'output_dir = "fonts"\n'
             '[font_build.profiles.Baskerville]\nsource_font = "../../font-shared/body.ttf"\n'
             'size = 32\nsynthetic_bold = "none"\nsynthetic_oblique = "none"\n'
             '[font_build.profiles.Baskerville-Bold]\nsource_font = "../../font-shared/body.ttf"\n'

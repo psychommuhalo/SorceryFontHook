@@ -102,7 +102,7 @@ class UiStringsExtractTests(unittest.TestCase):
 
 
 class UiStringsCompileTests(unittest.TestCase):
-    def test_combat_pronouns_are_separate_from_both_ui_tables(self):
+    def test_combat_pronouns_are_separate_from_ui_strings(self):
         rows = [_row("his", "其"), _row("his", "她", key="combat.pronoun.female.his"),
                 _row("he's", "他们", key="combat.pronoun.plural.he's"),
                 _row("him", "未定", stage=0, key="combat.pronoun.male.him")]
@@ -113,7 +113,6 @@ class UiStringsCompileTests(unittest.TestCase):
         self.assertEqual(pak["combat-pronouns.tsv"].decode(),
                          "gender\tword\ttranslation\nfemale\this\t她\nplural\the's\t他们\n")
         self.assertEqual(pak["ui-strings.tsv"].decode(), "exact\this\t其\n")
-        self.assertEqual(json.loads(pak["ui-strings.json"])["exact"], {"his": "其"})
         with self.assertRaisesRegex(ValueError, "combat.pronoun"):
             combat_pronouns_tsv([_row("his", "错\t行", key="combat.pronoun.male.his")])
 
@@ -126,12 +125,9 @@ class UiStringsCompileTests(unittest.TestCase):
             _row("Format %hd %lld %zu %s %c %g", "%hd / %lld / %zu / %s / %c / %g"),
             _row("Literal 100% complete", "100% \u5b8c\u6210"),
         ]
-        dictionary, rejected = compile_ui_strings(rows)
-        self.assertEqual(rejected, [])
-        self.assertEqual(dictionary, {
-            "exact": {"Cancel": "\u53d6\u6d88", "Literal 100% complete": "100% \u5b8c\u6210"},
-            "format": {row["original"]: row["translation"] for row in rows[1:-1]},
-        })
+        expected = "exact\tCancel\t取消\nexact\tLiteral 100% complete\t100% 完成\n"
+        expected += "".join(f"format\t{row['original']}\t{row['translation']}\n" for row in rows[1:-1])
+        self.assertEqual(compile_ui_strings(rows), (expected.encode(), []))
 
     def test_rejects_unsafe_formats(self):
         for original, translation in [
@@ -149,9 +145,8 @@ class UiStringsCompileTests(unittest.TestCase):
             ("%1$d %1$@", "%1$d %1$@ translated"),
         ]:
             with self.subTest(original=original, translation=translation):
-                dictionary, rejected = compile_ui_strings([_row(original, translation, key="ui.fmt.input")])
-                self.assertEqual(dictionary["format"], {})
-                self.assertEqual(dictionary["exact"], {})
+                tsv, rejected = compile_ui_strings([_row(original, translation, key="ui.fmt.input")])
+                self.assertEqual(tsv, b"")
                 self.assertEqual([item["key"] for item in rejected], ["ui.fmt.input"])
 
     def test_release_stage_filters_empty_and_unchanged_rows(self):
@@ -162,7 +157,7 @@ class UiStringsCompileTests(unittest.TestCase):
             _row("Same", "Same", 3),
             _row("Rejected", "Translation", -1),
         ]
-        self.assertEqual(compile_ui_strings(rows)[0]["exact"], {})
+        self.assertEqual(compile_ui_strings(rows), (b"", []))
 
     def test_spirit_names_respect_explicit_ui_entries_and_release_stage(self):
         rows = [_row("Fox", "赤狐"), _row("BAT", "夜蝠")]
@@ -178,26 +173,20 @@ class UiStringsCompileTests(unittest.TestCase):
             _row("Bad\0Source", "原文", 3, "Source_name"),
             _row("Bad target", "译\0文", 3, "Target_name"),
         ]
-        dictionary, rejected = compile_ui_strings(rows, spirit_rows=spirits)
-        self.assertEqual(rejected, [])
-        self.assertEqual(dictionary["exact"], {
-            "Fox": "赤狐", "FOX": "狐", "Bat": "蝙蝠", "BAT": "夜蝠",
-        })
+        expected = "exact\tFox\t赤狐\nexact\tBAT\t夜蝠\nexact\tFOX\t狐\nexact\tBat\t蝙蝠\n"
+        self.assertEqual(compile_ui_strings(rows, spirit_rows=spirits), (expected.encode(), []))
 
-    def test_ui_dictionary_includes_all_spirit_names(self):
-        relative = Path("utf8") / "模版句" / "common"
-        common = Path(__file__).resolve().parents[1] / relative
-        source = common / "spirits.csv.json"
-        spirits = json.loads(source.read_bytes())
+    def test_ui_tsv_includes_all_spirit_names(self):
+        common = Path(__file__).resolve().parents[1] / "utf8/模版句/common"
+        spirits = json.loads((common / "spirits.csv.json").read_bytes())
         names = [row for row in spirits if row["key"].endswith("_name")]
         self.assertEqual(len(names), 64)
 
         rows = json.loads((common / "native_ui.json").read_bytes())
-        dictionary, rejected = compile_ui_strings(rows, spirit_rows=spirits)
-        self.assertEqual(rejected, [])
-        tsv = _tsv(rows, spirits).decode().splitlines()
-        self.assertEqual(len(tsv), 403)
-        self.assertEqual(len(dictionary["exact"]) + len(dictionary["format"]), len(tsv))
+        lines = _tsv(rows, spirits).decode().splitlines()
+        self.assertEqual(len(lines), 403)
+        entries = {(kind, key): text for kind, key, text in (line.split("\t") for line in lines)}
+        self.assertEqual(len(entries), len(lines))
         for row in names:
-            self.assertEqual(dictionary["exact"][row["original"]], row["translation"])
-            self.assertEqual(dictionary["exact"][row["original"].upper()], row["translation"])
+            self.assertEqual(entries["exact", row["original"]], row["translation"])
+            self.assertEqual(entries["exact", row["original"].upper()], row["translation"])

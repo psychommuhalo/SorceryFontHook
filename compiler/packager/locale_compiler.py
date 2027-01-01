@@ -23,7 +23,6 @@ from .ui_strings import combat_pronouns_tsv, compile_ui_strings
 class CompiledLocale:
     members: dict[str, bytes]
     ui_strings_tsv: bytes
-    ui_strings_json: bytes
     font_coverage_txt: bytes
     summary: dict
     qa_report: dict
@@ -727,15 +726,11 @@ def _credits(source, rows):
             text = text[:start] + row["translation"] + text[end:]
     return text.encode()
 
-def _tsv(rows, spirits, *, include_json=False):
-    tables, rejected = compile_ui_strings(rows, spirit_rows=spirits)
+def _tsv(rows, spirits):
+    tsv, rejected = compile_ui_strings(rows, spirit_rows=spirits)
     if rejected:
         raise ValueError(rejected)
-    def escape(text):
-        return text.replace("\\", "\\\\").replace("\t", "\\t").replace("\n", "\\n").replace("\r", "\\r")
-    tsv = "".join(f"{kind}\t{escape(key)}\t{escape(value)}\n" for kind in ("exact", "format")
-                  for key, value in tables[kind].items()).encode()
-    return (tsv, orjson.dumps({"schema": "sorcery-ui-strings/v1", **tables})) if include_json else tsv
+    return tsv
 
 def _source_config(repo_root):
     return orjson.loads((repo_root / "config/sources.json").read_bytes())
@@ -900,7 +895,7 @@ def compile_locale(repo_root: Path, source_root: Path, utf8_root: Path, *,
             characters.update(TOKEN.sub("", "".join(texts)))
             spirits.extend(names)
             issues.extend(findings)
-    tsv, ui_json = _tsv(ui, spirits, include_json=True)
+    tsv = _tsv(ui, spirits)
     for row in ui:
         if row["stage"] > 0:
             characters.update(row["translation"])
@@ -909,4 +904,4 @@ def compile_locale(repo_root: Path, source_root: Path, utf8_root: Path, *,
     summary = dict(documents=len(docs) + len(native), members=len(members), ui=tsv.count(b"\n"), characters=len(characters))
     members["combat-pronouns.tsv"] = combat_pronouns_tsv(ui)
     qa_report = dict(schema="sorcery-locale-qa/v1", issues=issues)
-    return CompiledLocale(members, tsv, ui_json, coverage, summary, qa_report)
+    return CompiledLocale(members, tsv, coverage, summary, qa_report)

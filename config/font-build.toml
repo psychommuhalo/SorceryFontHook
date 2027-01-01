@@ -15,7 +15,6 @@ release_profiles = [
   "Journal",
   "ShangriLaNF",
 ]
-character_sources = [".generated/localization/characters.txt"]
 # The vector builder publishes fonts and font-profiles.tsv under vector/.
 output_dir = ".generated/fonts"
 

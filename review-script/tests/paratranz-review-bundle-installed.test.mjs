@@ -10,13 +10,13 @@ test('installed bundle expands real nested complete sentences instead of exposin
     : '../userscript/sorcery-paratranz-review.user.js');
   const cases = [
     {
-      file: '../../../Localization/Sorcery1/FightScenes/elvin_extract.csv.json',
+      file: '../../utf8/模版句/Sorcery1/FightScenes/elvin_extract.csv.json',
       key: 'Sorcery1.elvin.situationContent.opening.plays.playerLines.strong.0.0.__template__',
       forbidden: /⟦(?:BearDownOnHim|ButHeIsToo):/,
       expected: /趁他转身时击中了他的侧腹/,
     },
     {
-      file: '../../../Localization/Sorcery1/FightScenes/assassin_extract.csv.json',
+      file: '../../utf8/模版句/Sorcery1/FightScenes/assassin_extract.csv.json',
       key: 'Sorcery1.assassin.situationContent.opening.plays.monsterLines.strong.0.0.__template__',
       forbidden: /⟦(?:ButHeHasUnderestimated|YourOwnBladeIs|BladesMeetInA):/,
       expected: /双剑相交/,

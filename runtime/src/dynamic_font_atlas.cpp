@@ -541,7 +541,6 @@ struct DynamicFontAtlas::State {
     std::vector<WesternStrip> western_strips;
     size_t western_shelf_area{};
     ComPtr<IDWriteFactory> factory;
-    ComPtr<IDWriteFactory2> modern;
     ComPtr<IDWriteFontCollection> system;
     ComPtr<IDWriteFontFallback> fallback;
     CalibrationTarget calibration{};
@@ -572,7 +571,6 @@ struct DynamicFontAtlas::State {
     void load_face(const DynamicFontFace& source, const std::optional<DynamicFontCalibration>& fixed, Logger* logger);
     bool add_system_face(const wchar_t* family, IDWriteFont* font = nullptr);
     std::optional<Tile> prepare_glyph(uint32_t cp);
-    bool raster_coverage(Tile& tile, const Face& face, float em, float baseline) const;
     bool set_glyph_bounds(Tile& tile, int left, float top, int width, int height) const noexcept;
     bool raster_freetype(Tile& tile, const Face& face, float em, float baseline, RasterSlot& slot) const;
     bool raster_pixels(Tile& tile, size_t slot = 0);
@@ -823,89 +821,6 @@ bool DynamicFontAtlas::State::set_glyph_bounds(Tile& result, int left, float top
     return true;
 }
 
-bool DynamicFontAtlas::State::raster_coverage(Tile& result, const Face& face, float em, float baseline) const {
-    const float bold_x = faux_bold_offset(face, em);
-    // At small sizes a thin stem can straddle two pixels. Let DirectWrite combine
-    // both integer origins before it quantizes the grayscale coverage.
-    const bool paired = bold_x == 1.f && em < 20.f;
-    const UINT16 indices[]{result.index, result.index};
-    const float advances[]{1.f, 0.f};
-    const DWRITE_GLYPH_RUN run{
-        face.font.Get(), em, paired ? 2u : 1u, indices,
-        paired ? advances : nullptr, nullptr, FALSE, 0,
-    };
-    const DWRITE_MATRIX shear{1.0f, 0.0f, -0.20f, 1.0f, 0.0f, 0.0f};
-    constexpr auto texture = DWRITE_TEXTURE_ALIASED_1x1;
-    const std::array offsets{0.0f, bold_x, 0.5f * bold_x};
-    const size_t count = paired || bold_x == 0.f ? 1 : bold_x > 1.05f ? 3 : 2;
-    struct Stamp {
-        ComPtr<IDWriteGlyphRunAnalysis> analysis;
-        RECT bounds{};
-    };
-    std::array<Stamp, 3> stamps;
-    RECT bounds{};
-    for (size_t i = 0; i < count; ++i) {
-        auto& stamp = stamps[i];
-        if (FAILED(modern->CreateGlyphRunAnalysis(&run, face.faux_italic ? &shear : nullptr,
-            DWRITE_RENDERING_MODE_NATURAL_SYMMETRIC, DWRITE_MEASURING_MODE_NATURAL,
-            DWRITE_GRID_FIT_MODE_ENABLED, DWRITE_TEXT_ANTIALIAS_MODE_GRAYSCALE, offsets[i], 0.0f,
-            &stamp.analysis)) || FAILED(stamp.analysis->GetAlphaTextureBounds(texture, &stamp.bounds)))
-            return false;
-        const auto& rect = stamp.bounds;
-        if (rect.right <= rect.left || rect.bottom <= rect.top) continue;
-        if (bounds.right <= bounds.left) bounds = rect;
-        else {
-            bounds.left = std::min(bounds.left, rect.left);
-            bounds.top = std::min(bounds.top, rect.top);
-            bounds.right = std::max(bounds.right, rect.right);
-            bounds.bottom = std::max(bounds.bottom, rect.bottom);
-        }
-    }
-    if (bounds.right <= bounds.left) return true;
-    const auto width = int64_t{bounds.right} - bounds.left;
-    const auto height = int64_t{bounds.bottom} - bounds.top;
-    if (width >= side || height >= side || !set_glyph_bounds(result, static_cast<int>(bounds.left),
-        static_cast<float>(bounds.top) + std::round(baseline), static_cast<int>(width), static_cast<int>(height)))
-        return false;
-
-    result.pixels.resize(size_t(result.rect.w) * result.rect.h);
-    std::vector<uint8_t> alpha;
-    LONG ink_left = bounds.right;
-    LONG ink_right = bounds.left;
-    for (size_t i = 0; i < count; ++i) {
-        const auto& stamp = stamps[i];
-        const auto& rect = stamp.bounds;
-        const auto stamp_width = rect.right - rect.left;
-        const auto stamp_height = rect.bottom - rect.top;
-        if (stamp_width <= 0 || stamp_height <= 0) continue;
-        alpha.resize(size_t(stamp_width) * stamp_height);
-        if (FAILED(stamp.analysis->CreateAlphaTexture(texture, &rect, alpha.data(),
-            static_cast<UINT32>(alpha.size())))) return false;
-        const auto x_offset = rect.left - bounds.left + border;
-        const auto y_offset = rect.top - bounds.top + border;
-        for (LONG y = 0; y < stamp_height; ++y) {
-            auto* out = result.pixels.data() + size_t(y + y_offset) * result.rect.w + x_offset;
-            const auto* in = alpha.data() + size_t(y) * stamp_width;
-            for (LONG x = 0; x < stamp_width; ++x) {
-                if (!in[x]) continue;
-                out[x] = std::max(out[x], in[x]);
-                ink_left = std::min(ink_left, rect.left + x);
-                ink_right = std::max(ink_right, rect.left + x + 1);
-            }
-        }
-    }
-    if (ink_left >= ink_right) {
-        result.rect = {};
-        result.pixels.clear();
-        result.glyph.offset_x = result.glyph.offset_y = result.glyph.box_right = result.glyph.box_bottom = 0;
-        return true;
-    }
-    result.metrics.lsb_em = static_cast<float>(ink_left) / em;
-    result.metrics.rsb_em = result.metrics.advance_em - static_cast<float>(ink_right) / em;
-    result.glyph.texture_x = side;
-    return true;
-}
-
 bool DynamicFontAtlas::State::raster_freetype(Tile& result, const Face& face, float em, float baseline,
                                              RasterSlot& slot) const {
     if (!face.fragment || !face.fragment->data) return false;
@@ -974,22 +889,10 @@ bool DynamicFontAtlas::State::raster_pixels(Tile& result, size_t slot) {
         : face.calibration.pixel_size * scale * atlas_scale;
     const float baseline = (face.calibration.baseline_shift_px + shift) * atlas_scale;
     result.glyph.texture_x = blank_texture_x;
-    if (pixel_coverage) {
-        if (raster_freetype(result, face, em, baseline, raster_slots[slot])) return true;
-        if (!raster_coverage(result, face, em, baseline)) return false;
-        if (channels() == 4) {
-            const auto count = result.pixels.size();
-            result.pixels.resize(count * 4);
-            for (size_t i = count; i-- > 0;) {
-                const auto grey = result.pixels[i];
-                std::fill_n(result.pixels.data() + 4 * i, 4, grey);
-            }
-        }
-        return true;
-    }
+    if (pixel_coverage) return raster_freetype(result, face, em, baseline, raster_slots[slot]);
     // Use the same scan conversion for initial uploads and later page reconstruction.
     auto image = generate_msdf(*face.font.Get(), result.index, em, face.faux_italic, border, distance_range,
-                               false, face.bold_ratio, faux_bold_offset(face, em));
+                               face.bold_ratio, faux_bold_offset(face, em));
     if (!image) return false;
     if (!image->width || !image->height) return true;
     if (face.faux_italic || face.faux_bold) {
@@ -1096,17 +999,12 @@ std::unique_ptr<DynamicFontAtlas> DynamicFontAtlas::create_atlas(const DynamicFo
         if (state->pixel_coverage) state->subpixel = options.subpixel;
         state->factory = dwrite_factory(logger);
         if (!state->factory) return {};
-        const auto modern = state->factory.As(&state->modern);
-        if (state->pixel_coverage && !state->modern) {
-            if (logger) logger->write(LogSeverity::debug,
-                "font dwrite native coverage unavailable hresult=0x%08lx", modern);
-            return {};
-        }
         const auto collection = state->factory->GetSystemFontCollection(&state->system, FALSE);
         if (FAILED(collection) && logger)
             logger->write(LogSeverity::warning, "font dwrite system collection unavailable hresult=0x%08lx", collection);
-        if (state->modern) {
-            const auto fallback = state->modern->GetSystemFontFallback(&state->fallback);
+        ComPtr<IDWriteFactory2> modern;
+        if (SUCCEEDED(state->factory.As(&modern))) {
+            const auto fallback = modern->GetSystemFontFallback(&state->fallback);
             if (FAILED(fallback) && logger)
                 logger->write(LogSeverity::debug, "font dwrite font fallback unavailable hresult=0x%08lx", fallback);
         }
@@ -1441,10 +1339,6 @@ DynamicFontAtlas::ViewportInfo DynamicFontAtlas::viewport_info() noexcept {
         cached = {gl, context, window, width, height, framebuffer, {viewport[2], viewport[3], main}};
     }
     return cached.info;
-}
-
-int DynamicFontAtlas::viewport_height() noexcept {
-    return viewport_info().height;
 }
 
 uint32_t DynamicFontAtlas::bound_texture_2d() noexcept {

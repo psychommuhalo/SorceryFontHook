@@ -15,7 +15,6 @@ class FontBuildConfig:
     schema_version: int
     profile_root: Path
     release_profiles: tuple[str, ...]
-    character_sources: tuple[Path, ...]
     output_dir: Path
     profiles: dict[str, ProfileConfig]
 
@@ -41,7 +40,7 @@ def load_font_build_config(path: Path) -> FontBuildConfig:
     if type(schema_version) is not int or schema_version != 1:
         raise ValueError("schema_version must be integer 1")
     section = _required_table(data, "font_build")
-    fields = {"profile_root", "release_profiles", "character_sources", "output_dir"}
+    fields = {"profile_root", "release_profiles", "output_dir"}
     if "profiles" in section:
         fields.add("profiles")
     _require_exact_keys(section, fields, "font_build")
@@ -59,7 +58,6 @@ def load_font_build_config(path: Path) -> FontBuildConfig:
         schema_version=schema_version,
         profile_root=_config_path(section["profile_root"], "profile_root"),
         release_profiles=names,
-        character_sources=_path_list(section["character_sources"], "character_sources"),
         output_dir=_config_path(section["output_dir"], "output_dir"),
         profiles=profiles,
     )
@@ -87,12 +85,6 @@ def _config_path(value: Any, field: str) -> Path:
     if _has_windows_invalid_path_character(value):
         raise ValueError(f"{field} must be a safe relative path")
     return Path(*safe_relative(value.replace("\\", "/"), field).parts)
-
-
-def _path_list(value: Any, field: str) -> tuple[Path, ...]:
-    if not isinstance(value, list) or not value:
-        raise ValueError(f"{field} must be a non-empty array")
-    return tuple(_config_path(entry, field) for entry in value)
 
 
 def _profile_names(value: Any) -> tuple[str, ...]:

@@ -506,24 +506,6 @@ SFH_TEST(dynamic_font_atlas_msdf_generates_ttf_otf_and_ttc_outlines) {
     require_tile(*page, glyph->glyph, atlas->header().uv_scale, *bitmap);
 }
 
-SFH_TEST(dynamic_font_atlas_parallel_scanlines_match_serial_rgba) {
-    for (const auto& profile : release_profiles) {
-        const auto face = open_face(profile_options(profile).primary.file);
-        for (const auto cp : complex) {
-            UINT16 index{};
-            SFH_REQUIRE(SUCCEEDED(face->GetGlyphIndices(&cp, 1, &index)));
-            if (!index) continue;
-            const auto reference = sfh::generate_msdf(*face.Get(), index, raster_em, profile.italic, border, pixel_range);
-            SFH_REQUIRE(reference && !reference->rgba.empty());
-            for (int repeat = 0; repeat < 3; ++repeat) {
-                const auto parallel = sfh::generate_msdf(*face.Get(), index, raster_em, profile.italic,
-                                                         border, pixel_range, true);
-                SFH_REQUIRE(parallel && parallel->rgba == reference->rgba);
-            }
-        }
-    }
-}
-
 SFH_TEST(dynamic_font_atlas_msdf_nine_release_profiles_keep_western_layout_and_footprints) {
     constexpr std::array<std::uint32_t, 3> samples{0x6587, 0x6c38, 0x56fd};
     const auto originals = sfh::load_original_western_fonts(sfh::test::game_directory());
@@ -569,7 +551,7 @@ SFH_TEST(dynamic_font_atlas_msdf_nine_release_profiles_keep_western_layout_and_f
                 SFH_REQUIRE(glyphs[i].page == *page_index && glyphs[i].glyph.codepoint == samples[i]);
                 const auto index = glyph_index(*face.Get(), samples[i]);
                 const auto reference = sfh::generate_msdf(*face.Get(), index, raster_em,
-                    faux_italic, border, pixel_range, false, ratio, faux_bold ? 1.85f : 0.f);
+                    faux_italic, border, pixel_range, ratio, faux_bold ? 1.85f : 0.f);
                 SFH_REQUIRE(reference);
                 require_tile(*page, glyphs[i].glyph, after.uv_scale, *reference);
                 DWRITE_GLYPH_METRICS design{};
