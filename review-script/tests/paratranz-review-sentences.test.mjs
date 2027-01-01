@@ -6,7 +6,7 @@ import sentences from '../userscript/30-sentences.js';
 import reviewExport from '../userscript/48-export.js';
 
 const { buildFastIndex, currentRowContext, rebuildFile, rebuildFileAsync, rebuildCurrent,
-  findSentenceCandidates, getSentenceContext, mapSentenceSlots, rowsForFlowEntry, flowTargetForRow,
+  mapSentenceSlots, rowsForFlowEntry, flowTargetForRow,
   completeSentenceView, rowIdentityKey, sameRow } = sentences;
 
 function declareMembers(owner, ...members) {
@@ -58,7 +58,7 @@ test('shared headings keep standalone battle rows and punctuation in API order',
   assert.deepEqual(plan.updates.map(update => [update.row.key, update.translation, update.stage]), [[rows[2].key, '改过的第二行。', '']]);
   assert.equal(rows[0].translation, '食人魔');
   assert.deepEqual(result.map(sentence => sentence.translation), ['食人魔', '一边', '，']);
-  for (const hit of [rebuildCurrent(rows, rows[2]), findSentenceCandidates(result, rows[2])[0]]) {
+  for (const hit of [rebuildCurrent(rows, rows[2]), rebuildCurrent(rows, rows[2], { lookup: result.currentLookup })]) {
     assert.partialDeepStrictEqual(hit, { row: { key: rows[2].key }, translation: '，' });
   }
 });
@@ -241,11 +241,9 @@ test('proximity maps the fixed text to its root and the token to both leaves', (
   const [root, enter, leave] = group('You ⟦Name:01⟧.', '你⟦Name:01⟧。', ['{enter|leave}'], [['enter', '进入'], ['leave', '离开']], { legacy: true });
   const rows = [{ id: 10, key: 'first', original: 'First' }, root, enter, leave, { id: 14, key: 'last', original: 'Last' }];
   const sentences = rebuildFile(rows);
-  const [candidate] = findSentenceCandidates(sentences, enter);
+  const candidate = rebuildCurrent(rows, enter, { lookup: sentences.currentLookup });
   assert.equal(candidate.row.id, root.id);
-  const context = getSentenceContext(sentences, candidate, 2);
-  assert.equal(context.current, candidate);
-  assert.equal(context.total, sentences.length);
+  assert.equal(candidate, sentences.find(sentence => sentence.row.id === root.id));
   const slot = mapSentenceSlots(candidate, rows).byToken['⟦Name:01⟧'];
   assert.equal(slot.row.id, enter.id);
   const entry = english => rowsForFlowEntry(candidate, { english }, [{ id: 23, original: 'You enter' }]);
@@ -281,10 +279,10 @@ test('large candidate lists resolve by key and ignore a duplicate source or stal
   const sentences = rebuildFile(rows);
   const current = rows[937];
   for (const row of [current, { ...current, id: 999 }]) {
-    assert.deepEqual(findSentenceCandidates(sentences, row).map(hit => hit.row.id), [current.id]);
+    assert.equal(rebuildCurrent(rows, row, { lookup: sentences.currentLookup }).row.id, current.id);
   }
   for (const row of [{ original: current.original }, { id: current.id, original: 'Wrong source' }]) {
-    assert.deepEqual(findSentenceCandidates(sentences, row), []);
+    assert.equal(rebuildCurrent(rows, row, { lookup: sentences.currentLookup }), null);
   }
 });
 

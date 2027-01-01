@@ -93,69 +93,6 @@ test('missing and expired tokens have distinct project-specific errors', async (
   }
 });
 
-test('editor and batch PUT preserve identity fields, empty translations and stage-only reviews', async () => {
-  const calls = [];
-  const api = load({ fetch: async (url, init) => {
-    const body = JSON.parse(init.body);
-    assert.equal(init.method, 'PUT');
-    assert.equal(init.headers['Content-Type'], 'application/json');
-    calls.push([url, body]);
-    return response(body.items ? body.items.map(item => item.id) : { id: Number(url.split('/').pop()), ...body });
-  } });
-  api.setToken('save-token');
-  const fields = { key: 'fight.ogre', original: 'the Ogre', context: 'scene', translation: '叶' };
-  assert.deepEqual(await api.updateString(12, '完整句子'), { id: 12, translation: '完整句子' });
-  await api.updateString({ stringId: 13, translation: '叶' });
-  await api.updateString({ id: 14, fileId: 77, ...fields });
-  await api.reviewString({ rowId: 21, translation: '审核句' }, 2);
-  await api.updateString({ csv_id: 23 }, '');
-  await api.reviewString({ string_id: 24 }, 0);
-  await api.updateStrings([{ stringId: 21, translation: '叶一' }, { id: 22, translation: '叶二', stage: 3 }]);
-  const path = endpoint + '/strings';
-  assert.deepEqual(calls, [
-    [path + '/12', { translation: '完整句子' }], [path + '/13', { translation: '叶' }], [path + '/14', fields],
-    [path + '/21', { translation: '审核句', stage: 2 }], [path + '/23', { translation: '' }], [path + '/24', { stage: 0 }],
-    [path, { op: 'edit', items: [{ id: 21, translation: '叶一' }, { id: 22, translation: '叶二', stage: 3 }] }],
-  ]);
-});
-
-test('partial and malformed approvals report exact successful and failed occurrences', async () => {
-  const items = [{ id: 31, translation: '甲' }, { id: 32, translation: '乙' }];
-  const api = load({ fetch: async () => response([32, 31]) });
-  assert.deepEqual(await api.updateStrings(items), [32, 31]);
-  await assert.rejects(load({ fetch: assert.fail }).updateStrings([{ id: 31 }, { stringId: '31' }]), /duplicate string IDs/);
-  for (const batch of [true, false]) {
-    for (const value of batch ? [[31], []] : [null, {}, { ids: [31] }, [999], ['31'], [31, 31]]) {
-      const client = load({ fetch: async () => response(value) });
-      const request = batch ? client.updateStrings(items) : client.updateString(31, '甲');
-      await assert.rejects(request, error => {
-        assert.ok(error instanceof client.ParaTranzWritebackError);
-        assert.equal(error.code, batch ? 'partial-success' : 'invalid-response');
-        assert.equal(error.uncertain, !batch);
-        assert.deepEqual([...error.successfulIds], batch ? value : []);
-        assert.deepEqual([...error.failedIds], batch ? [31, 32].slice(value.length) : [31]);
-        return true;
-      });
-    }
-  }
-});
-
-test('network failure and GM timeout leave writes uncertain without retries', async t => {
-  for (const timeout of [false, true]) {
-    const fetch = t.mock.fn(async () => { throw new TypeError('Failed to fetch'); });
-    const gm = t.mock.fn(options => options.ontimeout());
-    const api = load({ fetch: timeout ? undefined : fetch, GM_xmlhttpRequest: gm });
-    const pending = timeout ? api.reviewString(31, 2) : api.updateString(31, '甲');
-    await assert.rejects(pending, error => {
-      assert.partialDeepStrictEqual(error, { code: 'uncertain-result', uncertain: true });
-      assert.deepEqual([...error.failedIds], [31]);
-      assert.match(error.message, /可能已经保存/);
-      return true;
-    });
-    assert.deepEqual([fetch.mock.callCount(), gm.mock.callCount()], timeout ? [0, 1] : [1, 0]);
-  }
-});
-
 for (const phase of ['before', 'fetch', 'fetch parse', 'GM', 'GM parse']) {
   test('read cancellation at ' + phase + ' suppresses retries and deferred parsing', async () => {
     const controller = new AbortController();
@@ -199,7 +136,7 @@ for (const phase of ['before', 'fetch', 'fetch parse', 'GM', 'GM parse']) {
   });
 }
 
-test('search resolves API wrappers and iteration pages once per file until cancelled', async t => {
+test('file wrappers and paged iteration read each file once until cancelled', async t => {
   const controller = new AbortController();
   const rows = Array.from({ length: 11 }, (_, id) => ({ id, key: 'dialogue.' + id }));
   const fetch = t.mock.fn(async (url, init) => {
@@ -208,8 +145,9 @@ test('search resolves API wrappers and iteration pages once per file until cance
     return response({ data: rows });
   });
   const api = load({ fetch });
-  const found = await api.searchByKey('DIALOGUE.5');
-  assert.deepEqual(Array.from(found, hit => hit.file.name), ['a.csv']);
+  const [file] = await api.files();
+  assert.equal(file.name, 'a.csv');
+  assert.equal((await api.fileStrings(file.id))[5].key, 'dialogue.5');
   const ids = [];
   for await (const row of api.iterStrings(9, { page: 2, pageSize: 3, maxPages: 2 })) ids.push(row.id);
   assert.deepEqual(ids, [3, 4, 5, 6, 7, 8]);

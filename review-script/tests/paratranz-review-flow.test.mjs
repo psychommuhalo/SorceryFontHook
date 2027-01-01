@@ -116,7 +116,7 @@ for (const docked of [true, false]) {
 }
 
 test('vertical graphs preserve token colors, raw paths, fork direction and unmatched occurrences', () => {
-  const model = flow.buildFlowModel('Before {one|two} after ⟦Token:01⟧');
+  const model = flow.buildModel({ source: 'Before {one|two} after ⟦Token:01⟧' }).flow;
   assert.partialDeepStrictEqual(model, { orientation: 'vertical', forkDirection: 'horizontal' });
   assert.ok(model.edges.some(edge => edge.direction === 'fork'));
   const token = model.nodes.find(node => node.type === 'token');
@@ -219,12 +219,11 @@ test('nested combat choices, legacy branches and empty selections round trip', (
     const fork = ast.children.find(node => ['choice', 'branch'].includes(node.type));
     assert.equal(fork.type, source.startsWith('Start') ? 'branch' : 'choice');
   }
-  const state = flow.createSelectionState();
-  flow.selectOption(state, 'root/choice:1', 0);
-  flow.selectOption(state, 'root/branch:3', 1);
-  assert.deepEqual(flow.deserializeSelection(flow.serializeSelection(state)), state);
-  assert.equal(flow.resolveSelection(flow.parse('Start {one|two} then {{left|right}}.'), state), 'Start one then right.');
-  assert.equal(flow.resolveSelection('A {x||z} B', flow.createSelectionState({ 'root/choice:1': 1 })), 'A  B');
+  const selection = { selections: { 'root/choice:1': 0, 'root/branch:3': 1 } };
+  const { controller } = scene({ source: 'Start {one|two} then {{left|right}}.', selection });
+  assert.deepEqual(JSON.parse(controller.serializeSelection()), selection);
+  assert.equal(controller.selectedText(), 'Start one then right.');
+  assert.equal(scene({ source: 'A {x||z} B', selection: { 'root/choice:1': 1 } }).controller.selectedText(), 'A  B');
 });
 
 test('SVG topology keeps smooth empty branches, nested forks and draggable viewport', () => {

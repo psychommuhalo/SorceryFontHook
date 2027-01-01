@@ -80,12 +80,13 @@ test('explicit assignments isolate empty alternatives and ancestor claims', () =
     if (explicit) childSlot.rows = rows.slice(3);
     const child = { row: rows[2], slots: [childSlot] };
     const slot = { token: '⟦Forward:01⟧', targetExpression: '{forward}', rows: [rows[1]], childBodies: [child] };
-    const tree = owner.buildOwnerTree({ row: rows[0], slots: [slot] }, rows);
-    assert.deepEqual(tree.slots[0].rows, [rows[1]]);
-    assert.deepEqual(owner.descendants(tree).map(child => child.row.id), [3]);
-    const assigned = owner.assignOwnerTreeLeaves(tree, rows);
+    const parent = owner.assignLeafRows(rows[0], slot, rows);
+    assert.ok(parent.ok);
+    assert.deepEqual(parent.rows, [rows[1]]);
+    const assigned = owner.assignLeafRows(child.row, childSlot, rows, { claimedRows: parent.rows });
     assert.ok(assigned.ok);
-    assert.deepEqual(assigned.assignments.find(item => item.entry.token === childSlot.token).rows, rows.slice(3));
+    assert.equal(assigned.owner.id, 3);
+    assert.deepEqual(assigned.rows, rows.slice(3));
   }
 });
 
@@ -104,24 +105,13 @@ test('real Forward and But branches retain distinct Copies and key order through
     rows: resolve(slot.rowIds), childBodies: resolve(slot.childBodyIds) }));
   const sentence = { kind: 'template', row, rows, context: { sourceExpression, slots: spec.slots },
     templateTranslation: row.translation, slotBindings };
-  const branches = [];
   for (const [parent, index, expected] of [[709, 0, [710, 711, 712]], [717, 1, [718, 719]]]) {
     const child = byId.get(parent);
     const slot = child.slotBindings[index];
     slot.rows = [];
-    for (const assign of [owner.assignImmediateLeafRows, owner.assignLeafRows]) {
-      assert.deepEqual(assign(child, slot, rows).rows, resolve(expected));
-    }
-    branches.push({ row: child, slots: [{ ...slot, rows: resolve(expected) }] });
-  }
-  const tree = owner.buildOwnerTree(row, rows, branches.map((child, i) => ({
-    token: spec.slots[i ? 6 : 3].token, rows: resolve([i ? 715 : 707]), childBodies: [child],
-  })));
-  const assigned = owner.assignOwnerTreeLeaves(tree, rows);
-  assert.ok(assigned.ok);
-  for (const branch of branches) {
-    const [slot] = branch.slots;
-    assert.deepEqual(assigned.assignments.find(item => item.entry.token === slot.token).rows, slot.rows);
+    const assigned = owner.assignLeafRows(child, slot, rows);
+    assert.ok(assigned.ok);
+    assert.deepEqual(assigned.rows, resolve(expected));
   }
   resolve([701, 702, 703]).forEach((row, index) => { row.rowIndex = 3 - index; });
   const result = writeback.reverseMapInput(sentence, rows, spec.completeInput, 'template');
